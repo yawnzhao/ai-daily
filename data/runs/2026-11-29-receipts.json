@@ -1,0 +1,815 @@
+{
+ "summary": {
+  "window": [
+   "2026-11-27T10:00:00+00:00",
+   "2026-11-28T22:00:00+00:00"
+  ],
+  "planned": 50,
+  "ok": 26,
+  "partial": 22,
+  "failed": 2,
+  "pending_browser": 0,
+  "core_not_ok": [
+   "anthropic",
+   "arxiv",
+   "github-trending"
+  ],
+  "pending": 0,
+  "incomplete": true,
+  "success_rate": 0.52
+ },
+ "sources": [
+  {
+   "source_id": "anthropic",
+   "name": "Anthropic News",
+   "core": true,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.anthropic.com/news",
+   "status": "partial",
+   "evidence": "HTTP 200，页面日期 265 处，最新 2026-11-28；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+   "items": [
+    {
+     "title": "",
+     "url": "",
+     "published_at": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "source_id": "claude-blog",
+   "name": "Claude Blog",
+   "core": false,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://claude.com/blog",
+   "status": "partial",
+   "evidence": "HTTP 200，页面日期 32 处，最新 2026-11-24；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+   "items": []
+  },
+  {
+   "source_id": "openai",
+   "name": "OpenAI News",
+   "core": true,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://openai.com/news/rss.xml",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 1430 条，带日期 1430 条，最新 2026-11-24T13:00:00+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "google-ai",
+   "name": "Google AI Blog",
+   "core": true,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-24T16:00:00+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "xai",
+   "name": "xAI",
+   "core": true,
+   "method": "browser",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://x.ai/news",
+   "status": "ok",
+   "evidence": "内置浏览器渲染 x.ai/news：列表按日期倒序，最新卡片 2026-11-16（Building an accounting team with Grok Bot），早于窗口起点 2026-11-27T09:37Z；窗口内 0 条。 （沿用 05:37 采集的浏览器补查结果）",
+   "items": []
+  },
+  {
+   "source_id": "deepmind",
+   "name": "Google DeepMind",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://deepmind.google/blog/rss.xml",
+   "status": "failed",
+   "evidence": "ParseError: not well-formed (invalid token): line 1, column 0",
+   "items": []
+  },
+  {
+   "source_id": "nvidia",
+   "name": "NVIDIA Newsroom",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://nvidianews.nvidia.com/releases.xml",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-26T14:00:22+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "huggingface",
+   "name": "Hugging Face",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://huggingface.co/blog/feed.xml",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 919 条，带日期 919 条，最新 2026-11-27T00:00:00+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "cursor",
+   "name": "Cursor Changelog",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://cursor.com/changelog/rss.xml",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 50 条，带日期 50 条，最新 2026-11-06T00:00:00+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "microsoft",
+   "name": "Microsoft AI",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://news.microsoft.com/source/tag/ai/feed/",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-11-23T19:37:01+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "qwen",
+   "name": "Qwen",
+   "core": false,
+   "method": "browser",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://qwen.ai/research",
+   "status": "partial",
+   "evidence": "内置浏览器打开 qwen.ai/research，页面文本只返回导航与筛选栏，文章卡片未渲染出标题和日期；无法判断窗口内有无新条目，记 partial，待 06:00 准备阶段复查。 （沿用 05:37 采集的浏览器补查结果）",
+   "items": []
+  },
+  {
+   "source_id": "tongyi",
+   "name": "通义实验室",
+   "core": false,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://qianwen.aliyun.com/",
+   "status": "partial",
+   "evidence": "HTTP 200，页面日期 2 处，最新 2026-11-27；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+   "items": [
+    {
+     "title": "",
+     "url": "",
+     "published_at": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "deepseek",
+   "name": "DeepSeek",
+   "core": false,
+   "method": "browser",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://api-docs.deepseek.com/updates/",
+   "status": "ok",
+   "evidence": "内置浏览器读取 DeepSeek API Change Log：最新条目 Date 2026-11-13（Releasing the full suite of application APIs），早于窗口起点；窗口内 0 条。 （沿用 05:37 采集的浏览器补查结果）",
+   "items": []
+  },
+  {
+   "source_id": "moonshot",
+   "name": "月之暗面 Moonshot",
+   "core": false,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.moonshot.cn/",
+   "status": "partial",
+   "evidence": "HTTP 200，页面日期 5 处，最新 2026-10-24；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+   "items": []
+  },
+  {
+   "source_id": "zhipu",
+   "name": "智谱 Z.ai",
+   "core": false,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.zhipuai.cn/news",
+   "status": "partial",
+   "evidence": "HTTP 200，页面日期 325 处，最新 2026-11-23；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+   "items": []
+  },
+  {
+   "source_id": "stepfun",
+   "name": "阶跃星辰 StepFun",
+   "core": false,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.stepfun.com/",
+   "status": "partial",
+   "evidence": "HTTP 200，页面上提取不到日期，无法判断窗口内有无新条目",
+   "items": []
+  },
+  {
+   "source_id": "mistral",
+   "name": "Mistral",
+   "core": false,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://mistral.ai/news",
+   "status": "partial",
+   "evidence": "HTTP 200，页面日期 96 处，最新 2026-11-05；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+   "items": []
+  },
+  {
+   "source_id": "eu-digital",
+   "name": "European Commission Digital Strategy",
+   "core": false,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://digital-strategy.ec.europa.eu/en/news",
+   "status": "partial",
+   "evidence": "HTTP 200，页面日期 15 处，最新 2026-11-27；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+   "items": [
+    {
+     "title": "",
+     "url": "",
+     "published_at": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "unesco",
+   "name": "UNESCO AI",
+   "core": false,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.unesco.org/en/artificial-intelligence",
+   "status": "partial",
+   "evidence": "HTTP 200，页面日期 16 处，最新 2026-12-05；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+   "items": [
+    {
+     "title": "",
+     "url": "",
+     "published_at": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "oecd",
+   "name": "OECD.AI",
+   "core": false,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://oecd.ai/en/wonk",
+   "status": "partial",
+   "evidence": "HTTP 200，页面日期 203 处，最新 2027-01-15；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+   "items": []
+  },
+  {
+   "source_id": "arxiv",
+   "name": "arXiv cs.AI / cs.LG / cs.CL",
+   "core": true,
+   "method": "api",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://export.arxiv.org/api/query",
+   "status": "partial",
+   "evidence": "HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。",
+   "items": []
+  },
+  {
+   "source_id": "hf-daily-papers",
+   "name": "Hugging Face Daily Papers",
+   "core": false,
+   "method": "api",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://huggingface.co/api/daily_papers",
+   "status": "partial",
+   "evidence": "HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。",
+   "items": []
+  },
+  {
+   "source_id": "openreview",
+   "name": "OpenReview",
+   "core": false,
+   "method": "browser",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://openreview.net/",
+   "status": "partial",
+   "evidence": "脚本不处理；本次未完成浏览器补查，记 partial，由 06:00 准备阶段补查。 （沿用 05:37 采集的浏览器补查结果）",
+   "items": []
+  },
+  {
+   "source_id": "github-trending",
+   "name": "GitHub Trending（日榜 + Python 日榜）",
+   "core": true,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://github.com/trending?since=daily",
+   "status": "partial",
+   "evidence": "HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。",
+   "items": []
+  },
+  {
+   "source_id": "36kr-ai",
+   "name": "36氪 AI 频道（逐篇核验原创与转载）",
+   "core": false,
+   "method": "browser",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.36kr.com/information/AI/",
+   "status": "partial",
+   "evidence": "06:15 内置浏览器渲染 AI 频道首屏：窗口内新条目 6 篇（12–20 小时前，按检查时刻折算近似小时，约 2026-11-28T02:00Z–10:00Z），其余显示 2026-11-27 只精确到日；原创/转载未逐篇核对",
+   "items": []
+  },
+  {
+   "source_id": "cac-ai",
+   "name": "国家网信办·网信发布（AI 相关）",
+   "core": false,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.cac.gov.cn/wxzw/wxfb/A093702index_1.htm",
+   "status": "partial",
+   "evidence": "HTTP 200，页面日期 20 处，最新 2026-11-27；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+   "items": [
+    {
+     "title": "热点专题",
+     "url": "//www.cac.gov.cn/gzzt/ztzl/A092001index_1.htm",
+     "published_at": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "bytedance-seed",
+   "name": "字节跳动 Seed·博客与论文",
+   "core": false,
+   "method": "browser",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://seed.bytedance.com/research",
+   "status": "partial",
+   "evidence": "脚本不处理；本次未完成浏览器补查，记 partial，由 06:00 准备阶段补查。 （沿用 05:37 采集的浏览器补查结果）",
+   "items": []
+  },
+  {
+   "source_id": "minimax",
+   "name": "MiniMax·News & Updates",
+   "core": false,
+   "method": "browser",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.minimax.io/news",
+   "status": "partial",
+   "evidence": "内置浏览器打开 minimax.io/news，页面文本只返回导航与 cookie 横幅（未点任何同意），新闻卡片未取得标题和日期；记 partial，待 06:00 准备阶段复查。 （沿用 05:37 采集的浏览器补查结果）",
+   "items": []
+  },
+  {
+   "source_id": "techcrunch-ai",
+   "name": "TechCrunch",
+   "core": false,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://techcrunch.com/category/artificial-intelligence/",
+   "status": "partial",
+   "evidence": "HTTP 200，页面日期 38 处，最新 2026-11-28；窗口内 2 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。；AI 分类订阅源返回空，未取到文章级链接",
+   "items": [
+    {
+     "title": "Kate Park",
+     "url": "https://techcrunch.com/author/kate-park/",
+     "published_at": "2026-11-28"
+    },
+    {
+     "title": "Anthony Ha",
+     "url": "https://techcrunch.com/author/anthony-ha/",
+     "published_at": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "source_id": "ars-technica-ai",
+   "name": "Ars Technica",
+   "core": false,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://arstechnica.com/ai/",
+   "status": "failed",
+   "evidence": "HTTPError: HTTP Error 403: Forbidden",
+   "items": []
+  },
+  {
+   "source_id": "mit-technology-review-ai",
+   "name": "MIT Technology Review",
+   "core": false,
+   "method": "browser",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.technologyreview.com/topic/artificial-intelligence/",
+   "status": "ok",
+   "evidence": "06:2x 读取订阅源 technologyreview.com/feed：窗口内 3 条（11-27 10:00Z、10:48Z、13:00Z），均与 AI 无直接关系，已在目录排除",
+   "items": []
+  },
+  {
+   "source_id": "404-media",
+   "name": "404 Media",
+   "core": false,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.404media.co/",
+   "status": "partial",
+   "evidence": "HTTP 200，页面日期 36 处，最新 2026-11-28；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+   "items": [
+    {
+     "title": "Becky Ferreira",
+     "url": "/author/becky/",
+     "published_at": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "source_id": "wired-ai",
+   "name": "WIRED",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.wired.com/feed/tag/ai/latest/rss",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-11-27T07:00:00+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "the-verge-ai",
+   "name": "The Verge",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-11-28T13:54:58-05:00；窗口内 2 条",
+   "items": [
+    {
+     "title": "Samsung is testing a feature that changes the angle of photos you’ve already taken",
+     "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+     "published_at": "2026-11-28T13:54:58-05:00"
+    },
+    {
+     "title": "Android’s DIY widgets are a bit of vibe-coding fun",
+     "url": "https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini",
+     "published_at": "2026-11-27T09:00:00-05:00"
+    }
+   ]
+  },
+  {
+   "source_id": "cloudflare-ai",
+   "name": "Cloudflare AI",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://blog.cloudflare.com/tag/ai/rss/",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-25T14:00:00+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "meta-engineering",
+   "name": "Meta Engineering",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://engineering.fb.com/feed/",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 9 条，带日期 9 条，最新 2026-11-18T17:00:00+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "hacker-news-ai",
+   "name": "Hacker News",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://news.ycombinator.com/rss",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 30 条，带日期 30 条，最新 2026-11-28T21:47:13+00:00；窗口内 23 条",
+   "items": [
+    {
+     "title": "Moratorium",
+     "url": "https://cs.stanford.edu/~knuth/moratorium.html",
+     "published_at": "2026-11-28T17:53:02+00:00"
+    },
+    {
+     "title": "Audible removes download option for purchased audiobooks",
+     "url": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
+     "published_at": "2026-11-28T11:51:27+00:00"
+    },
+    {
+     "title": "Show HN: I made a tiny live replica of SFO",
+     "url": "https://tinysfo.com/",
+     "published_at": "2026-11-28T20:19:37+00:00"
+    },
+    {
+     "title": "Gmail \"Send as\" ends January 2027",
+     "url": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
+     "published_at": "2026-11-28T20:07:37+00:00"
+    },
+    {
+     "title": "Computer Disease (2020)",
+     "url": "https://blog.adafruit.com/2020/01/13/richard-feynman-on-computer-disease/",
+     "published_at": "2026-11-28T17:12:25+00:00"
+    },
+    {
+     "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+     "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+     "published_at": "2026-11-28T10:37:40+00:00"
+    },
+    {
+     "title": "Show HN: Venndetta, daily Venn diagram puzzles about real-world data",
+     "url": "https://trost.co/venndetta/",
+     "published_at": "2026-11-28T21:47:13+00:00"
+    },
+    {
+     "title": "5.0 Earthquake West of LA",
+     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136/executive",
+     "published_at": "2026-11-28T17:53:53+00:00"
+    },
+    {
+     "title": "Language Modeling Is Compression [pdf]",
+     "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/3cbf627fa24fb6cb576e04e689b9428b-Paper-Conference.pdf",
+     "published_at": "2026-11-28T20:03:12+00:00"
+    },
+    {
+     "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+     "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+     "published_at": "2026-11-28T11:57:04+00:00"
+    },
+    {
+     "title": "Silently degrading the model's capabilities IS sabotage",
+     "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+     "published_at": "2026-11-28T15:55:54+00:00"
+    },
+    {
+     "title": "\"This message has been on the screen for almost two hours now.\"",
+     "url": "https://unsung.aresluna.org/this-message-has-been-on-the-screen-for-almost-two-hours-now/",
+     "published_at": "2026-11-28T18:57:47+00:00"
+    },
+    {
+     "title": "Physics Breakthrough Simulator",
+     "url": "https://pages.ethanmdavidson.com/ai-physics-breakthrough",
+     "published_at": "2026-11-28T14:52:45+00:00"
+    },
+    {
+     "title": "Farewell",
+     "url": "https://github.com/p-e-w/heretic/issues/601",
+     "published_at": "2026-11-28T11:42:26+00:00"
+    },
+    {
+     "title": "Knuth: Moratorium on Error Reports",
+     "url": "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html",
+     "published_at": "2026-11-28T03:49:21+00:00"
+    },
+    {
+     "title": "Diablo II",
+     "url": "https://www.filfre.net/2026/11/diablo-ii/",
+     "published_at": "2026-11-28T09:54:19+00:00"
+    },
+    {
+     "title": "Unkernel: Real Linux kernel, compiled to WebAssembly",
+     "url": "https://unkernel.dev",
+     "published_at": "2026-11-28T03:19:20+00:00"
+    },
+    {
+     "title": "Patrick Collison you are wrong about street furniture!",
+     "url": "https://www.lesswrong.com/posts/Lf49dFMfhWqj33zAJ/patrick-collison-you-are-wrong-about-street-furniture",
+     "published_at": "2026-11-28T17:49:13+00:00"
+    },
+    {
+     "title": "Civet: TypeScript superset that favors more types and less typing",
+     "url": "https://github.com/DanielXMoore/Civet",
+     "published_at": "2026-11-28T00:12:12+00:00"
+    },
+    {
+     "title": "Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run",
+     "url": "https://github.com/RiccardoSottini/AffrescoUI",
+     "published_at": "2026-11-28T14:09:39+00:00"
+    },
+    {
+     "title": "Google's DeepCrossAttention achieves comparable model quality up to 3x faster",
+     "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
+     "published_at": "2026-11-27T23:06:29+00:00"
+    },
+    {
+     "title": "Show HN: Luciole Mono – terminal font designed for legibility",
+     "url": "https://scriptor-pro.github.io/luciole-mono/",
+     "published_at": "2026-11-28T12:50:15+00:00"
+    },
+    {
+     "title": "1984 Hosting services are currently being brought back online",
+     "url": "https://1984.hosting/",
+     "published_at": "2026-11-28T17:11:34+00:00"
+    }
+   ]
+  },
+  {
+   "source_id": "import-ai",
+   "name": "Import AI",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://importai.substack.com/feed",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-23T14:11:17+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "bens-bites",
+   "name": "Ben's Bites",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.bensbites.com/feed",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-24T14:04:45+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "latent-space",
+   "name": "Latent Space",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.latent.space/feed",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-28T03:45:59+00:00；窗口内 2 条",
+   "items": [
+    {
+     "title": "[AINews] Inside the exploding Coding Data Market",
+     "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
+     "published_at": "2026-11-28T03:45:59+00:00"
+    },
+    {
+     "title": "Inside the AI Training Data Market — Gabe Greenberg, G2i",
+     "url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
+     "published_at": "2026-11-27T22:19:18+00:00"
+    }
+   ]
+  },
+  {
+   "source_id": "interconnects",
+   "name": "Interconnects",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.interconnects.ai/feed",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-14T12:23:15+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "ai-snake-oil",
+   "name": "AI as Normal Technology",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.normaltech.ai/feed",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-23T20:12:32+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "one-useful-thing",
+   "name": "One Useful Thing",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.oneusefulthing.org/feed",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-09T19:04:26+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "simon-willison",
+   "name": "Simon Willison's Weblog",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://simonwillison.net/atom/everything/",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 30 条，带日期 30 条，最新 2026-11-28T17:45:40+00:00；窗口内 2 条",
+   "items": [
+    {
+     "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+     "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+     "published_at": "2026-11-28T17:45:40+00:00"
+    },
+    {
+     "title": "datasette-charts 0.4a0",
+     "url": "https://simonwillison.net/2026/Nov/27/datasette-charts/",
+     "published_at": "2026-11-27T23:57:17+00:00"
+    }
+   ]
+  },
+  {
+   "source_id": "qbitai",
+   "name": "量子位",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.qbitai.com/feed",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-11-28T14:38:56+00:00；窗口内 9 条",
+   "items": [
+    {
+     "title": "200亿美元…史上最贵AI自媒体",
+     "url": "https://www.qbitai.com/2026/11/513577.html",
+     "published_at": "2026-11-28T14:38:56+00:00"
+    },
+    {
+     "title": "谷歌Tibo亲授Gemini 4 Neon内部打开方式！第一步：删光旧规则",
+     "url": "https://www.qbitai.com/2026/11/513555.html",
+     "published_at": "2026-11-28T14:29:15+00:00"
+    },
+    {
+     "title": "刚刚，8192张昇腾训出285B大模型！权重开源，32页训练手册全公开",
+     "url": "https://www.qbitai.com/2026/11/513535.html",
+     "published_at": "2026-11-28T14:12:50+00:00"
+    },
+    {
+     "title": "xAI联创张国栋戴自航创业，90天搓出互联网时光机",
+     "url": "https://www.qbitai.com/2026/11/513507.html",
+     "published_at": "2026-11-28T12:53:02+00:00"
+    },
+    {
+     "title": "最新：黎曼猜想证明通过独立验证！",
+     "url": "https://www.qbitai.com/2026/11/513484.html",
+     "published_at": "2026-11-28T12:42:37+00:00"
+    },
+    {
+     "title": "用Claude证明黎曼猜想的90后数学家，收到了致命威胁",
+     "url": "https://www.qbitai.com/2026/11/513463.html",
+     "published_at": "2026-11-28T12:25:48+00:00"
+    },
+    {
+     "title": "亏贼！卡帕西用Claude搓出“美国版《文明》”，网友直接玩成全球接力赛",
+     "url": "https://www.qbitai.com/2026/11/513428.html",
+     "published_at": "2026-11-28T05:54:46+00:00"
+    },
+    {
+     "title": "人形机器人开发者集合！众擎开放大小脑，10亿产业级生态支持计划也来了",
+     "url": "https://www.qbitai.com/2026/11/513352.html",
+     "published_at": "2026-11-27T14:07:33+00:00"
+    },
+    {
+     "title": "全国首批首家！商汤大装置获Token工厂智算能力最高评级",
+     "url": "https://www.qbitai.com/2026/11/513346.html",
+     "published_at": "2026-11-27T11:18:24+00:00"
+    }
+   ]
+  },
+  {
+   "source_id": "aws-ml-blog",
+   "name": "AWS AI Blog",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-24T05:01:14+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "google-research",
+   "name": "Google Research Blog",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://research.google/blog/rss/",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 100 条，带日期 100 条，最新 2026-11-25T17:10:27+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "github-ai-ml",
+   "name": "GitHub Blog · AI & ML",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://github.blog/ai-and-ml/feed/",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-11-25T15:00:00+00:00；窗口内 0 条",
+   "items": []
+  },
+  {
+   "source_id": "databricks-research",
+   "name": "Databricks Research",
+   "core": false,
+   "method": "page",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.databricks.com/blog/category/research",
+   "status": "partial",
+   "evidence": "HTTP 200，页面日期 13 处，最新 2026-10-20；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+   "items": []
+  },
+  {
+   "source_id": "amazon-science",
+   "name": "Amazon Science Blog",
+   "core": false,
+   "method": "rss",
+   "checked_at": "2026-11-28T22:05:04+00:00",
+   "checked_url": "https://www.amazon.science/index.rss",
+   "status": "ok",
+   "evidence": "feed HTTP 200，共 25 条，带日期 25 条，最新 2026-11-24T17:49:48+00:00；窗口内 0 条",
+   "items": []
+  }
+ ]
+}
