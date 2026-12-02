@@ -1,0 +1,1373 @@
+{
+  "summary": {
+    "window": [
+      "2026-12-01T10:00:00+00:00",
+      "2026-12-02T22:00:00+00:00"
+    ],
+    "planned": 50,
+    "ok": 24,
+    "partial": 23,
+    "failed": 3,
+    "pending_browser": 0,
+    "core_not_ok": [
+      "anthropic",
+      "xai",
+      "arxiv",
+      "github-trending"
+    ],
+    "pending": 0,
+    "success_rate": 0.48,
+    "incomplete": true
+  },
+  "sources": [
+    {
+      "source_id": "anthropic",
+      "name": "Anthropic News",
+      "core": true,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.anthropic.com/news",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 265 处，最新 2026-12-02；窗口内 2 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [
+        {
+          "title": "",
+          "url": "",
+          "published_at": "2026-12-02"
+        },
+        {
+          "title": "",
+          "url": "",
+          "published_at": "2026-12-01"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "claude-blog",
+      "name": "Claude Blog",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://claude.com/blog",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 32 处，最新 2026-12-02；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [
+        {
+          "title": "",
+          "url": "",
+          "published_at": "2026-12-02"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "openai",
+      "name": "OpenAI News",
+      "core": true,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://openai.com/news/rss.xml",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 1437 条，带日期 1437 条，最新 2026-12-02T20:00:00+00:00；窗口内 4 条",
+      "items": [
+        {
+          "title": "The demand for frontier intelligence",
+          "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+          "published_at": "2026-12-02T20:00:00+00:00"
+        },
+        {
+          "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+          "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+          "published_at": "2026-12-02T01:05:00+00:00"
+        },
+        {
+          "title": "Bringing dots to more people in ChatGPT",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+          "published_at": "2026-12-02T00:00:00+00:00"
+        },
+        {
+          "title": "OpenAI and AWS expand partnership at re:Invent",
+          "url": "https://openai.com/index/openai-aws-reinvent-2026",
+          "published_at": "2026-12-01T16:30:00+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "google-ai",
+      "name": "Google AI Blog",
+      "core": true,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-30T17:00:00+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "xai",
+      "name": "xAI",
+      "core": true,
+      "method": "browser",
+      "checked_at": "2026-12-02T21:51:06+00:00",
+      "checked_url": "https://x.ai/news",
+      "status": "partial",
+      "evidence": "渲染后读取全部带日期卡片，最新 2026-10-22，窗口内 0 条。（05:5x 采集阶段内置浏览器补查结果复用；05:48—06:00 最后一段未再用浏览器复查，记 partial）",
+      "items": [],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "deepmind",
+      "name": "Google DeepMind",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://deepmind.google/blog/rss.xml",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 100 条，带日期 100 条，最新 2026-12-01T17:01:46+00:00；窗口内 2 条",
+      "items": [
+        {
+          "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+          "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+          "published_at": "2026-12-01T17:01:46+00:00"
+        },
+        {
+          "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+          "published_at": "2026-12-01T16:58:29+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "nvidia",
+      "name": "NVIDIA Newsroom",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://nvidianews.nvidia.com/releases.xml",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-12-02T21:58:18+00:00；窗口内 20 条",
+      "items": [
+        {
+          "title": "‘What Matters Is Doing It’: US Department of Energy’s Darío Gil and NVIDIA’s Ian Buck on Genesis Mission’s First Year",
+          "url": "https://blogs.nvidia.com/blog/doe-genesis-mission-gtc-dc-26/",
+          "published_at": "2026-12-02T21:58:18+00:00"
+        },
+        {
+          "title": "Jensen Huang Joins Agent Safety Panel at GTC Washington, D.C",
+          "url": "https://blogs.nvidia.com/blog/jensen-huang-agent-safety-panel-gtc-dc/",
+          "published_at": "2026-12-02T19:50:45+00:00"
+        },
+        {
+          "title": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
+          "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+          "published_at": "2026-12-02T01:19:00+00:00"
+        },
+        {
+          "title": "NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’",
+          "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/",
+          "published_at": "2026-12-01T23:13:57+00:00"
+        },
+        {
+          "title": "NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents",
+          "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/",
+          "published_at": "2026-12-01T22:23:50+00:00"
+        },
+        {
+          "title": "NVIDIA’s Ian Buck: America’s SI Factories Are Being Built at Home, and Headed to Orbit",
+          "url": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/",
+          "published_at": "2026-12-01T22:12:59+00:00"
+        },
+        {
+          "title": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+          "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+          "published_at": "2026-12-01T18:00:22+00:00"
+        },
+        {
+          "title": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
+          "url": "https://blogs.nvidia.com/blog/wireless-networks-physical-ai/",
+          "published_at": "2026-12-01T10:00:52+00:00"
+        },
+        {
+          "title": "NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit",
+          "url": "https://blogs.nvidia.com/blog/geonemo-open-toolkit/",
+          "published_at": "2026-12-01T10:00:47+00:00"
+        },
+        {
+          "title": "NVIDIA Expands Its Genesis Mission Work With New Fusion Technology to Advance Discovery of New Energy Sources",
+          "url": "https://blogs.nvidia.com/blog/genesis-mission-fusion-research/",
+          "published_at": "2026-12-01T10:00:31+00:00"
+        },
+        {
+          "title": "Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed Research",
+          "url": "https://blogs.nvidia.com/blog/healthcare-leaders-patients-better-treatments-speed-research/",
+          "published_at": "2026-12-01T10:00:26+00:00"
+        },
+        {
+          "title": "From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA Technologies",
+          "url": "https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/",
+          "published_at": "2026-12-01T10:00:08+00:00"
+        },
+        {
+          "title": "America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers",
+          "url": "https://blogs.nvidia.com/blog/america-industrial-expansion-chip-production-jobs-local-suppliers/",
+          "published_at": "2026-12-01T10:00:05+00:00"
+        },
+        {
+          "title": "NVIDIA Announces Model Risk Bench to Help Identify and Mitigate Safety Risks",
+          "url": "https://blogs.nvidia.com/blog/open-model-risk-management-framework/",
+          "published_at": "2026-12-01T10:00:04+00:00"
+        },
+        {
+          "title": "NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough in Quantum Error Correction",
+          "url": "https://blogs.nvidia.com/blog/us-quantum-groq-3-lpx-error-correction/",
+          "published_at": "2026-12-01T10:00:02+00:00"
+        },
+        {
+          "title": "NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device",
+          "url": "https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/",
+          "published_at": "2026-12-01T10:00:02+00:00"
+        },
+        {
+          "title": "Cerebras and NVIDIA Collaborate to Accelerate Agentic Inference",
+          "url": "https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference",
+          "published_at": "2026-12-01T10:00:00+00:00"
+        },
+        {
+          "title": "NVIDIA Accelerates US Leadership With Infrastructure Across Energy, Robotics, Healthcare and Quantum Research",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research",
+          "published_at": "2026-12-01T10:00:00+00:00"
+        },
+        {
+          "title": "NVIDIA Open Models Advance Frontier for Enterprises and Industries",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+          "published_at": "2026-12-01T10:00:00+00:00"
+        },
+        {
+          "title": "NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex",
+          "published_at": "2026-12-01T10:00:00+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "huggingface",
+      "name": "Hugging Face",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://huggingface.co/blog/feed.xml",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 924 条，带日期 924 条，最新 2026-12-02T15:59:23+00:00；窗口内 4 条",
+      "items": [
+        {
+          "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+          "url": "https://huggingface.co/blog/allenai/molmoweb2",
+          "published_at": "2026-12-02T15:59:23+00:00"
+        },
+        {
+          "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+          "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+          "published_at": "2026-12-02T15:06:47+00:00"
+        },
+        {
+          "title": "Voice Code Bench joins the Open ASR Leaderboard",
+          "url": "https://huggingface.co/blog/voice-code-bench",
+          "published_at": "2026-12-02T00:00:00+00:00"
+        },
+        {
+          "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+          "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+          "published_at": "2026-12-01T15:50:26+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "cursor",
+      "name": "Cursor Changelog",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://cursor.com/changelog/rss.xml",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 50 条，带日期 50 条，最新 2026-11-06T00:00:00+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "microsoft",
+      "name": "Microsoft AI",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://news.microsoft.com/source/tag/ai/feed/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-12-01T20:48:14+00:00；窗口内 1 条",
+      "items": [
+        {
+          "title": "Designing tomorrow’s airport journeys with the help of Microsoft Copilot",
+          "url": "https://news.microsoft.com/source/emea/features/designing-tomorrows-airport-journeys-with-the-help-of-microsoft-copilot/",
+          "published_at": "2026-12-01T20:48:14+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "qwen",
+      "name": "Qwen",
+      "core": false,
+      "method": "browser",
+      "checked_at": "2026-12-02T21:51:06+00:00",
+      "checked_url": "https://qwen.ai/research",
+      "status": "partial",
+      "evidence": "渲染后读取 Research 列表，最新 2026/11/16（Qwen4-Max），窗口内 0 条。（05:5x 采集阶段内置浏览器补查结果复用；05:48—06:00 最后一段未再用浏览器复查，记 partial）",
+      "items": [],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "tongyi",
+      "name": "通义实验室",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://qianwen.aliyun.com/",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 2 处，最新 2026-12-02；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [
+        {
+          "title": "",
+          "url": "",
+          "published_at": "2026-12-02"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "deepseek",
+      "name": "DeepSeek",
+      "core": false,
+      "method": "browser",
+      "checked_at": "2026-12-02T21:51:06+00:00",
+      "checked_url": "https://api-docs.deepseek.com/updates/",
+      "status": "partial",
+      "evidence": "API 更新页最新 2026-11-13，窗口内 0 条；additional_urls（官网产品、官方项目）本次未逐一核查。（05:5x 采集阶段浏览器补查结果复用）",
+      "items": [],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "moonshot",
+      "name": "月之暗面 Moonshot",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.moonshot.cn/",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 5 处，最新 2026-10-24；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "zhipu",
+      "name": "智谱 Z.ai",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.zhipuai.cn/news",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 325 处，最新 2026-11-23；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "stepfun",
+      "name": "阶跃星辰 StepFun",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.stepfun.com/",
+      "status": "partial",
+      "evidence": "HTTP 200，页面上提取不到日期，无法判断窗口内有无新条目",
+      "items": [],
+      "script_status": "partial"
+    },
+    {
+      "source_id": "mistral",
+      "name": "Mistral",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://mistral.ai/news",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 101 处，最新 2026-12-02；窗口内 2 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [
+        {
+          "title": "",
+          "url": "",
+          "published_at": "2026-12-02"
+        },
+        {
+          "title": "",
+          "url": "",
+          "published_at": "2026-12-01"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "eu-digital",
+      "name": "European Commission Digital Strategy",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://digital-strategy.ec.europa.eu/en/news",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 14 处，最新 2026-12-02；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [
+        {
+          "title": "",
+          "url": "",
+          "published_at": "2026-12-02"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "unesco",
+      "name": "UNESCO AI",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.unesco.org/en/artificial-intelligence",
+      "status": "failed",
+      "evidence": "RemoteDisconnected: Remote end closed connection without response",
+      "items": [],
+      "script_status": "failed"
+    },
+    {
+      "source_id": "oecd",
+      "name": "OECD.AI",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://oecd.ai/en/wonk",
+      "status": "failed",
+      "evidence": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>",
+      "items": [],
+      "script_status": "failed"
+    },
+    {
+      "source_id": "arxiv",
+      "name": "arXiv cs.AI / cs.LG / cs.CL",
+      "core": true,
+      "method": "api",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://export.arxiv.org/api/query",
+      "status": "partial",
+      "evidence": "HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "hf-daily-papers",
+      "name": "Hugging Face Daily Papers",
+      "core": false,
+      "method": "api",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://huggingface.co/api/daily_papers",
+      "status": "partial",
+      "evidence": "HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "openreview",
+      "name": "OpenReview",
+      "core": false,
+      "method": "browser",
+      "checked_at": "2026-12-02T21:48:32+00:00",
+      "checked_url": "https://openreview.net/",
+      "status": "partial",
+      "evidence": "时间所限本次未用浏览器补查 venue 投稿，记 partial，由 06:00 准备阶段补查。（05:5x 采集阶段浏览器补查结果复用）",
+      "items": [],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "github-trending",
+      "name": "GitHub Trending（日榜 + Python 日榜）",
+      "core": true,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://github.com/trending?since=daily",
+      "status": "partial",
+      "evidence": "HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "36kr-ai",
+      "name": "36氪 AI 频道（逐篇核验原创与转载）",
+      "core": false,
+      "method": "browser",
+      "checked_at": "2026-12-02T21:51:06+00:00",
+      "checked_url": "https://www.36kr.com/information/AI/",
+      "status": "partial",
+      "evidence": "渲染后读取首屏信息流 11 篇（相对时间 8–9 小时前，约 2026-12-02 13Z，精度约小时），均为入驻作者/转载，原始发布者与 original/relay 待逐篇核；另 1 篇链接被页面脱敏未收；未下拉加载更多。（05:5x 采集阶段浏览器补查结果复用）",
+      "items": [
+        {
+          "title": "AI等不到巴菲特了",
+          "url": "https://www.36kr.com/p/4094629043077635",
+          "published_at": "2026-12-02",
+          "date_precision": "relative_hours",
+          "author": "20社"
+        },
+        {
+          "title": "AI办公下半场无人领跑",
+          "url": "https://www.36kr.com/p/4094808446343042",
+          "published_at": "2026-12-02",
+          "date_precision": "relative_hours",
+          "author": "冯大白"
+        },
+        {
+          "title": "AI PC曾经超前？未来恐怕也没它的位置",
+          "url": "https://www.36kr.com/p/4094990915928578",
+          "published_at": "2026-12-02",
+          "date_precision": "relative_hours",
+          "author": "三易生活"
+        },
+        {
+          "title": "智元机器人两个月估值涨百亿，港股IPO仍无下文",
+          "url": "https://www.36kr.com/p/4095006092657413",
+          "published_at": "2026-12-02",
+          "date_precision": "relative_hours",
+          "author": "36氪的朋友们"
+        },
+        {
+          "title": "蓝台一口气官宣数十档AI综艺，会是伪命题吗？",
+          "url": "https://www.36kr.com/p/4095007840060161",
+          "published_at": "2026-12-02",
+          "date_precision": "relative_hours",
+          "author": "骨朵网络影视"
+        },
+        {
+          "title": "AI短剧出海，巴西人先“上头了”",
+          "url": "https://www.36kr.com/p/4095029144453893",
+          "published_at": "2026-12-02",
+          "date_precision": "relative_hours",
+          "author": "霞光AI实验室"
+        },
+        {
+          "title": "“光靠复制大脑实现不了智能！”AI教母李飞飞：AI属于全人类，而非硅谷那400人；真正的风险是人类主动退场",
+          "url": "https://www.36kr.com/p/4095029496431364",
+          "published_at": "2026-12-02",
+          "date_precision": "relative_hours",
+          "author": "AI科技大本营"
+        },
+        {
+          "title": "AI冲击密码学，比特币的长期风险需要重新定价了",
+          "url": "https://www.36kr.com/p/4095027066787712",
+          "published_at": "2026-12-02",
+          "date_precision": "relative_hours",
+          "author": "硅基观察Pro"
+        },
+        {
+          "title": "大厂狂卷AI办公，基模公司闷声数钱",
+          "url": "https://www.36kr.com/p/4094999607362054",
+          "published_at": "2026-12-02",
+          "date_precision": "relative_hours",
+          "author": "阑夕"
+        },
+        {
+          "title": "IPO暴富之后，ANT员工居然不花钱？",
+          "url": "https://www.36kr.com/p/4094983536793472",
+          "published_at": "2026-12-02",
+          "date_precision": "relative_hours",
+          "author": "字母AI"
+        },
+        {
+          "title": "阿里把AI做成了美少女？这里面其实有大学问",
+          "url": "https://www.36kr.com/p/4094990953005572",
+          "published_at": "2026-12-02",
+          "date_precision": "relative_hours",
+          "author": "三易生活"
+        }
+      ],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "cac-ai",
+      "name": "国家网信办·网信发布（AI 相关）",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.cac.gov.cn/wxzw/wxfb/A093702index_1.htm",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 20 处，最新 2026-11-27；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "bytedance-seed",
+      "name": "字节跳动 Seed·博客与论文",
+      "core": false,
+      "method": "browser",
+      "checked_at": "2026-12-02T21:51:06+00:00",
+      "checked_url": "https://seed.bytedance.com/research",
+      "status": "partial",
+      "evidence": "渲染后 Blog 最新 2026.11.09、Publication 最新 2026.10.25，窗口内 0 条；未核对模型分类及完整论文列表。（05:5x 采集阶段浏览器补查结果复用）",
+      "items": [],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "minimax",
+      "name": "MiniMax·News & Updates",
+      "core": false,
+      "method": "browser",
+      "checked_at": "2026-12-02T21:51:06+00:00",
+      "checked_url": "https://www.minimax.io/news",
+      "status": "partial",
+      "evidence": "渲染后新闻卡片最新 2026-09-11，窗口内 0 条；未点 Load More、未核对导航中模型发布文章。（05:5x 采集阶段浏览器补查结果复用）",
+      "items": [],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "techcrunch-ai",
+      "name": "TechCrunch",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://techcrunch.com/category/artificial-intelligence/",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 50 处，最新 2026-12-02；窗口内 19 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [
+        {
+          "title": "Russell Brandom",
+          "url": "https://techcrunch.com/author/russell-brandom/",
+          "published_at": "2026-12-02"
+        },
+        {
+          "title": "Rebecca Bellan",
+          "url": "https://techcrunch.com/author/rebecca-bellan/",
+          "published_at": "2026-12-02"
+        },
+        {
+          "title": "Kirsten Korosec",
+          "url": "https://techcrunch.com/author/kirsten-korosec/",
+          "published_at": "2026-12-02"
+        },
+        {
+          "title": "Julie Bort",
+          "url": "https://techcrunch.com/author/julie-bort/",
+          "published_at": "2026-12-02"
+        },
+        {
+          "title": "Jagmeet Singh",
+          "url": "https://techcrunch.com/author/jagmeet-singh/",
+          "published_at": "2026-12-02"
+        },
+        {
+          "title": "Ivan Mehta",
+          "url": "https://techcrunch.com/author/ivan-mehta/",
+          "published_at": "2026-12-02"
+        },
+        {
+          "title": "Amanda Silberling",
+          "url": "https://techcrunch.com/author/amanda-silberling/",
+          "published_at": "2026-12-02"
+        },
+        {
+          "title": "Aisha Malik",
+          "url": "https://techcrunch.com/author/aisha-malik/",
+          "published_at": "2026-12-02"
+        },
+        {
+          "title": "Tim Fernholz",
+          "url": "https://techcrunch.com/author/tim-fernholz/",
+          "published_at": "2026-12-01"
+        },
+        {
+          "title": "Tim De Chant",
+          "url": "https://techcrunch.com/author/tim-de-chant/",
+          "published_at": "2026-12-01"
+        },
+        {
+          "title": "Sarah Perez",
+          "url": "https://techcrunch.com/author/sarah-perez/",
+          "published_at": "2026-12-01"
+        },
+        {
+          "title": "Russell Brandom",
+          "url": "https://techcrunch.com/author/russell-brandom/",
+          "published_at": "2026-12-01"
+        },
+        {
+          "title": "Rebecca Bellan",
+          "url": "https://techcrunch.com/author/rebecca-bellan/",
+          "published_at": "2026-12-01"
+        },
+        {
+          "title": "Marina Temkin",
+          "url": "https://techcrunch.com/author/marina-temkin/",
+          "published_at": "2026-12-01"
+        },
+        {
+          "title": "Lucas Ropek",
+          "url": "https://techcrunch.com/author/lucas-ropek/",
+          "published_at": "2026-12-01"
+        },
+        {
+          "title": "Julie Bort",
+          "url": "https://techcrunch.com/author/julie-bort/",
+          "published_at": "2026-12-01"
+        },
+        {
+          "title": "Jagmeet Singh",
+          "url": "https://techcrunch.com/author/jagmeet-singh/",
+          "published_at": "2026-12-01"
+        },
+        {
+          "title": "Amanda Silberling",
+          "url": "https://techcrunch.com/author/amanda-silberling/",
+          "published_at": "2026-12-01"
+        },
+        {
+          "title": "Aisha Malik",
+          "url": "https://techcrunch.com/author/aisha-malik/",
+          "published_at": "2026-12-01"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "ars-technica-ai",
+      "name": "Ars Technica",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://arstechnica.com/ai/",
+      "status": "failed",
+      "evidence": "HTTPError: HTTP Error 403: Forbidden",
+      "items": [],
+      "script_status": "failed"
+    },
+    {
+      "source_id": "mit-technology-review-ai",
+      "name": "MIT Technology Review",
+      "core": false,
+      "method": "browser",
+      "checked_at": "2026-12-02T21:51:06+00:00",
+      "checked_url": "https://www.technologyreview.com/topic/artificial-intelligence/",
+      "status": "partial",
+      "evidence": "渲染后读取栏目文章链接（URL 含日期），窗口内 2 条（日期精度到天）。（05:5x 采集阶段内置浏览器补查结果复用；05:48—06:00 最后一段未再用浏览器复查，记 partial）",
+      "items": [
+        {
+          "title": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
+          "url": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
+          "published_at": "2026-12-01",
+          "date_precision": "day"
+        },
+        {
+          "title": "Building the next cognitive network",
+          "url": "https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/",
+          "published_at": "2026-12-01",
+          "date_precision": "day",
+          "note": "可能为赞助内容，待核"
+        }
+      ],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "404-media",
+      "name": "404 Media",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.404media.co/",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 36 处，最新 2026-12-02；窗口内 4 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [
+        {
+          "title": "Joseph Cox",
+          "url": "/author/joseph-cox/",
+          "published_at": "2026-12-02"
+        },
+        {
+          "title": "Janus Rose",
+          "url": "/author/janus/",
+          "published_at": "2026-12-02"
+        },
+        {
+          "title": "Samantha Cole",
+          "url": "/author/samantha-cole/",
+          "published_at": "2026-12-01"
+        },
+        {
+          "title": "",
+          "url": "",
+          "published_at": "2026-12-01"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "wired-ai",
+      "name": "WIRED",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.wired.com/feed/tag/ai/latest/rss",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-12-02T19:38:13+00:00；窗口内 9 条",
+      "items": [
+        {
+          "title": "Don’t Panic: AI Is Still Too Lazy to Improve Itself (For Now)",
+          "url": "https://www.wired.com/story/dont-panic-ai-is-still-too-lazy-to-improve-itself-for-now/",
+          "published_at": "2026-12-02T19:38:13+00:00"
+        },
+        {
+          "title": "Popular Deepfake ‘Nudify’ Apps Are Still Available in Europe Despite Ban",
+          "url": "https://www.wired.com/story/deepfake-nude-ban-in-europe-not-working/",
+          "published_at": "2026-12-02T16:53:30+00:00"
+        },
+        {
+          "title": "AI Has So Many Problems. Local AI Might Solve Them All",
+          "url": "https://www.wired.com/story/ai-has-so-many-problems-local-ai-might-solve-them-all/",
+          "published_at": "2026-12-02T11:00:00+00:00"
+        },
+        {
+          "title": "Elon Musk’s Neuralink Widens Its Lead in the Brain Implant Race",
+          "url": "https://www.wired.com/story/elon-musk-neuralink-widens-lead-in-brain-implant-race/",
+          "published_at": "2026-12-01T20:42:45+00:00"
+        },
+        {
+          "title": "Amazon Says Its Open-Weight Ergo AI Model Is the ‘Most Capable’ to Date",
+          "url": "https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/",
+          "published_at": "2026-12-01T17:35:16+00:00"
+        },
+        {
+          "title": "‘Get a Grip!’ David Fincher, Alanis Morissette, and Margaret Atwood Piss Off Their Fans With AI",
+          "url": "https://www.wired.com/story/major-artists-and-creatives-are-pissing-off-fans-with-ai/",
+          "published_at": "2026-12-01T16:08:37+00:00"
+        },
+        {
+          "title": "YouTube Used AI to Make Your Year-End Recap Extremely Personal",
+          "url": "https://www.wired.com/story/youtube-year-end-recaps-generative-ai/",
+          "published_at": "2026-12-01T14:00:00+00:00"
+        },
+        {
+          "title": "Hunter Schafer and Michelle Yeoh Are Sci-Fi’s New Favorite Duo",
+          "url": "https://www.wired.com/story/hunter-schafer-and-michelle-yeoh-blade-runner-2099/",
+          "published_at": "2026-12-01T11:00:00+00:00"
+        },
+        {
+          "title": "The Inside Story of How ‘Blade Runner 2099’ Re-Creates One of Sci-Fi’s Most Iconic Worlds",
+          "url": "https://www.wired.com/story/blade-runner-2099-behind-the-scenes/",
+          "published_at": "2026-12-01T11:00:00+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "the-verge-ai",
+      "name": "The Verge",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-12-02T14:01:43-05:00；窗口内 10 条",
+      "items": [
+        {
+          "title": "Google says its new Gemini 4 voice model is faster — and can speak before you do",
+          "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
+          "published_at": "2026-12-02T14:01:43-05:00"
+        },
+        {
+          "title": "Instagram bans ‘unlabeled realistic AI content’ from recommendations",
+          "url": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked",
+          "published_at": "2026-12-02T11:00:00-05:00"
+        },
+        {
+          "title": "OpenAI just dropped the cost of Dots by $80 a month",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1048500/openai-chatgpt-dots-plus-mobile-redesign",
+          "published_at": "2026-12-02T09:30:00-05:00"
+        },
+        {
+          "title": "Google makes it easier to find your favorite websites in Search, Discover, and AI Mode",
+          "url": "https://www.theverge.com/tech/1048580/google-favorites-search-news-discover-ai-summaries",
+          "published_at": "2026-12-02T07:27:57-05:00"
+        },
+        {
+          "title": "Will Congress hunt Jensen Huang for sport?",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1048495/jensen-huang-donald-trump-ai-politics",
+          "published_at": "2026-12-02T07:00:00-05:00"
+        },
+        {
+          "title": "Google will allow you to opt out of AI training without losing your search history",
+          "url": "https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history",
+          "published_at": "2026-12-01T17:15:33-05:00"
+        },
+        {
+          "title": "Anthropic seemed poised to end privacy — then its research dropped",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped",
+          "published_at": "2026-12-01T16:07:43-05:00"
+        },
+        {
+          "title": "Google reportedly plans to ‘fundamentally shift’ Search with AI",
+          "url": "https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report",
+          "published_at": "2026-12-01T15:45:10-05:00"
+        },
+        {
+          "title": "Muse Charm launches this week, and it’s going on sale today",
+          "url": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+          "published_at": "2026-12-01T12:34:13-05:00"
+        },
+        {
+          "title": "Read Jensen Huang’s opening remarks to Congress: ‘I made serious mistakes’",
+          "url": "https://www.theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress",
+          "published_at": "2026-12-01T10:21:28-05:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "cloudflare-ai",
+      "name": "Cloudflare AI",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://blog.cloudflare.com/tag/ai/rss/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-12-01T01:04:14+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "meta-engineering",
+      "name": "Meta Engineering",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://engineering.fb.com/feed/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 9 条，带日期 9 条，最新 2026-11-18T17:00:00+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "hacker-news-ai",
+      "name": "Hacker News",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://news.ycombinator.com/rss",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 30 条，带日期 30 条，最新 2026-12-02T21:52:43+00:00；窗口内 27 条",
+      "items": [
+        {
+          "title": "NSA advises immediate transition to post-quantum cryptography",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+          "published_at": "2026-12-02T15:52:27+00:00"
+        },
+        {
+          "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+          "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+          "published_at": "2026-12-02T21:26:00+00:00"
+        },
+        {
+          "title": "What to Make of the NSA Advisory",
+          "url": "https://words.filippo.io/nsa-advisory/",
+          "published_at": "2026-12-02T19:24:41+00:00"
+        },
+        {
+          "title": "Anthropic and OpenAI should release their secret internal models",
+          "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+          "published_at": "2026-12-02T20:28:54+00:00"
+        },
+        {
+          "title": "OpenSSH Post-Quantum Cryptography",
+          "url": "https://www.openssh.org/pq.html",
+          "published_at": "2026-12-02T19:42:32+00:00"
+        },
+        {
+          "title": "Amber Eye: a Slay the Spire engine approaching top-level play",
+          "url": "https://8e9f.github.io/amber_eye/",
+          "published_at": "2026-12-02T18:38:35+00:00"
+        },
+        {
+          "title": "Zig gets improved float parser/formatter",
+          "url": "https://codeberg.org/ziglang/zig/pulls/37793",
+          "published_at": "2026-12-02T18:42:21+00:00"
+        },
+        {
+          "title": "Nvidia Partners with SpaceX to Launch Datacenters into Space",
+          "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+          "published_at": "2026-12-02T15:41:51+00:00"
+        },
+        {
+          "title": "The Rights Monster Legal, Ethical, and Scientific Problems with AI Personhood",
+          "url": "https://therightsmonster.org/",
+          "published_at": "2026-12-02T20:55:39+00:00"
+        },
+        {
+          "title": "AI adoption is an org design problem",
+          "url": "https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem",
+          "published_at": "2026-12-02T18:22:32+00:00"
+        },
+        {
+          "title": "Truss: A programming language optimized for agent-written software",
+          "url": "https://github.com/finiteloop/truss",
+          "published_at": "2026-12-02T18:51:35+00:00"
+        },
+        {
+          "title": "Subminute CI",
+          "url": "https://engineering.moab.com/posts/subminute-ci/",
+          "published_at": "2026-12-02T17:54:06+00:00"
+        },
+        {
+          "title": "Ask HN: Who is hiring? (December 2026)",
+          "url": "https://news.ycombinator.com/item?id=50716606",
+          "published_at": "2026-12-01T16:01:40+00:00"
+        },
+        {
+          "title": "Laravel Go",
+          "url": "https://github.com/laravel/go",
+          "published_at": "2026-12-02T18:16:11+00:00"
+        },
+        {
+          "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
+          "url": "https://deepmind.google/models/gemma/cellgemma/",
+          "published_at": "2026-12-02T08:41:23+00:00"
+        },
+        {
+          "title": "After a year of tinkering, my factory is finally running smoothly",
+          "url": "https://twitter.com/Steve_Yegge/status/2127977854944288923",
+          "published_at": "2026-12-02T21:52:43+00:00"
+        },
+        {
+          "title": "Show HN: Open-source guitar practice studio with stem extraction and NAM rigs",
+          "url": "https://guitarist.tools",
+          "published_at": "2026-12-02T20:40:38+00:00"
+        },
+        {
+          "title": "The end of freelance web development",
+          "url": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
+          "published_at": "2026-12-02T18:00:41+00:00"
+        },
+        {
+          "title": "Show HN: Pryzmera – Fast PDF viewer, over 1200x faster rendering than Acrobat",
+          "url": "https://pryzmera.com/",
+          "published_at": "2026-12-02T15:27:15+00:00"
+        },
+        {
+          "title": "Ask HN: Who wants to be hired? (December 2026)",
+          "url": "https://news.ycombinator.com/item?id=50716605",
+          "published_at": "2026-12-01T16:01:40+00:00"
+        },
+        {
+          "title": "NPM crossed 1T monthly downloads in September",
+          "url": "https://jonchurch.com/npm-global-trend/",
+          "published_at": "2026-12-02T18:45:29+00:00"
+        },
+        {
+          "title": "The Uberization of Software",
+          "url": "https://lsrx.net/blog/the-uberization-of-software",
+          "published_at": "2026-12-02T20:32:14+00:00"
+        },
+        {
+          "title": "Meta Announces IRL App",
+          "url": "https://irl.meta.com/",
+          "published_at": "2026-12-02T18:07:08+00:00"
+        },
+        {
+          "title": "Finding faster quantum algorithms with agents and formal verification",
+          "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+          "published_at": "2026-12-02T16:20:23+00:00"
+        },
+        {
+          "title": "A Counterexample to the Invariant Subspace Problem on ℓ²",
+          "url": "https://www.alphaxiv.org/abs/2612.invariant-subspace-problem-counterexample",
+          "published_at": "2026-12-02T18:35:01+00:00"
+        },
+        {
+          "title": "Autostep (YC P26) Is Hiring – AI/Software Engineering Contractor",
+          "url": "https://jobs.dover.com/autostep/6464a6d6-7483-4496-83c3-4e373e7b9244",
+          "published_at": "2026-12-02T12:00:58+00:00"
+        },
+        {
+          "title": "Apple honors Warren Buffett on their homepage",
+          "url": "https://www.apple.com",
+          "published_at": "2026-12-02T17:21:17+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "import-ai",
+      "name": "Import AI",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://importai.substack.com/feed",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-30T13:31:36+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "bens-bites",
+      "name": "Ben's Bites",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.bensbites.com/feed",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-12-01T14:03:50+00:00；窗口内 1 条",
+      "items": [
+        {
+          "title": "How do you know what to ask AI",
+          "url": "https://www.bensbites.com/p/how-do-you-know-what-to-ask-ai",
+          "published_at": "2026-12-01T14:03:50+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "latent-space",
+      "name": "Latent Space",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.latent.space/feed",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-12-02T00:02:51+00:00；窗口内 2 条",
+      "items": [
+        {
+          "title": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?",
+          "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+          "published_at": "2026-12-02T00:02:51+00:00"
+        },
+        {
+          "title": "How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero",
+          "url": "https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/",
+          "published_at": "2026-12-01T20:18:12+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "interconnects",
+      "name": "Interconnects",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.interconnects.ai/feed",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-12-02T19:56:47+00:00；窗口内 1 条",
+      "items": [
+        {
+          "title": "Podcast #21: Amazon's Ergo Open Model, US-China Gap Check-In, Escalating Geopolitics, and 2027 RSI Predictions",
+          "url": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
+          "published_at": "2026-12-02T19:56:47+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "ai-snake-oil",
+      "name": "AI as Normal Technology",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.normaltech.ai/feed",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-23T20:12:32+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "one-useful-thing",
+      "name": "One Useful Thing",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.oneusefulthing.org/feed",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-30T22:03:20+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "simon-willison",
+      "name": "Simon Willison's Weblog",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://simonwillison.net/atom/everything/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 30 条，带日期 30 条，最新 2026-12-01T23:59:01+00:00；窗口内 5 条",
+      "items": [
+        {
+          "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
+          "url": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
+          "published_at": "2026-12-01T23:59:01+00:00"
+        },
+        {
+          "title": "datasette 1.0a46",
+          "url": "https://simonwillison.net/2026/Dec/1/datasette-2/",
+          "published_at": "2026-12-01T23:08:10+00:00"
+        },
+        {
+          "title": "ty 1.0",
+          "url": "https://simonwillison.net/2026/Dec/1/ty/",
+          "published_at": "2026-12-01T21:53:09+00:00"
+        },
+        {
+          "title": "AT Protocol: The Spaces Public Beta is Now Live",
+          "url": "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
+          "published_at": "2026-12-01T20:48:54+00:00"
+        },
+        {
+          "title": "Quoting Josh Dunsterville",
+          "url": "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
+          "published_at": "2026-12-01T16:10:18+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "qbitai",
+      "name": "量子位",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.qbitai.com/feed",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-12-02T06:22:10+00:00；窗口内 8 条",
+      "items": [
+        {
+          "title": "刚刚，「云计算一哥」首个开源大模型发布！有美版DeepSeek那味儿了",
+          "url": "https://www.qbitai.com/2026/12/514404.html",
+          "published_at": "2026-12-02T06:22:10+00:00"
+        },
+        {
+          "title": "OmAI联汇再获资本青睐完成新一轮融资，加速领跑物理AI基础模型",
+          "url": "https://www.qbitai.com/2026/12/514400.html",
+          "published_at": "2026-12-02T06:04:44+00:00"
+        },
+        {
+          "title": "倒计时7天！一年一度的AI年度大戏，不要错过！",
+          "url": "https://www.qbitai.com/2026/12/514391.html",
+          "published_at": "2026-12-02T03:17:08+00:00"
+        },
+        {
+          "title": "蔚来盈利不再是新闻，但这季度投资长鑫多赚了8.4亿",
+          "url": "https://www.qbitai.com/2026/12/514369.html",
+          "published_at": "2026-12-02T02:10:47+00:00"
+        },
+        {
+          "title": "黄仁勋缺席GTC，英伟达照样放开源大招：旗舰开源模型更新，主攻Coding和Agent",
+          "url": "https://www.qbitai.com/2026/12/514331.html",
+          "published_at": "2026-12-02T00:05:16+00:00"
+        },
+        {
+          "title": "万台无人车集体变身老司机！九识世界模型+VLA上车，专治马路“鬼探头”",
+          "url": "https://www.qbitai.com/2026/12/514312.html",
+          "published_at": "2026-12-01T15:03:19+00:00"
+        },
+        {
+          "title": "让怪兽在游戏中跳“闪身步”，总共分几步？",
+          "url": "https://www.qbitai.com/2026/12/514272.html",
+          "published_at": "2026-12-01T13:33:08+00:00"
+        },
+        {
+          "title": "自动驾驶大模型的六个问题，小米想明白了什么？深入解读小米自驾团队最新技术报告DriveFoundry",
+          "url": "https://www.qbitai.com/2026/12/514239.html",
+          "published_at": "2026-12-01T10:30:08+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "aws-ml-blog",
+      "name": "AWS AI Blog",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-30T18:55:54+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "google-research",
+      "name": "Google Research Blog",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://research.google/blog/rss/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 100 条，带日期 100 条，最新 2026-11-30T19:25:53+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "github-ai-ml",
+      "name": "GitHub Blog · AI & ML",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://github.blog/ai-and-ml/feed/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-12-02T18:30:34+00:00；窗口内 1 条",
+      "items": [
+        {
+          "title": "How do you build securely when AI is writing more of the code?",
+          "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+          "published_at": "2026-12-02T18:30:34+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "databricks-research",
+      "name": "Databricks Research",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.databricks.com/blog/category/research",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 13 处，最新 2026-10-20；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "amazon-science",
+      "name": "Amazon Science Blog",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-02T22:04:31+00:00",
+      "checked_url": "https://www.amazon.science/index.rss",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 25 条，带日期 25 条，最新 2026-11-30T20:27:35+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    }
+  ],
+  "config_commit": "22dc1181c2f542f360afaf4cd0797a01f4cc88a4",
+  "upstream_acceptance": {
+    "upstream_commit": "f6fce817823797daca7ca39a45638cc794ba2a17",
+    "upstream_receipt": "data/news-runs/2026-12-03-receipts.json",
+    "reused": [
+      "05:48 采集阶段的上游条目与逐源收据",
+      "05:5x 采集阶段 7 个浏览器源的内置浏览器补查结果（openreview 未查）"
+    ],
+    "prepare_rerun_until": "2026-12-02T22:00:00Z",
+    "note": "06:00 准备阶段以 --until 2026-12-02T22:00:00Z --hours 36 重跑脚本源，覆盖 05:48—06:00 增量；浏览器源复用采集阶段结果，最后 12 分钟未复查，统一记 partial"
+  }
+}
