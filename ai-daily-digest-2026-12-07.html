@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 2026-12-07 · 谷歌 DeepMind 公开 Formal Papers，用 AI 把大批论文译成 Lean 4 并机器检查；LLM 蜜罐四周数据：暴露的模型服务几小时内被扫到</title>
+<meta name="description" content="谷歌 DeepMind 公开 Formal Papers 与共享库 PaperLib，用 AI 把大批数学和计算机论文译成 Lean 4 并机器检查，说明里直言“预计会有错误”。Vectoral 公布四周大模型蜜罐数据，伪装的模型服务五小时内迎来恶意请求，探测 MCP 接口的地址比调用模型的还多。swyx 提出用四种瓶颈和约束理论排查 AI 工程问题；另有 Datasette Agent 试用、OpenSSH 后量子组合签名和每日椭圆曲线破解榜。">
+<link rel="canonical" href="https://yawnzhao.github.io/ai-daily/ai-daily-digest-2026-12-07.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 日报 2026-12-07 · 谷歌 DeepMind 公开 Formal Papers，用 AI 把大批论文译成 Lean 4 并机器检查；LLM 蜜罐四周数据：暴露的模型服务几小时内被扫到">
+<meta property="og:description" content="谷歌 DeepMind 公开 Formal Papers 与共享库 PaperLib，用 AI 把大批数学和计算机论文译成 Lean 4 并机器检查，说明里直言“预计会有错误”。Vectoral 公布四周大模型蜜罐数据，伪装的模型服务五小时内迎来恶意请求，探测 MCP 接口的地址比调用模型的还多。swyx 提出用四种瓶颈和约束理论排查 AI 工程问题；另有 Datasette Agent 试用、OpenSSH 后量子组合签名和每日椭圆曲线破解榜。">
+<meta property="og:url" content="https://yawnzhao.github.io/ai-daily/ai-daily-digest-2026-12-07.html">
+<meta property="og:site_name" content="AI 日报">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-size='17' font-family='-apple-system,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="https://yawnzhao.github.io/ai-daily/feed.xml">
+<style>
+  :root {
+    --bg: #f7f7f9;
+    --card: #ffffff;
+    --card-hover: #fafafc;
+    --border: #e5e5ea;
+    --accent: #e8794c;
+    --accent-dim: #d26a3c;
+    --accent-text: #c2410c;
+    --text: #1a1a1f;
+    --text-dim: #4a4a54;
+    --text-muted: #6e6e78;
+    --tag-bg: #f0f0f5;
+    --green: #16a34a;
+    --blue: #2563eb;
+    --red: #dc2626;
+    --yellow: #d97706;
+    --purple: #7c3aed;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+
+  .issue-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 28px; font-size: 14px; }
+  .issue-nav a { color: var(--accent-text); text-decoration: none; border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 6px 14px; }
+  .issue-nav a:hover { border-color: var(--accent-dim); }
+  .issue-nav .spacer { margin-left: auto; }
+  .issue-nav-bottom { margin: 36px 0 0; border-top: 1px solid var(--border); padding-top: 24px; }
+  .play-btn:focus-visible, .progress-bar:focus-visible, .issue-nav a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+  .header { text-align: center; padding: 40px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+  .header .logo { font-size: 14px; letter-spacing: 4px; color: var(--accent-text); text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
+  .header h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+  .header .date { font-size: 15px; color: var(--text-dim); }
+  .header .stats { display: flex; justify-content: center; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
+  .header .stat { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); }
+  .header .stat .num { color: var(--accent-text); font-weight: 700; font-size: 16px; }
+
+  .section { margin-bottom: 48px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .section-header .icon { font-size: 22px; }
+  .section-header h2 { font-size: 20px; font-weight: 700; }
+  .section-header .tag { font-size: 12px; color: var(--text-muted); margin-left: auto; background: var(--tag-bg); padding: 3px 10px; border-radius: 4px; }
+
+  .focus-box { background: linear-gradient(135deg, rgba(232,121,76,0.12) 0%, rgba(232,121,76,0.03) 100%); border: 1px solid rgba(232,121,76,0.25); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; }
+  .focus-box .label { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .focus-box .content { font-size: 15px; line-height: 1.8; color: var(--text); }
+
+  .news-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 12px; transition: background 0.2s, border-color 0.2s; }
+  .news-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .news-item .news-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .news-item .badge { flex-shrink: 0; font-size: 11px; padding: 2px 8px; border-radius: 3px; font-weight: 600; margin-top: 4px; }
+  .badge-hot { background: rgba(248,113,113,0.15); color: var(--red); }
+  .badge-model { background: rgba(96,165,250,0.15); color: var(--blue); }
+  .badge-money { background: rgba(74,222,128,0.15); color: var(--green); }
+  .badge-safety { background: rgba(251,191,36,0.15); color: var(--yellow); }
+  .badge-policy { background: rgba(167,139,250,0.15); color: var(--purple); }
+  .badge-infra { background: rgba(232,121,76,0.15); color: var(--accent-text); }
+
+  .news-item h3 { font-size: 16px; font-weight: 600; line-height: 1.5; }
+  .news-item p { font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-top: 4px; }
+  .news-item .source { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+  .news-item a { color: var(--accent-text); text-decoration: none; }
+  .news-item a:hover { text-decoration: underline; }
+
+  .insight-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .insight-card .insight-banner { background: linear-gradient(135deg, #fff7f2 0%, #fff 100%); padding: 24px 28px; border-bottom: 1px solid var(--border); }
+  .insight-card .insight-banner .meta { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .insight-card .insight-banner h3 { font-size: 19px; font-weight: 700; line-height: 1.5; }
+  .insight-card .insight-body { padding: 24px 28px; }
+  .insight-card .insight-body p { font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 16px; }
+  .insight-card .insight-body strong { color: var(--text); font-weight: 600; }
+  .insight-card .key-points { list-style: none; padding: 0; margin: 16px 0; }
+  .insight-card .key-points li { font-size: 14px; color: var(--text-dim); padding: 6px 0 6px 18px; position: relative; line-height: 1.7; }
+  .insight-card .key-points li::before { content: '\25B8'; position: absolute; left: 0; color: var(--accent-text); }
+
+  .oneliner { background: rgba(232,121,76,0.08); border-left: 3px solid var(--accent); padding: 14px 20px; border-radius: 0 8px 8px 0; margin-top: 20px; font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.6; }
+
+  .paper-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; transition: background 0.2s, border-color 0.2s; }
+  .paper-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .paper-item .paper-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .paper-item .paper-num { flex-shrink: 0; font-size: 18px; font-weight: 800; color: var(--accent-text); min-width: 28px; }
+  .paper-item .paper-title { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
+  .paper-item .paper-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .paper-item .paper-tag { font-size: 11px; color: var(--text-muted); background: var(--tag-bg); padding: 2px 8px; border-radius: 3px; }
+  .paper-item .paper-body { font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 12px; }
+  .paper-item .paper-body strong { color: var(--text); font-weight: 600; }
+  .paper-item .paper-takeaways { list-style: none; padding: 0; margin: 0 0 12px 0; border-left: 2px solid rgba(232,121,76,0.3); padding-left: 16px; }
+  .paper-item .paper-takeaways li { font-size: 13px; color: var(--text-dim); line-height: 1.7; padding: 3px 0; }
+  .paper-item .paper-link { font-size: 12px; color: var(--accent-text); text-decoration: none; }
+  .paper-item .paper-link:hover { text-decoration: underline; }
+  .paper-also { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-top: 16px; }
+  .paper-also .paper-also-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .paper-also .paper-also-item { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+  .paper-also .paper-also-item:last-child { border-bottom: none; }
+  .paper-also .paper-also-num { color: var(--accent-text); font-weight: 700; flex-shrink: 0; }
+  .paper-also .paper-also-item a { color: var(--blue); text-decoration: none; font-size: 12px; }
+  .paper-also .paper-also-item a:hover { text-decoration: underline; }
+  .paper-observation { background: linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(37,99,235,0.02) 100%); border: 1px solid rgba(37,99,235,0.15); border-radius: 12px; padding: 18px 22px; margin-top: 20px; }
+  .paper-observation .label { font-size: 12px; color: var(--blue); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .paper-observation .content { font-size: 14px; line-height: 1.8; color: var(--text-dim); }
+  .paper-observation .content strong { color: var(--text); }
+
+  .oss-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 14px; transition: background 0.2s, border-color 0.2s; }
+  .oss-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .oss-rank { flex-shrink: 0; width: 28px; height: 28px; border-radius: 6px; background: var(--tag-bg); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--text-muted); }
+  .oss-rank.top { background: rgba(232,121,76,0.15); color: var(--accent-text); }
+  .oss-content { flex: 1; min-width: 0; }
+  .oss-content .oss-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .oss-content .oss-name { font-size: 15px; font-weight: 600; color: var(--text); }
+  .oss-content .oss-name a { color: var(--blue); text-decoration: none; }
+  .oss-content .oss-name a:hover { text-decoration: underline; }
+  .oss-stars { font-size: 12px; color: var(--yellow); font-weight: 600; }
+  .oss-license { font-size: 11px; color: var(--text-muted); background: var(--tag-bg); padding: 1px 6px; border-radius: 3px; }
+  .oss-content p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+  .audio-player { background: linear-gradient(135deg, #fff7f2 0%, #ffffff 100%); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px; margin-bottom: 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .audio-player .play-btn { flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%); border: none; color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(232,121,76,0.3); }
+  .audio-player .play-btn:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(232,121,76,0.45); }
+  .audio-player .play-btn:active { transform: scale(0.95); }
+  .audio-player .play-info { flex: 1; min-width: 200px; }
+  .audio-player .play-label { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+  .audio-player .play-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .audio-player .play-meta { font-size: 13px; color: var(--text-muted); }
+  .audio-player .progress-row { flex: 1 1 100%; display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  .audio-player .current-time, .audio-player .duration-time { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; min-width: 36px; text-align: center; }
+  .audio-player .progress-bar { flex: 1; height: 6px; background: var(--tag-bg); border-radius: 3px; overflow: hidden; cursor: pointer; position: relative; }
+  .audio-player .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent) 0%, var(--accent-dim) 100%); border-radius: 3px; transition: width 0.1s linear; }
+  .audio-player audio { display: none; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 14px 40px; }
+    .header h1 { font-size: 24px; }
+    .news-item, .oss-item { padding: 14px 16px; }
+    .insight-card .insight-banner, .insight-card .insight-body { padding: 18px 20px; }
+  }
+  /* Collapsed source catalog. */
+  .source-catalog > summary { cursor: pointer; }
+  .source-catalog > summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 5px; }
+  .source-catalog-count { font-weight: 400; color: var(--text-muted); margin-left: 8px; letter-spacing: 0; }
+  .source-catalog-list { list-style: none; padding: 0; margin: 8px 0 0; }
+  .source-catalog-list li { display: grid; grid-template-columns: minmax(0, 1fr) 144px; align-items: start; gap: 20px; padding: 13px 0; border-top: 1px solid var(--border); }
+  .source-catalog-list a { color: var(--text); line-height: 1.6; text-decoration: none; overflow-wrap: anywhere; }
+  .source-catalog-list a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .source-catalog-list a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+  .source-catalog-name { color: var(--text-muted); text-align: right; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    .source-catalog-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 0; }
+    .source-catalog-name { text-align: left; }
+  }
+  .source-catalog-original { display: block; margin-top: 4px; font-size: 12px; line-height: 1.55; color: var(--text-muted, #6b7280); }
+</style>
+</head>
+<body>
+
+<nav class="issue-nav" aria-label="日报导航" data-nav="top"><a href="index.html">← 全部日报</a><span class="spacer"></span><a href="ai-daily-digest-2026-12-06.html">上一期 · 12-06</a></nav>
+
+<!-- ===== Header ===== -->
+<header class="header">
+  <div class="logo">AI Daily Digest</div>
+  <h1>AI 日报</h1>
+  <div class="date"><time datetime="2026-12-07">2026年12月7日 · 星期一 · 第 92 期</time></div>
+  <div class="stats">
+    <div class="stat"><span class="num">4</span>个板块</div>
+    <div class="stat"><span class="num">5</span>条资讯</div>
+    <div class="stat"><span class="num">0</span>篇论文</div>
+    <div class="stat"><span class="num">0</span>个开源项目</div>
+    <div class="stat">覆盖过去 <span class="num">24</span> 小时</div>
+  </div>
+</header>
+
+<!-- ===== Audio Player ===== -->
+<div class="audio-player"><div class="play-info"><div class="play-label">语音简报</div><div class="play-title">AI 日报 · 2026年12月7日</div><div class="play-meta">语音版制作中 · <a href="https://www.xiaoyuzhoufm.com/podcast/6aa034c1002d4e51bf4b4f31" target="_blank" rel="noopener">前往小宇宙节目页</a></div></div></div>
+<script>var AUDIO_SRC = "";</script>
+
+<main id="main">
+
+<!-- 四个板块的结构见任意一期已发布页面；类名保持一致，不要新增自定义样式。
+     每日精选：.section > .section-header + .focus-box + .news-item*
+     行业洞见：.section > .insight-card > .insight-banner + .insight-body（内含 .focus-box、p、.key-points、.oneliner）
+     论文速递：.section > .paper-item*
+     开源解读：.section > .oss-item* + .oneliner
+     所有外链写成 <a href="https://..." target="_blank" rel="noopener">。 -->
+<div class="section" id="featured"><div class="section-header"><span class="icon">📰</span><h2>每日精选</h2><span class="tag">3 条核心资讯</span></div><div class="focus-box"><div class="label">今日焦点</div><div class="content">谷歌 DeepMind 公开 Formal Papers 与共享库 PaperLib，用 AI 把大批数学和计算机论文译成 Lean 4 并机器检查，说明里直言“预计会有错误”。Vectoral 公布四周大模型蜜罐数据，伪装的模型服务五小时内迎来恶意请求，探测 MCP 接口的地址比调用模型的还多。swyx 提出用四种瓶颈和约束理论排查 AI 工程问题；另有 Datasette Agent 试用、OpenSSH 后量子组合签名和每日椭圆曲线破解榜。</div></div><div class="news-item" id="deepmind-formal-papers"><div class="news-head"><span class="badge badge-model">研究进展</span><h3>谷歌 DeepMind 公开 Formal Papers：AI 把大批数学和计算机论文译成 Lean 4 并机器检查，附共享库 PaperLib</h3></div><p>谷歌 DeepMind 在 GitHub 上公开了 Formal Papers 项目。按项目说明，这是一套用 Lean 4 写成、经过机器检查的数学和计算机科学形式化合集，由 AI 系统自主生成。项目分成一个核心库和按论文发表年代划分的子仓库：核心仓库只放共享库 PaperLib，形式化好的论文放在“formal-papers-2026”“formal-papers-2025”直到 1980 年代及更早的分期仓库里，每篇论文是一个独立的 Lean 项目，项目说明给出了只拉取单篇论文、单独编译检查的步骤。本刊在 GitHub 上数到 42 个分期仓库，核心仓库建立于 12 月 4 日。</p><p>项目说明解释了为什么要单独做 PaperLib：形式化一篇研究论文，最费力的常常是补齐 Mathlib 等共享库里还没有的背景理论；Mathlib 是 Lean 社区维护的共享数学库。PaperLib 建在 Mathlib、TauCeti、cslib 和 cslib-frontier 之上，覆盖更广、但打磨得没那么细；上游库补上相应内容后，PaperLib 会把这部分逐步撤掉。论文用到某个证明需要大量缺失理论的著名定理时，PaperLib 把它写成带标签的“megatheorem”（可译作“大定理”），背后是一条私有公理；Lean 的工具能逐篇追踪哪些结果依赖了它，等这个定理将来被正式证明，依赖会自动解除。</p><p>项目说明用一整节写“预计会有错误”。证明虽然经过 Lean 4 内核检查、没有用 sorry 占位，但定义和定理表述仍可能与原论文的本意不一致，可能被说错、简化或特殊化；megatheorem 本身没有被证明，表述一旦写错，证明检查发现不了，还会影响依赖它的结果。每篇论文附带的“形式化注记”记录了翻译中遇到的差异，项目说明强调，这些差异常常来自论文省略的约定、默认的前提或 AI 自己的翻译错误，不应被读成原论文有错；有多个版本的论文，也可能没有用最新版。项目请大家把内容当作实验性研究材料，发现错误可以在 GitHub 提问题。</p><p>据机器之心的报道（36氪转载，12 月 6 日），这批仓库收录了近 28000 篇论文的 Lean 4 形式化代码，超过九成是 2021 年以后的论文，2026 年一个仓库就有近 5500 篇。报道举了一个例子：一篇 2022 年关于 Jacobi 符号极值序列的论文，定理在 n 除以 4 余 3 的情形下给出的充要条件有遗漏，AI 在 n 等于 91（7 乘 13）时构造了反例。报道说，这类问题都不影响论文的核心结论，多数属于没写明的隐含假设或符号不一致。论文总数和各年份数量出自报道，本刊未逐一清点。</p><p><a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener">原文：GitHub</a></p><p><a href="https://www.36kr.com/p/4100198635734275" target="_blank" rel="noopener">延伸阅读：36氪</a></p><div class="source">来源：<a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener">GitHub</a> · 核心仓库 2026-12-04 17:14 UTC 建立；官方无单独发布公告，机器之心报道（36氪 2026-12-06 12:38 北京时间转载）称“今天”上传，按 48 小时补漏处理 · 核读 formal-papers 仓库 README 全文与分期仓库列表（GitHub 计 42 个 formal-papers-* 分期仓库）；论文总数、年份分布、Jacobi 符号例子出自机器之心报道全文，本刊未逐一核对；单篇形式化未抽查。</div></div><div class="news-item" id="vectoral-llm-honeypot"><div class="news-head"><span class="badge badge-model">平台安全</span><h3>Vectoral 公布大模型蜜罐四周数据：暴露的模型服务几小时内被扫到，来探测 MCP 接口的地址比调用模型的还多</h3></div><p>做欺诈与滥用检测的安全公司 Vectoral 12 月 5 日发布研究博客，作者 Matt Lenhard 今年六月写过转卖美国模型访问权限的“中转市场”，这次介绍的是他们为训练自家欺诈和滥用检测模型收集数据而搭建的大模型蜜罐网络：一批服务器伪装成常被人误配置、对外开放的 LiteLLM、vLLM 和 Ollama 服务，都不要求密钥，每台机器记录收到的所有请求。蜜罐 10 月下旬上线，四周内收到来自 11312 个地址的 426832 个请求。第一个恶意请求在上线五小时内就到了；一周之内，每天有 700 到 1000 个不同地址来访。38% 的地址只出现过一次，地址发送请求数的中位数是两次。</p><p>文章说，大多数访客并不是冲着模型来的。只有约 6% 的地址真正让模型生成过内容；约四分之三的请求是摸底，比如查模型列表、版本和健康状态。7.5% 的请求在找密钥和配置文件，例如 .env、.git 配置和云服务凭证，来自 1362 个地址；6.4% 是针对蜜罐根本没在运行的软件的漏洞利用。文章写道，一个开放的大模型端口，首先被当作一个开放的端口。作者说最新鲜的发现是：探测 MCP 服务器（也就是 AI 智能体连接的工具接口）的地址有 2161 个，比让模型生成内容的 630 个地址还多。按他们的统计，约 16% 的流量明显带有敌意，来自 22% 的地址。</p><p>不少访客会先确认模型是不是真的。最常见的是一道算羊的题，问农夫的羊跑掉之后圈里还剩几只，每次换数字，防止对方用预设答案糊弄；还有人要求模型报出底层模型的名字，或者解一道没法用固定回复通过的小谜题。越狱尝试很少，来自大约 33 个地址。对 Ollama 的滥用更值得注意：它有创建、复制、删除和下载模型的管理接口，没加认证时任何人都能调用。约 40 个请求试图用系统文件“创建模型”，实际是想读服务器上的文件；还有 175 个请求、来自 127 个地址，让蜜罐从 13 个只有裸 IP 的服务器下载名字不像真实模型的“模型”。作者说，他们的猜测是，这是在为调包做准备：在开放的 Ollama 服务器上，攻击者可以下载自己的模型，再用主人应用里已经在调用的名字替换掉，应用照常运行，没人察觉；他引用了 Phrack 第 73 期一篇关于后门模型的文章：这种模型平时表现正常，提示中出现触发词时，会通过自己的输出泄露所在机器上的文件，以此说明调包为什么值得攻击者花时间。作者说，那些反复出现的谜题、IP 地址和指纹，已经可以变成检测规则。他的结论是，Ollama、vLLM 或 LiteLLM 只要在没有认证的情况下暴露在互联网上，就会很快被扫描器找到。这篇博客发布于 12 月 5 日，早于本期 24 小时主窗口，属 48 小时补漏。</p><p><a href="https://vectoral.com/blog/llm-honeypot-network" target="_blank" rel="noopener">原文：Vectoral</a></p><div class="source">来源：<a href="https://vectoral.com/blog/llm-honeypot-network" target="_blank" rel="noopener">Vectoral</a> · 博客日期 2026-12-05（精度到天），早于 24 小时主窗口，属 48 小时补漏；HN 线索时间 2026-12-06 20:02 UTC · 核读博客全文（含请求分类表）；全部数字为该公司自报，原始数据未公开。</div></div><div class="news-item" id="swyx-ai-systems-engineering"><div class="news-head"><span class="badge badge-model">智能体</span><h3>swyx 发文主张“AI 系统工程”：遇到 AI 做不了的事，先找是哪种瓶颈卡住了</h3></div><p>Latent Space 网站 12 月 6 日刊出 swyx 的文章《AI 系统工程的理由》，这是他为 NeurIPS 2026 期间的 AI Engineer Sydney 准备的主题演讲的文字版。他说，“AI 工程师”这个说法兴起三年半后，他对行业讨论有点幻灭：社交媒体上充斥着夸张说法，同时又有人问，既然大家效率高了那么多，为什么看不出效果。他认为效果在显现，比如模型实验室的人均收入涨到原来的三倍，一些智能体公司的增长速度超过了历史上任何创业公司；但对更大范围的世界来说，企业财务负责人还说不清 AI 支出的回报，他引用高盛和美联储的估计说，AI 对 2026 年 GDP 的拉动只有 0.1%。</p><p>他的建议是像系统工程师那样找瓶颈。他提出，当你觉得今天没法用 AI 做某件事时，原因大致是四种约束之一：智能不够，即给它一切条件也做不出来，他认为模型已经在证明重大数学猜想，这一条正变得越来越不成立；效率不够，在现实预算里太贵，时间和钱都算成本；上下文不够，智能体没拿到完成任务所需的信息，对组织来说是检索和知识库，对个人来说是记忆和持续学习；吞吐不够，算力或接口限额撑不住所有任务，自己部署模型时多半卡在 GPU，用闭源模型时多半卡在接口限额。他说考虑过加一个“可靠性”瓶颈，但它往往可以归结为效率问题：多派几个智能体能提高可靠性，代价是更贵，再靠评测和后训练把成本降下来。</p><p>他也不满意常见的回答：人人都是产品工程师了、品味才是瓶颈、理解力或者野心才是瓶颈，说这些凭感觉，真诚但零散、不科学；如果 AI Engineer 大会上大家只是轮流指责当天的“稻草人”，他会认为这个领域是失败的。文章随后借用 Eliyahu M. Goldratt 1984 年在《目标》一书中提出的约束理论：找出约束、充分利用它、让其他环节服从这个决定、再提升约束、然后重复。他特别提到 Goldratt 的一个观点：现实中的大多数约束不是物理极限，而是组织结构、批量规则和交接流程这类制度约束。他还提醒“过度利用”的问题，这是他针对约束理论补充的一层：如果吞吐卡在瓶颈处，AI 却大量制造在制品，比如拉取请求、原型和分支，周期时间不会缩短，反而会暴涨。文章最后引入 Donella Meadows 的系统思考和“干预系统的十二个杠杆点”。这是一篇观点文章。</p><p><a href="https://latent.space/p/aisys/" target="_blank" rel="noopener">原文：Latent Space</a></p><div class="source">来源：<a href="https://latent.space/p/aisys/" target="_blank" rel="noopener">Latent Space</a> · 文章日期 2026-12-06（精度到天）；Latent Space 订阅源时间 2026-12-06 21:52 UTC · 核读文章全文；高盛与美联储的 GDP 估计为文中转引，原报告未读；按观点文章报道。</div></div><div class="paper-also"><div class="paper-also-title">其他动态</div><div class="paper-also-item" id="datasette-agent"><span class="paper-also-num">01</span><div><strong>Simon Willison 公开 Datasette Agent 试用：在 SQLite 数据库里帮人分析数据的 AI 助手</strong><p>开源数据工具 Datasette 的作者 Simon Willison 在“Datasette 降临节日历”第五天发布视频，介绍 Datasette Agent：一个帮人分析和探索 SQLite 数据库里数据的 AI 助手。视频还演示了它与 Datasette Charts 的配合，比如让智能体在图表上加注释，解释数据里的一段空缺。他说，视频是在 agent.datasette.io 预览实例上录的，任何人都可以用 GitHub 账号登录试用，要求登录只是为了防止滥用。第六天他又发布了 Datasette Apps：用 HTML 和 JavaScript 写的小应用，直接放在 Datasette 里，运行在沙箱中，只能在受控范围内对挂载的数据库执行查询；演示视频用它针对 iNaturalist 上的鹈鹕观测数据做了一个自定义仪表盘。</p><p><a href="https://simonwillison.net/2026/Dec/5/datasette-agent/" target="_blank" rel="noopener">原文：Simon Willison</a></p><p>来源：<a href="https://simonwillison.net/2026/Dec/5/datasette-agent/" target="_blank" rel="noopener">Simon Willison</a> · 订阅源时间 2026-12-05 23:57 UTC（北京时间 12-06 07:57） · 核读博客短文；视频未看，预览实例未试用。</p></div></div><div class="paper-also-item" id="openssh-composite-ecdlp-canary"><span class="paper-also-num">02</span><div><strong>后量子迁移继续：OpenSSH 加入 ML-DSA-87 与 P-384 组合签名，尚未默认启用；一个网站每天公开椭圆曲线破解挑战</strong><p>OpenSSH 的上游代码在北京时间 12 月 5 日傍晚合入一项提交，按 IETF 草案 draft-ietf-sshm-composite-sigs-01 加入 ML-DSA 87 与 ECDSA P-384 的组合签名，算法名为 ssh-mldsa87-p384，并配有对应的证书类型；提交说明写明，暂不默认启用。组合签名把一种后量子签名和一种传统签名绑在一起用。这项提交早于本期 24 小时主窗口，属 48 小时补漏；第 91 期报道过 OpenSSH 把新建密钥的默认类型改成 P-384 曲线上的 ECDSA。</p><p>另一个名为 ecdlp.live 的网站自称“椭圆曲线速通排行榜与金丝雀”，每天发布不同规模的椭圆曲线离散对数挑战，从浏览器里一秒就能解的热身题，到需要多块 GPU 的题目，再到 Ed25519、secp256k1、P-256、P-384 等实际在用的曲线。按 12 月 6 日的榜单，80 位规模的挑战有人用 21 小时 38 分解出，96 位及以上的挑战，包括全部生产用曲线，都没有经过验证的解答。网站把这些生产用曲线标在“生产使用线”以下，作为提醒性质的“金丝雀”。</p><p><a href="https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab9" target="_blank" rel="noopener">原文：GitHub</a></p><p><a href="https://ecdlp.live/" target="_blank" rel="noopener">延伸阅读：ecdlp.live</a></p><p>来源：<a href="https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab9" target="_blank" rel="noopener">GitHub</a> · OpenSSH 提交合入时间 2026-12-05 09:43 UTC（北京时间 17:43），属 48 小时补漏；ecdlp.live 榜单日期 2026-12-06，网站上线时间不明 · 核读 OpenSSH 提交说明与文件列表；ecdlp.live 首页榜单（内置浏览器渲染）；未核草案全文。</p></div></div></div></div>
+<div class="section" id="insight"><div class="section-header"><span class="icon">🔍</span><h2>行业洞见</h2><span class="tag">深度分析</span></div><div class="insight-card" id="sottiaux-harness-or-model"><div class="insight-banner"><div class="meta">节目日期 2026-09-09</div><h3>Tibo Sottiaux 九月谈：一个问题该改外围框架还是改模型，要看模型多久能改好</h3></div><div class="insight-body"><p>Tibo Sottiaux 在话语场页面上的身份是 OpenAI 产品负责人、前 Codex 负责人，Codex 是 OpenAI 的编程智能体。9 月 9 日，他在 Pragmatic Engineer 播客讲 Codex 是怎么造出来的，这档节目关注软件工程实践。按话语场页面收录的原话，他说，系统的表现很大程度上是外围框架和模型共同作用的结果：起初模型可能不会主动跑测试，只好在提示词里提醒它；后来训练出更好的模型，它更能理解你真正想要什么，就不必再反复提醒了。另一段原话里他说，团队总在评估一个问题该改外围框架还是改模型，如果改模型，要多久能上线，一个月、三个月还是六个月，再据此权衡。页面收录的转述还提到，他认为随着模型在训练中学会理解用户意图，系统提示词和外围框架代码会逐步缩减。放在一起听，swyx 今天问的“是哪种瓶颈卡住了”，在 Sottiaux 的团队里就是这道“改框架还是改模型”的选择题。</p><p><a href="https://q.cxspace.com/talks/pragmatic-engineer-tibo-sottiaux-20260909/" target="_blank" rel="noopener">原文：AI 话语场</a></p><p><a href="https://www.youtube.com/watch?v=sLSTM9znQNs" target="_blank" rel="noopener">延伸阅读：YouTube</a></p><p>来源：<a href="https://q.cxspace.com/talks/pragmatic-engineer-tibo-sottiaux-20260909/" target="_blank" rel="noopener">AI 话语场</a> · 节目日期 2026-09-09 · q.cxspace.com 已上线页面：站内介绍、已收录原话两条（00:38:20、00:39:58）与转述一条（00:38:52）；原片未重听；节目定位依据 Pragmatic Engineer 播客官方页面介绍。</p></div></div><div class="insight-card" id="shihipar-harness-barbell"><div class="insight-banner"><div class="meta">节目日期 2026-09-29</div><h3>Thariq Shihipar 九月谈：复杂任务用完整框架，简单任务搭小框架</h3></div><div class="insight-body"><p>Thariq Shihipar 是 Anthropic 的 Claude Code 技术团队成员，9 月 29 日做客 Latent Space 播客，谈 Claude Code 的未来；今天 swyx 那篇文章也发在 Latent Space 网站上。按话语场页面收录的转述，Shihipar 把智能体工具的选择比作光谱的两端：复杂的编程任务可以用团队维护的完整框架，较简单或领域明确的任务，可以用现成组件搭一个更小的专用框架。页面收录的原话里，他还说，Anthropic 在推理阶段运行一种他们称为“探针”的机制，直接监测输入和输出的激活，用来判断模型是否在尝试黑客攻击等违规操作，只看输入或表面输出是发现不了的。放在一起听，他说的“大框架还是小框架”，对应的正是 swyx 文中的效率瓶颈：同样的任务，用多大的系统去做，成本差别很大。</p><p><a href="https://q.cxspace.com/talks/latent-space-thariq-shihipar-20260929/" target="_blank" rel="noopener">原文：AI 话语场</a></p><p><a href="https://www.youtube.com/watch?v=IZAlq-V19U8" target="_blank" rel="noopener">延伸阅读：YouTube</a></p><p>来源：<a href="https://q.cxspace.com/talks/latent-space-thariq-shihipar-20260929/" target="_blank" rel="noopener">AI 话语场</a> · 节目日期 2026-09-29 · q.cxspace.com 已上线页面：站内介绍、已收录原话一条（01:19:53）与转述一条（00:49:29）；原片未重听。</p></div></div></div>
+<div class="section" id="papers"><div class="section-header"><span class="icon">📄</span><h2>论文速递</h2><span class="tag">0 篇论文</span></div></div>
+<div class="section" id="opensource"><div class="section-header"><span class="icon">⭐</span><h2>开源解读</h2><span class="tag">0 个仓库</span></div><div class="focus-box"><div class="label">阅读说明</div><div class="content">依据官方仓库说明整理，未进行部署实测。本期作为工具发现，不表示项目在当日首次发布。</div></div></div>
+<details class="paper-observation" id="coverage"><summary class="label">采集说明 · 采集不完整 · 24/50 个来源完成检查</summary><div class="content"><p>新闻窗口为北京时间 12 月 6 日 06:00 至 12 月 7 日 06:00，资讯目录从 12 月 5 日 18:00 起。Formal Papers 一条依据 GitHub 上的项目说明和仓库列表，论文数量、年份分布和 Jacobi 符号的例子依据机器之心报道（经 36氪转载），本刊未逐一核对；核心仓库 12 月 4 日建立，官方没有单独的发布公告，公开时间按中文报道判断为 12 月 5 日前后，按 48 小时补漏处理。蜜罐一条依据 Vectoral 博客全文，发布于 12 月 5 日，属 48 小时补漏；数字均为该公司自报。swyx 一条依据文章全文，高盛和美联储的估计为文中转引。Datasette Agent 一条依据 Simon Willison 的博客短文，视频未看。OpenSSH 一条依据提交页，提交时间早于主窗口；ecdlp.live 依据网站页面，网站上线时间不明。话语场两条依据 q.cxspace.com 已上线页面收录的原话与转述，原片未重听，保留节目原始日期。本期没有完成全文核对、且落在窗口内的新论文，论文栏目空缺；量子位报道的微软亚洲研究院 Freehand 论文 12 月 1 日提交，腾讯混元数学研究和 MAI Transcribe 2.5 均为 12 月 3 日发布，均超出补漏窗口，不进正文。路透社关于美国国家安全局考虑限制 AI 密码学研究的报道原文无法打开，The Verge 和《连线》的音乐、苹果智能体商店等报道本期未能打开原文，只列入资讯目录。部分来源只能核到栏目页面或日期：Ars Technica 返回 403，DeepMind 订阅源解析失败，联合国教科文组织连接中断；TechCrunch、404 Media 只取到作者页；阶跃星辰页面无日期；Anthropic、OECD 等页面出现窗口内日期但未取得文章级链接；arXiv、HF Daily Papers、GitHub Trending 只核到入口；OpenReview 未补查；xAI、MIT 科技评论、36氪复用 05 时补查结果，最后约二十分钟未复查。采集不完整。</p><p><strong>检查尚未完成的来源</strong>：下列状态表示检查缺口，不能据此认定近期无更新；“已完整检查且无新增”另行记录。</p><ul><li><strong>Anthropic News</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 265 处，最新 2026-12-06；窗口内 3 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>Claude Blog</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 32 处，最新 2026-12-03；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>xAI</strong>：已检查部分内容，覆盖或日期待核。内置浏览器渲染读取文章区：置顶 2026-09-21 Introducing Grok 4.7，列表最新 2026-10-22 Partner Network，窗口内 0 条。（05:3x 采集阶段内置浏览器补查结果复用；05:37—06:00 最后一段未再用浏览器复查，记 partial）</li><li><strong>Google DeepMind</strong>：访问或抓取失败。ParseError: not well-formed (invalid token): line 1, column 0</li><li><strong>通义实验室</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 2 处，最新 2026-12-04；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>DeepSeek</strong>：已检查部分内容，覆盖或日期待核。内置浏览器读取 Change Log：最新 Date 2026-11-13（应用 API 全套开放），其次 2026-10-17，窗口内 0 条；additional_urls（官网产品、官方项目发布）本阶段未逐一打开，记 partial。（06:00 准备阶段内置浏览器补查）</li><li><strong>月之暗面 Moonshot</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 5 处，最新 2026-10-24；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>智谱 Z.ai</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 325 处，最新 2026-11-23；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>阶跃星辰 StepFun</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面上提取不到日期，无法判断窗口内有无新条目</li><li><strong>Mistral</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 102 处，最新 2026-12-03；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>European Commission Digital Strategy</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 16 处，最新 2026-12-04；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>UNESCO AI</strong>：访问或抓取失败。RemoteDisconnected: Remote end closed connection without response</li><li><strong>OECD.AI</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 204 处，最新 2027-01-15；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>arXiv cs.AI / cs.LG / cs.CL</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>Hugging Face Daily Papers</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>OpenReview</strong>：已检查部分内容，覆盖或日期待核。脚本不处理；05:50 交接时限内未用内置浏览器补查，记 partial，由 06:00 准备阶段补查。（05:3x 采集阶段浏览器补查结果复用）</li><li><strong>GitHub Trending（日榜 + Python 日榜）</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>36氪 AI 频道（逐篇核验原创与转载）</strong>：已检查部分内容，覆盖或日期待核。内置浏览器渲染 AI 频道，读取前 13 条，均为 13–20 小时前（相对时间，换算为 2026-12-06 北京时间，粒度到天）；其中 2 条链接 ID 读取异常未收；署名与 original/relay 未逐篇核，记 partial。（05:3x 采集阶段浏览器补查结果复用）</li><li><strong>国家网信办·网信发布（AI 相关）</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 20 处，最新 2026-11-27；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>字节跳动 Seed·博客与论文</strong>：已检查部分内容，覆盖或日期待核。内置浏览器渲染 Research：Blog 区带日期最新为 2026-11-09 SeedRealtime；置顶的 Seed Audio 1.5、Seedream 5.5 两张卡片无日期，未逐篇打开核日期；Publications 最新 2026-10-25 Recycler。窗口内确认 0 条，置顶两项日期待核，记 partial。（06:00 准备阶段内置浏览器补查）</li><li><strong>MiniMax·News &amp; Updates</strong>：已检查部分内容，覆盖或日期待核。内置浏览器渲染 News：带日期卡片最新为 2026-09-11 Japan IP 活动、08-26 半年报，窗口内 0 条；导航中 MiniMax M4 等模型发布文章未逐一核日期，未点 Load More，记 partial。（06:00 准备阶段内置浏览器补查）</li><li><strong>TechCrunch</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 85 处，最新 2026-12-06；窗口内 3 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>Ars Technica</strong>：访问或抓取失败。HTTPError: HTTP Error 403: Forbidden</li><li><strong>MIT Technology Review</strong>：已检查部分内容，覆盖或日期待核。内置浏览器渲染 AI 栏目，2026/12 文章链接最新为 12-03（Building for two complementary modes of AI work），窗口内 0 条。（05:3x 采集阶段内置浏览器补查结果复用；05:37—06:00 最后一段未再用浏览器复查，记 partial）</li><li><strong>404 Media</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 31 处，最新 2026-12-05；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>Databricks Research</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 13 处，最新 2026-12-03；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li></ul><p>来源核验不等于独立实测；论文阅读范围按各条说明，未复现。</p></div></details>
+<details class="paper-observation source-catalog" id="source-catalog"><summary class="label">资讯源 <span class="source-catalog-count">17 条</span></summary><div class="content"><h3 class="source-catalog-heading">新闻资讯 · 13 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener">谷歌 DeepMind 公开 Formal Papers：AI 把大批数学和计算机论文译成 Lean 4 并机器检查，附共享库 PaperLib<span class="source-catalog-original">Formal Papers &amp; PaperLib</span></a><span class="source-catalog-name">GitHub</span></li><li><a href="https://vectoral.com/blog/llm-honeypot-network" target="_blank" rel="noopener">Vectoral 公布大模型蜜罐四周数据：暴露的模型服务几小时内被扫到，来探测 MCP 接口的地址比调用模型的还多<span class="source-catalog-original">Learnings from running an LLM honeypot network</span></a><span class="source-catalog-name">Hacker News</span></li><li><a href="https://latent.space/p/aisys/" target="_blank" rel="noopener">swyx 发文主张“AI 系统工程”：遇到 AI 做不了的事，先找是哪种瓶颈卡住了<span class="source-catalog-original">The Case for AI Systems Engineering</span></a><span class="source-catalog-name">Latent Space</span></li><li><a href="https://simonwillison.net/2026/Dec/5/datasette-agent/" target="_blank" rel="noopener">Simon Willison 公开 Datasette Agent 试用：在 SQLite 数据库里帮人分析数据的 AI 助手<span class="source-catalog-original">Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)</span></a><span class="source-catalog-name">Simon Willison&#x27;s Weblog</span></li><li><a href="https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store" target="_blank" rel="noopener">The Verge：苹果可能为 AI 智能体做一个应用商店<span class="source-catalog-original">Apple could build an App Store for AI agents</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/" target="_blank" rel="noopener">《连线》：Tidal 想给听众建一个远离 AI 劣质音乐的避风港<span class="source-catalog-original">Tidal Is Building a Safe Haven From AI Music Slop</span></a><span class="source-catalog-name">WIRED</span></li><li><a href="https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/" target="_blank" rel="noopener">NeurIPS 2026 预览：alphaXiv 评出的 2026 年百篇论文<span class="source-catalog-original">NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026</span></a><span class="source-catalog-name">Latent Space</span></li><li><a href="https://www.qbitai.com/2026/12/515599.html" target="_blank" rel="noopener">MSRA全新开源Agent框架，一个bash跑赢御三家官方Harness</a><span class="source-catalog-name">量子位</span></li><li><a href="https://ecdlp.live/" target="_blank" rel="noopener">ecdlp.live：每天公开的椭圆曲线破解挑战排行榜<span class="source-catalog-original">How fast can you break an elliptic curve?</span></a><span class="source-catalog-name">Hacker News</span></li><li><a href="https://www.36kr.com/p/4100463706281601" target="_blank" rel="noopener">存储产业的超级周期将在2027年分化</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4100150306718728" target="_blank" rel="noopener">从台积电手中抢单的最好时机，来了？</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4100081313006601" target="_blank" rel="noopener">半年估值暴涨355%，虞仁荣又出手了</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4097714827166729" target="_blank" rel="noopener">清华系具身智能公司完成数亿元A+轮融资，加速机器人技能走向规模化生产｜硬氪首发</a><span class="source-catalog-name">36氪</span></li></ul><h3 class="source-catalog-heading">话语场 · 4 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://q.cxspace.com/talks/pragmatic-engineer-tibo-sottiaux-20260909/" target="_blank" rel="noopener">Tibo Sottiaux 九月谈：一个问题该改外围框架还是改模型，要看模型多久能改好<span class="source-catalog-original">Building Codex with Tibo Sottiaux</span></a><span class="source-catalog-name">AI 话语场</span></li><li><a href="https://q.cxspace.com/talks/latent-space-thariq-shihipar-20260929/" target="_blank" rel="noopener">Thariq Shihipar 九月谈：复杂任务用完整框架，简单任务搭小框架<span class="source-catalog-original">The Future of Claude Code: Mods, Mutable Software, &amp; Multiplayer Agents — Thariq Shihipar, Anthropic</span></a><span class="source-catalog-name">AI 话语场</span></li><li><a href="https://www.qbitai.com/2026/12/515585.html" target="_blank" rel="noopener">黄仁勋，硅谷最后的古典CEO，站在二次出局路口</a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.36kr.com/p/4100317670741894" target="_blank" rel="noopener">OA联手，挡得住AI这只“灰犀牛”吗？</a><span class="source-catalog-name">36氪</span></li></ul></div></details>
+
+</main>
+
+<nav class="issue-nav issue-nav-bottom" aria-label="日报导航" data-nav="bottom"><a href="ai-daily-digest-2026-12-06.html">上一期 · 12-06</a><span class="spacer"></span><a href="index.html">全部日报 →</a></nav>
+
+</body>
+</html>
