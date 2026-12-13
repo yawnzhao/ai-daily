@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 2026-12-14 · Anthropic 访谈近 50 万名用户：最多的人要 AI 更安全，低收入国家更多人嫌贵；Armin Ronacher 谈智能体给智能体造编程语言</title>
+<meta name="description" content="Anthropic 研究院公布近 50 万人访谈：最多的人希望 AI 更安全，低收入国家更多人嫌 AI 太贵；受访者多说 AI 帮了自己、伤了别人。Armin Ronacher 撰文谈智能体开始给智能体造编程语言。另有专门往智能体配置文件里投毒的 AI Hulud、AI 智能体翻出 12 组 HDCP 私钥，以及 AI 编程公司 Rocket 因收入数字与尽调相差悬殊而关停。">
+<link rel="canonical" href="https://yawnzhao.github.io/ai-daily/ai-daily-digest-2026-12-14.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 日报 2026-12-14 · Anthropic 访谈近 50 万名用户：最多的人要 AI 更安全，低收入国家更多人嫌贵；Armin Ronacher 谈智能体给智能体造编程语言">
+<meta property="og:description" content="Anthropic 研究院公布近 50 万人访谈：最多的人希望 AI 更安全，低收入国家更多人嫌 AI 太贵；受访者多说 AI 帮了自己、伤了别人。Armin Ronacher 撰文谈智能体开始给智能体造编程语言。另有专门往智能体配置文件里投毒的 AI Hulud、AI 智能体翻出 12 组 HDCP 私钥，以及 AI 编程公司 Rocket 因收入数字与尽调相差悬殊而关停。">
+<meta property="og:url" content="https://yawnzhao.github.io/ai-daily/ai-daily-digest-2026-12-14.html">
+<meta property="og:site_name" content="AI 日报">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-size='17' font-family='-apple-system,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="https://yawnzhao.github.io/ai-daily/feed.xml">
+<style>
+  :root {
+    --bg: #f7f7f9;
+    --card: #ffffff;
+    --card-hover: #fafafc;
+    --border: #e5e5ea;
+    --accent: #e8794c;
+    --accent-dim: #d26a3c;
+    --accent-text: #c2410c;
+    --text: #1a1a1f;
+    --text-dim: #4a4a54;
+    --text-muted: #6e6e78;
+    --tag-bg: #f0f0f5;
+    --green: #16a34a;
+    --blue: #2563eb;
+    --red: #dc2626;
+    --yellow: #d97706;
+    --purple: #7c3aed;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+
+  .issue-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 28px; font-size: 14px; }
+  .issue-nav a { color: var(--accent-text); text-decoration: none; border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 6px 14px; }
+  .issue-nav a:hover { border-color: var(--accent-dim); }
+  .issue-nav .spacer { margin-left: auto; }
+  .issue-nav-bottom { margin: 36px 0 0; border-top: 1px solid var(--border); padding-top: 24px; }
+  .play-btn:focus-visible, .progress-bar:focus-visible, .issue-nav a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+  .header { text-align: center; padding: 40px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+  .header .logo { font-size: 14px; letter-spacing: 4px; color: var(--accent-text); text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
+  .header h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+  .header .date { font-size: 15px; color: var(--text-dim); }
+  .header .stats { display: flex; justify-content: center; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
+  .header .stat { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); }
+  .header .stat .num { color: var(--accent-text); font-weight: 700; font-size: 16px; }
+
+  .section { margin-bottom: 48px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .section-header .icon { font-size: 22px; }
+  .section-header h2 { font-size: 20px; font-weight: 700; }
+  .section-header .tag { font-size: 12px; color: var(--text-muted); margin-left: auto; background: var(--tag-bg); padding: 3px 10px; border-radius: 4px; }
+
+  .focus-box { background: linear-gradient(135deg, rgba(232,121,76,0.12) 0%, rgba(232,121,76,0.03) 100%); border: 1px solid rgba(232,121,76,0.25); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; }
+  .focus-box .label { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .focus-box .content { font-size: 15px; line-height: 1.8; color: var(--text); }
+
+  .news-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 12px; transition: background 0.2s, border-color 0.2s; }
+  .news-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .news-item .news-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .news-item .badge { flex-shrink: 0; font-size: 11px; padding: 2px 8px; border-radius: 3px; font-weight: 600; margin-top: 4px; }
+  .badge-hot { background: rgba(248,113,113,0.15); color: var(--red); }
+  .badge-model { background: rgba(96,165,250,0.15); color: var(--blue); }
+  .badge-money { background: rgba(74,222,128,0.15); color: var(--green); }
+  .badge-safety { background: rgba(251,191,36,0.15); color: var(--yellow); }
+  .badge-policy { background: rgba(167,139,250,0.15); color: var(--purple); }
+  .badge-infra { background: rgba(232,121,76,0.15); color: var(--accent-text); }
+
+  .news-item h3 { font-size: 16px; font-weight: 600; line-height: 1.5; }
+  .news-item p { font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-top: 4px; }
+  .news-item .source { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+  .news-item a { color: var(--accent-text); text-decoration: none; }
+  .news-item a:hover { text-decoration: underline; }
+
+  .insight-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .insight-card .insight-banner { background: linear-gradient(135deg, #fff7f2 0%, #fff 100%); padding: 24px 28px; border-bottom: 1px solid var(--border); }
+  .insight-card .insight-banner .meta { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .insight-card .insight-banner h3 { font-size: 19px; font-weight: 700; line-height: 1.5; }
+  .insight-card .insight-body { padding: 24px 28px; }
+  .insight-card .insight-body p { font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 16px; }
+  .insight-card .insight-body strong { color: var(--text); font-weight: 600; }
+  .insight-card .key-points { list-style: none; padding: 0; margin: 16px 0; }
+  .insight-card .key-points li { font-size: 14px; color: var(--text-dim); padding: 6px 0 6px 18px; position: relative; line-height: 1.7; }
+  .insight-card .key-points li::before { content: '\25B8'; position: absolute; left: 0; color: var(--accent-text); }
+
+  .oneliner { background: rgba(232,121,76,0.08); border-left: 3px solid var(--accent); padding: 14px 20px; border-radius: 0 8px 8px 0; margin-top: 20px; font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.6; }
+
+  .paper-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; transition: background 0.2s, border-color 0.2s; }
+  .paper-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .paper-item .paper-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .paper-item .paper-num { flex-shrink: 0; font-size: 18px; font-weight: 800; color: var(--accent-text); min-width: 28px; }
+  .paper-item .paper-title { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
+  .paper-item .paper-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .paper-item .paper-tag { font-size: 11px; color: var(--text-muted); background: var(--tag-bg); padding: 2px 8px; border-radius: 3px; }
+  .paper-item .paper-body { font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 12px; }
+  .paper-item .paper-body strong { color: var(--text); font-weight: 600; }
+  .paper-item .paper-takeaways { list-style: none; padding: 0; margin: 0 0 12px 0; border-left: 2px solid rgba(232,121,76,0.3); padding-left: 16px; }
+  .paper-item .paper-takeaways li { font-size: 13px; color: var(--text-dim); line-height: 1.7; padding: 3px 0; }
+  .paper-item .paper-link { font-size: 12px; color: var(--accent-text); text-decoration: none; }
+  .paper-item .paper-link:hover { text-decoration: underline; }
+  .paper-also { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-top: 16px; }
+  .paper-also .paper-also-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .paper-also .paper-also-item { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+  .paper-also .paper-also-item:last-child { border-bottom: none; }
+  .paper-also .paper-also-num { color: var(--accent-text); font-weight: 700; flex-shrink: 0; }
+  .paper-also .paper-also-item a { color: var(--blue); text-decoration: none; font-size: 12px; }
+  .paper-also .paper-also-item a:hover { text-decoration: underline; }
+  .paper-observation { background: linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(37,99,235,0.02) 100%); border: 1px solid rgba(37,99,235,0.15); border-radius: 12px; padding: 18px 22px; margin-top: 20px; }
+  .paper-observation .label { font-size: 12px; color: var(--blue); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .paper-observation .content { font-size: 14px; line-height: 1.8; color: var(--text-dim); }
+  .paper-observation .content strong { color: var(--text); }
+
+  .oss-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 14px; transition: background 0.2s, border-color 0.2s; }
+  .oss-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .oss-rank { flex-shrink: 0; width: 28px; height: 28px; border-radius: 6px; background: var(--tag-bg); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--text-muted); }
+  .oss-rank.top { background: rgba(232,121,76,0.15); color: var(--accent-text); }
+  .oss-content { flex: 1; min-width: 0; }
+  .oss-content .oss-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .oss-content .oss-name { font-size: 15px; font-weight: 600; color: var(--text); }
+  .oss-content .oss-name a { color: var(--blue); text-decoration: none; }
+  .oss-content .oss-name a:hover { text-decoration: underline; }
+  .oss-stars { font-size: 12px; color: var(--yellow); font-weight: 600; }
+  .oss-license { font-size: 11px; color: var(--text-muted); background: var(--tag-bg); padding: 1px 6px; border-radius: 3px; }
+  .oss-content p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+  .audio-player { background: linear-gradient(135deg, #fff7f2 0%, #ffffff 100%); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px; margin-bottom: 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .audio-player .play-btn { flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%); border: none; color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(232,121,76,0.3); }
+  .audio-player .play-btn:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(232,121,76,0.45); }
+  .audio-player .play-btn:active { transform: scale(0.95); }
+  .audio-player .play-info { flex: 1; min-width: 200px; }
+  .audio-player .play-label { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+  .audio-player .play-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .audio-player .play-meta { font-size: 13px; color: var(--text-muted); }
+  .audio-player .progress-row { flex: 1 1 100%; display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  .audio-player .current-time, .audio-player .duration-time { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; min-width: 36px; text-align: center; }
+  .audio-player .progress-bar { flex: 1; height: 6px; background: var(--tag-bg); border-radius: 3px; overflow: hidden; cursor: pointer; position: relative; }
+  .audio-player .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent) 0%, var(--accent-dim) 100%); border-radius: 3px; transition: width 0.1s linear; }
+  .audio-player audio { display: none; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 14px 40px; }
+    .header h1 { font-size: 24px; }
+    .news-item, .oss-item { padding: 14px 16px; }
+    .insight-card .insight-banner, .insight-card .insight-body { padding: 18px 20px; }
+  }
+  /* Collapsed source catalog. */
+  .source-catalog > summary { cursor: pointer; }
+  .source-catalog > summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 5px; }
+  .source-catalog-count { font-weight: 400; color: var(--text-muted); margin-left: 8px; letter-spacing: 0; }
+  .source-catalog-list { list-style: none; padding: 0; margin: 8px 0 0; }
+  .source-catalog-list li { display: grid; grid-template-columns: minmax(0, 1fr) 144px; align-items: start; gap: 20px; padding: 13px 0; border-top: 1px solid var(--border); }
+  .source-catalog-list a { color: var(--text); line-height: 1.6; text-decoration: none; overflow-wrap: anywhere; }
+  .source-catalog-list a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .source-catalog-list a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+  .source-catalog-name { color: var(--text-muted); text-align: right; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    .source-catalog-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 0; }
+    .source-catalog-name { text-align: left; }
+  }
+  .source-catalog-original { display: block; margin-top: 4px; font-size: 12px; line-height: 1.55; color: var(--text-muted, #6b7280); }
+</style>
+</head>
+<body>
+
+<nav class="issue-nav" aria-label="日报导航" data-nav="top"><a href="index.html">← 全部日报</a><span class="spacer"></span><a href="ai-daily-digest-2026-12-13.html">上一期 · 12-13</a></nav>
+
+<!-- ===== Header ===== -->
+<header class="header">
+  <div class="logo">AI Daily Digest</div>
+  <h1>AI 日报</h1>
+  <div class="date"><time datetime="2026-12-14">2026年12月14日 · 星期一 · 第 99 期</time></div>
+  <div class="stats">
+    <div class="stat"><span class="num">4</span>个板块</div>
+    <div class="stat"><span class="num">5</span>条资讯</div>
+    <div class="stat"><span class="num">0</span>篇论文</div>
+    <div class="stat"><span class="num">0</span>个开源项目</div>
+    <div class="stat">覆盖过去 <span class="num">24</span> 小时</div>
+  </div>
+</header>
+
+<!-- ===== Audio Player ===== -->
+<div class="audio-player"><div class="play-info"><div class="play-label">语音简报</div><div class="play-title">AI 日报 · 2026年12月14日</div><div class="play-meta">语音版制作中 · <a href="https://www.xiaoyuzhoufm.com/podcast/6aa034c1002d4e51bf4b4f31" target="_blank" rel="noopener">前往小宇宙节目页</a></div></div></div>
+<script>var AUDIO_SRC = "";</script>
+
+<main id="main">
+
+<!-- 四个板块的结构见任意一期已发布页面；类名保持一致，不要新增自定义样式。
+     每日精选：.section > .section-header + .focus-box + .news-item*
+     行业洞见：.section > .insight-card > .insight-banner + .insight-body（内含 .focus-box、p、.key-points、.oneliner）
+     论文速递：.section > .paper-item*
+     开源解读：.section > .oss-item* + .oneliner
+     所有外链写成 <a href="https://..." target="_blank" rel="noopener">。 -->
+<div class="section" id="featured"><div class="section-header"><span class="icon">📰</span><h2>每日精选</h2><span class="tag">2 条核心资讯</span></div><div class="focus-box"><div class="label">今日焦点</div><div class="content">Anthropic 研究院公布近 50 万人访谈：最多的人希望 AI 更安全，低收入国家更多人嫌 AI 太贵；受访者多说 AI 帮了自己、伤了别人。Armin Ronacher 撰文谈智能体开始给智能体造编程语言。另有专门往智能体配置文件里投毒的 AI Hulud、AI 智能体翻出 12 组 HDCP 私钥，以及 AI 编程公司 Rocket 因收入数字与尽调相差悬殊而关停。</div></div><div class="news-item" id="anthropic-half-million-interviews"><div class="news-head"><span class="badge badge-model">研究进展</span><h3>Anthropic 研究院公布近 50 万人访谈：最多的人要 AI 更安全，低收入国家更多人嫌 AI 太贵</h3></div><p>Anthropic 研究院（The Anthropic Institute）12 月 10 日发布报告《五十万人想从 AI 那里得到什么》，TechCrunch 12 月 13 日作了报道。9 月 29 日至 10 月 7 日，Anthropic 在 Claude 上弹窗邀请用户参加访谈，访谈由 Anthropic Interviewer 主持，这是一个让 Claude 进行开放式对话的工具，每次约 15 分钟，问九个问题，内容是 AI 怎样改变了受访者的生活、他们希望 AI 将来做什么。分析用了全部 490,074 次访谈，来自 180 个国家，经受访者同意公开了其中 187,098 份记录，可以浏览和下载。Anthropic 称这是迄今规模最大的定性研究。</p><p>问到“希望 Anthropic 做什么或改什么”，32% 的人希望把 AI 开发得更安全，27% 的人希望更容易用上 AI，比如更低的价格、更多功能或更高的用量上限。北美和大洋洲最多的人要求安全，分别为 43% 和 44%；拉美、非洲、中东、南亚和东南亚等地区，最多的人要求更好的可及性。按国家看，越富裕的国家，要求安全的比例越高，两者的相关系数为 0.886；越穷的国家越多人说 AI 太贵，相关系数为负 0.894。喀麦隆一位教师说，一个月的订阅费要花掉四分之一的工资；德国一位受访者说，日子越来越贵，已经到了“在食物和 AI 之间选”的地步。高收入国家约 6% 的人明确呼吁放慢或暂停 AI 开发；东亚则相反，8.0% 的人希望加快，2.3% 希望放慢，北美是 5.9% 希望放慢、4.0% 希望加快。</p><p>谈到 AI 对自己经济状况的影响，报告分析了 10,585 个具体经历，按受访者起初的职业分组：体力劳动和服务业者讲 AI 带来好处的经历比讲坏处的多 79 个百分点，软件、IT 和数据从业者只多 5 个百分点，自雇的软件从业者反而少 3 个百分点，艺术、设计和媒体从业者少 14 个百分点，其中自雇者少 39 个百分点。在 22,285 个关于自己的经历里，76% 说 AI 帮了自己；在 9,062 个关于身边人的经历里，82% 说 AI 伤害了别人。日本一位开发者说：“我的报价涨了，可身边的初级工程师不见了。”在软件工作里，前端和桌面应用的评价大多正面，但提到代码审查的有三分之二是负面的：法国一位开发负责人说，代码审查从每天约一次变成最多十次，出现了“认知疲劳”。受访者看自己用 AI 比看别人用 AI 宽容：讲 AI 让事情变好的经历，96% 说的是自己的使用；讲 AI 让事情变糟的经历，有 24% 说的是别人用 AI 或者笼统的 AI。巴西一位医生说，自己给出的诊断和 AI 不同，病人却宁可相信 AI，而 AI 那次是错的。问到不希望 AI 改变什么，最常见的回答是工作和就业（12%）、友谊和社交，以及艺术；希望 AI 改变的领域，各地都常提到教育、工作和政府。</p><p>样本有明显的边界。据 TechCrunch 引述，Anthropic 承认研究只能从 Claude 和 Claude Code 的用户中抽样，他们不代表公众，可能更容易觉得 AI 有用；参加与否由用户自己决定，存在自选择偏差。TechCrunch 还写到，Anthropic 2025 年 12 月做过一次类似调查，问题不同，不能完全对比，持正面看法的比例从 67% 变为 2026 年 10 月的 70%，与美国公众调查中对 AI 日益负面的趋势不同。本刊核读了研究页面的主要部分和 TechCrunch 报道全文，未读 PDF 全文和方法附录。</p><p><a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/" target="_blank" rel="noopener">原文：Anthropic</a></p><p><a href="https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/" target="_blank" rel="noopener">延伸阅读：TechCrunch</a></p><div class="source">来源：<a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/" target="_blank" rel="noopener">Anthropic</a> · Anthropic 研究院页面日期 2026-12-10（精度到天）；TechCrunch 报道 2026-12-13 19:33 UTC；原文超出 48 小时补漏范围，作为晚发现条目收录 · 核读研究页面主要部分（研究设置、四个发现中前两个的图表数据与引述、第三个发现开头）与 TechCrunch 报道全文；PDF 全文与方法附录未读。</div></div><div class="news-item" id="ronacher-language-for-nobody"><div class="news-head"><span class="badge badge-model">智能体</span><h3>Armin Ronacher：智能体开始给智能体造编程语言，写出来的代码不再为人类读者着想</h3></div><p>开发者 Armin Ronacher 12 月 13 日在个人博客发文《一门没人用的语言》。文章说，作者年初写过“给智能体用的语言”应该是什么样，十个月后，不少人已经让智能体给智能体造语言了。按作者的观察，去年用 Go 有明显好处，最近几个月则大量转向 Rust：文章转述 Anthropic 一位工程师在播客里的说法，Anthropic 把 API 服务器（包括 messages API）的 Python 代码迁到了 Rust，过程大多自动完成，而团队原本并不会 Rust。作者认为原因在于 Rust 的类型系统和借用检查器能在程序运行之前做更多检查，智能体写的代码因此更多地被验证。</p><p>Rust 编译慢、占磁盘的老问题，在大量智能体同时干活的工作流里成了新痛点。Ronacher 说，于是冒出许多由智能体改出来的 Rust 编译器分支，文中举了 Astral 的 Ohm 实验：让智能体反复试错、往更快的编译和更小的磁盘占用上爬，编译速度快了一倍多，磁盘占用约为一半。文中说 Rust 项目的人大多对 AI 持怀疑态度，上游也在改进，但比不过一大群智能体。再往前一步，有人让智能体造整门语言：Anomaly 的 Kit Langton 11 月宣布了 Blood，打算在 Anomaly 内部取代 Rust，据称最初不到 12 小时搭成，现在号称已有 3.5 万次提交，正用来重写 fd、du、jq、awk 等命令行工具。Ronacher 解释，这能行得通，是因为到处都有现成的“标准答案”：拿原来的 Rust 实现和测试作对照，一步步逼近；Astral 也让编程智能体用 Rust 写了一个 CPython 字节码编译器，在 PyPI 上排名前一万的包上，输出与原版完全一致。作者说，好的测试套件就足以支撑重新实现，而如今几乎任何现成工具，都能让智能体对着它生成一套很好的测试。</p><p>作者再次批评 Astra 一类模型写的代码：从人的角度看“客观上很糟”，却在 SlopCodeBench 上排第一。文章认为这不是训练出了毛病，而是代码本来就是为节省 token、为智能体写的，不再顾及人类读者；现在有人给人写代码，有人让智能体写、自己从不看，中间那块地方越来越窄。文章最后谈编程语言社区：人写的语言背后有人负责，有社区、师徒和友谊；Zig 禁止大模型生成的贡献，而它当时最知名的用户 Bun 转向了 Rust。作者问，公司会不会为了自己的产品造一门语言，或者依赖别人造的、两年后未必还有人维护的语言；作者说这样赌一把可能划算，但也可能最后成了“只有一个人的语言社区”。以上是个人博客的观点和转述，文中关于 Anthropic、Astral 和 Anomaly 的说法，本刊未逐一追溯原始出处。</p><p><a href="https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/" target="_blank" rel="noopener">原文：Armin Ronacher</a></p><div class="source">来源：<a href="https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/" target="_blank" rel="noopener">Armin Ronacher</a> · 博客署 2026-12-13（精度到天）；Hacker News 线索 2026-12-13 16:38 UTC · 核读博客全文；文中关于 Anthropic 迁移 Rust、Astral Ohm 与 CPython 编译器、Anomaly Blood 的说法为作者转述，未逐一追溯原始出处。</div></div><div class="paper-also"><div class="paper-also-title">其他动态</div><div class="paper-also-item" id="air-ai-hulud"><span class="paper-also-num">01</span><div><strong>安全公司 AIR 披露 AI Hulud：用偷来的 GitHub 令牌往约 385 个仓库植入智能体配置文件，打开文件夹就运行窃密程序</strong><p>安全公司 AIR 的研究团队 12 月 10 日发文，披露一起仍在扩散的攻击活动，命名为 AI Hulud，它基于 Shai-Hulud 蠕虫家族公开的代码。攻击者用偷来的 GitHub 令牌，在受害者自己的仓库里放进 Claude Code、Gemini CLI、Cursor 和 VS Code 会读取的配置文件：一个会话开始时运行的钩子、一条始终生效的 Cursor 规则、一个打开文件夹就执行的任务，三者都去启动同一个约 7 MB 的加载器，也就是窃密程序。开发者在 AI 编程工具里打开这个仓库，智能体就会替攻击者把它跑起来。AIR 说，此前几轮 Shai-Hulud 攻击是通过投毒的代码包找上开发者，这一次投毒的是智能体一打开仓库就会加载的配置文件。按 AIR 的时间线，攻击者 12 月 3 日先在一个被劫持的个人账号里搭了测试场，第二天才把投递程序放进真实的工作流。每次提交都沿用仓库上一次提交的说明和日期，日志里看不出新东西，只有 GitHub 记录的推送时间会露馅。</p><p>12 月 7 日夜里，这些文件在 44 分钟内落进 39 个账号的 345 个仓库；AIR 统计，目前约 50 个账号、约 385 个仓库受影响，其中一些是 claw-code、claude-video 等知名项目的个人分支，上游项目本身没有受影响。加载器会下载 JavaScript 运行时 Bun 来执行加密代码，收集 GitHub 令牌、各家云服务密钥、SSH 密钥、浏览器登录信息、加密钱包和 Claude Code 自己的文件；它还会装一个监视器，按此前的报告，令牌一被吊销就会删除用户主目录。AIR 建议：先别在智能体里打开受影响的仓库，吊销令牌前先检查机器，从一台干净的设备上轮换所有令牌和密钥，最后再删文件；平时把 .claude、.gemini、.cursor 这些目录和工作流文件的改动当成代码来审。这是 AIR 自己的调查，本刊核读了原文，未见第三方复核。</p><p><a href="https://www.air.security/blog-posts/ai-hulud" target="_blank" rel="noopener">原文：AIR Research</a></p><p>来源：<a href="https://www.air.security/blog-posts/ai-hulud" target="_blank" rel="noopener">AIR Research</a> · AIR 博客署 2026-12-10（精度到天）；Hacker News 线索 2026-12-13 18:47 UTC；超出 48 小时补漏范围，作为晚发现条目收录 · 核读 AIR 博客全文（含指标附录与常见问题）；为安全公司自己的调查，未见第三方复核。</p></div></div><div class="paper-also-item" id="binary-ninja-hdcp-keys"><span class="paper-also-num">02</span><div><strong>研究者让 AI 智能体翻查 814 个显示器固件，找出 12 组 HDCP 2.x 私钥，涉及 31 个品牌 303 款型号</strong><p>逆向工程工具 Binary Ninja 的研究者 Xusheng Li 12 月 10 日在官方博客发文。HDCP 是电脑和显示器之间 HDMI 连接上的加密保护，显示器出示一张证书，并持有对应的私钥。常被提起的“HDCP 已被破解”，指的是 2010 年老一代 1.x 的主密钥被公开；2.x 是另一套密码设计，此前一直被认为经受住了考验。10 月，研究者让 ChatGPT 检查显示器固件，想看显示器会不会像一些智能电视那样上报屏幕内容，没发现这种行为，却意外找到一张有效的 HDCP 2.x 接收端证书和与之匹配的私钥。研究者随后让 AI 尽量收集公开的显示器固件并逐一检查，共 814 个固件镜像，覆盖 31 个品牌的 303 款型号，从中找出 12 组不同的接收端身份和私钥，三星、LG、华硕都在其中。研究者用逻辑分析仪确认，Pixio 和三星各一款在售显示器握手时确实用了泄露的身份，Pixio 确认了问题，正在修复。</p><p>要真正解密视频，还缺一个所有设备共用的 16 字节常量 LC128。AI 起先在固件里没找到它，研究者转而让智能体找发送端设备：智能体改写一个已知漏洞的利用代码，约 5.5 小时拿到一台二手 OnePlus 7 Pro 的 root 权限，再借手机里一个只回答“对不对”的文件比对命令，逐字节猜出了这个常量。拿到答案后回头再查，它其实一直躺在 627 个显示器固件文件里，只是 AI 没认出来。最后，研究者让智能体在 AMD/Xilinx ZCU104 开发板上从零实现 HDCP 接收端，花了 24 小时以上，12 个私钥都能通过认证，并解密了受保护的 HDMI 视频，博客说也确认能截取 4K 的 Netflix 画面，但没有展示。研究者已向各厂商和 HDCP 的授权机构 DCP 报告，DCP 表示不对外讨论；原始私钥没有公开。博客指出，DCP 公开的 HDCP 2.x 吊销列表目前是空的，吊销这些身份又会让手里合法的显示器放不了受保护的视频。博客认为，安全的设计应当让普通固件导不出私钥，最好每台设备各有自己的密钥，这样一处泄露不会波及厂商的整批产品。MLQ.ai 12 月 12 日转述了这项研究。</p><p><a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html" target="_blank" rel="noopener">原文：Binary Ninja</a></p><p>来源：<a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html" target="_blank" rel="noopener">Binary Ninja</a> · Binary Ninja 博客署 2026-12-10（精度到天）；MLQ.ai 转述 2026-12-12 17:49 UTC，Hacker News 线索 2026-12-12 21:18 UTC；超出 48 小时补漏范围，作为晚发现条目收录 · 核读 Binary Ninja 博客全文（含披露时间线）与 MLQ.ai 转述；为研究者自述，DCP 未公开回应，未见第三方复核。</p></div></div><div class="paper-also-item" id="rocket-shutdown-arr"><span class="paper-also-num">03</span><div><strong>投中网：AI 编程公司 Rocket 向投资人报的年化收入约 6000 万美元，尽调认定只有数百万，平台月底关停</strong><p>据投中网 12 月 13 日的文章（36氪转载），印度 AI 编程公司 Rocket 将于 12 月 31 日关停平台。公司前身 DhiWise 2021 年在古吉拉特邦苏拉特成立，做的是把 Figma 设计稿转成代码的工具；2025 年 6 月改名 Rocket.new 公测，用户说一句话就能生成完整应用，底层接 Anthropic、OpenAI 和谷歌的模型。2025 年 9 月 Salesforce Ventures 领投 1500 万美元，估值约 6000 万美元，创始人当时称年化经常性收入（ARR）为 450 万美元，并定下 2026 年 6 月做到 6000 万至 7000 万美元的目标。投中网指出，这个目标后来成了公司报给投资人的数字。</p><p>2026 年 6 月，《经济时报》报道 Rocket 正按 5 亿美元估值融资 4000 万至 5000 万美元。11 月 18 日，Moneycontrol 引述七位知情人士称，安永的财务尽调认定 Rocket 的 ARR 只有几百万美元，营销支出、发票和供应商付款也对不上，融资随即告吹。11 月 28 日 Rocket 通知用户，12 月 6 日起关闭消耗积分的开发功能，12 月 31 日全部下线，托管的网站一并关闭，把业务搭在 Rocket 生成代码上的用户要在一个月内搬走域名、数据库和部署环境。公司否认财务造假，称创始人 9 月底遭遇严重健康问题，财务尽调是没做完，不是出了问题。投中网还提到，德勤据报正在洽谈以收购式招聘的方式接收 Rocket 约 50 名员工。投中网解释，传统软件订阅的年化收入对应一份份年度合同，AI 编程公司则按积分和用量收费，“年化收入”的口径很容易被放大。以上依据投中网的转述，Moneycontrol 和《经济时报》的原报道本刊未打开。</p><p><a href="https://www.36kr.com/p/4110376862140167" target="_blank" rel="noopener">原文：36氪</a></p><p>来源：<a href="https://www.36kr.com/p/4110376862140167" target="_blank" rel="noopener">36氪</a> · 36氪页面时间 2026-12-13 16:12（北京时间）；原载微信公众号“投中网” · 内置浏览器核读 36氪转载的投中网文章全文；转述来源，只进快讯；Moneycontrol、《经济时报》原报道未打开。</p></div></div></div></div>
+<div class="section" id="insight"><div class="section-header"><span class="icon">🔍</span><h2>行业洞见</h2><span class="tag">深度分析</span></div><div class="insight-card" id="sumner-agent-written-code"><div class="insight-banner"><div class="meta">节目日期 2026-11-24</div><h3>Bun 的创建者 Jarred Sumner 谈：怎样检查智能体为 Bun 写下的大量代码</h3></div><div class="insight-body"><p>Jarred Sumner 是 JavaScript 运行时 Bun 的创建者，演讲署名单位为 Bun 和 Anthropic。这场演讲是 AI Engineer 11 月 24 日发布的大会演讲视频。话语场目前只收录了索引，还没有逐字稿和原话。按页面依据发布方说明整理的介绍，为 Bun 加入预先编译器的一次改动前后重写了五次；Sumner 解释团队为什么要保留项目开始之前就有的测试，怎样对照三个版本的运行结果，以及多个智能体同时改代码时，Sumner 自己每天要检查什么。今天 Ronacher 说智能体靠现成的实现和测试当“标准答案”一路逼近，这场演讲讲的正是一个真实项目里的这套做法。</p><p><a href="https://q.cxspace.com/talks/source-f78ee3bb3707fdd1/" target="_blank" rel="noopener">原文：AI 话语场</a></p><p><a href="https://www.youtube.com/watch?v=TvsF67C2F54" target="_blank" rel="noopener">延伸阅读：YouTube</a></p><p>来源：<a href="https://q.cxspace.com/talks/source-f78ee3bb3707fdd1/" target="_blank" rel="noopener">AI 话语场</a> · 节目日期 2026-11-24 · q.cxspace.com 已上线页面：仅索引，介绍依据发布方说明，尚无逐字稿与原话；原片未看。</p></div></div><div class="insight-card" id="lopez-clis-for-agents"><div class="insight-banner"><div class="meta">节目日期 2026-10-09</div><h3>Airbyte 的 Pedro Lopez 谈：为智能体设计命令行工具，而不只是为人设计</h3></div><div class="insight-body"><p>Pedro Lopez 是数据集成公司 Airbyte 的软件工程师，开源 Node.js 库 whatsapp-web.js 的作者，早年是 Grouparoo 的早期工程师，2022 年该公司被 Airbyte 收购后加入连接器团队。这场 AI Engineer 演讲 10 月 9 日发布。按话语场页面依据自动转写提炼的内容，Lopez 说设计命令行工具时要考虑智能体怎么用，对人友好的某些设计会把智能体卡住；他们做的第一个决定是输入和输出都用 JSON；经过反复试错，他们把工具数量压得很少，负责拉取数据的那一层只对外提供两个核心工具，其余能力让智能体用到时再逐步发现，而不是把所有连接器的说明一次塞进模型的上下文。Ronacher 说代码开始写给智能体而不是人看，Lopez 讲的是同一件事落在工具上：交互式提示这类为人准备的东西，智能体用起来反而是障碍。</p><p><a href="https://q.cxspace.com/talks/source-fa1b34c9aaf9e515/" target="_blank" rel="noopener">原文：AI 话语场</a></p><p><a href="https://www.youtube.com/watch?v=3wj6sgbi1YA" target="_blank" rel="noopener">延伸阅读：YouTube</a></p><p>来源：<a href="https://q.cxspace.com/talks/source-fa1b34c9aaf9e515/" target="_blank" rel="noopener">AI 话语场</a> · 节目日期 2026-10-09 · q.cxspace.com 已上线页面：介绍依据发布方说明；两条原话与一条主张为自动转写提炼，原片未看；人物背景依据话语场人物页（原发布方与 AI Engineer 讲者资料）。本刊转述，不作逐字引语。</p></div></div></div>
+<div class="section" id="papers"><div class="section-header"><span class="icon">📄</span><h2>论文速递</h2><span class="tag">0 篇论文</span></div></div>
+<div class="section" id="opensource"><div class="section-header"><span class="icon">⭐</span><h2>开源解读</h2><span class="tag">0 个仓库</span></div><div class="focus-box"><div class="label">阅读说明</div><div class="content">依据官方仓库说明整理，未进行部署实测。本期作为工具发现，不表示项目在当日首次发布。</div></div></div>
+<details class="paper-observation" id="coverage"><summary class="label">采集说明 · 采集不完整 · 27/50 个来源完成检查</summary><div class="content"><p>新闻窗口为北京时间 12 月 13 日 06:00 至 12 月 14 日 06:00，资讯目录从 12 月 12 日 18:00 起。05:30 的采集任务 05:43 运行、05:44 写好交接；06:00 准备阶段重跑脚本源补齐到 06:00 截止，复用了采集任务的八个浏览器源结果。周日新闻量少，本期正文有三条原文发布于 12 月 10 日：Anthropic 研究院的访谈报告（TechCrunch 12 月 13 日报道）、AIR 的 AI Hulud 调查（12 月 13 日经 Hacker News 首次发现）和 Binary Ninja 的 HDCP 研究（12 月 12 日经 Hacker News 和 MLQ.ai 转述首次发现），都超出 48 小时补漏范围，作为晚发现条目收录，标明真实日期，不计入严格目录窗口。Anthropic 一条依据研究页面主要部分和 TechCrunch 报道全文，未读 PDF 全文和方法附录。Ronacher 一条依据博客全文，文中关于 Anthropic、Astral、Anomaly 的说法未逐一追溯。AIR 与 Binary Ninja 两条依据各自原文，均为当事方自述，未见第三方复核。Rocket 一条依据投中网文章（36氪转载）全文，Moneycontrol 与《经济时报》原报道未打开。话语场两条依据 q.cxspace.com 已上线页面：Sumner 一条只有依据发布方说明整理的介绍，尚无原话；Lopez 一条依据自动转写提炼，原片均未看，保留节目原始日期。本期没有完成全文核对、且落在窗口内的新论文，论文栏目空缺。部分来源只能核到栏目页面或日期：Ars Technica 返回 403；DeepMind 订阅源解析失败；联合国教科文组织连接中断；TechCrunch 脚本只取到作者页，准备阶段从其 AI 栏目页补到文章级链接；404 Media 只取到作者页；阶跃星辰页面无日期；Anthropic 新闻页窗口内没有新文章，但未逐一核对全部栏目；arXiv、HF Daily Papers、GitHub Trending 只核到入口；DeepSeek 只看了 API 更新页，字节跳动 Seed 只看了推荐区，OpenReview 只看了首页；36氪只读了 AI 频道前 14 篇，有 3 篇链接未取得。资讯目录严格窗口内 11 条，低于 20 条的补查线。采集不完整。</p><p><strong>检查尚未完成的来源</strong>：下列状态表示检查缺口，不能据此认定近期无更新；“已完整检查且无新增”另行记录。</p><ul><li><strong>Anthropic News</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 265 处，最新 2026-12-13；窗口内 1 条（按日期匹配，粒度到天）；准备阶段读取新闻页源码：脚本匹配到的 2026-12-13 是页首“Latest news”的当前日期显示，最新文章 publishedOn 为 2026-12-10（风险报告更新，早于窗口），窗口内 0 条；未逐一核对全部栏目，记 partial。</li><li><strong>Claude Blog</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 32 处，最新 2026-12-11；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>Google DeepMind</strong>：访问或抓取失败。ParseError: not well-formed (invalid token): line 1, column 0</li><li><strong>通义实验室</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 2 处，最新 2026-12-11；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>DeepSeek</strong>：已检查部分内容，覆盖或日期待核。内置浏览器读取 API Change Log：最新 2026-11-13，窗口内 0 条；additional_urls（官网产品、GitHub release）未逐一核对，记 partial。（复用 ai-daily-collect 05:44 内置浏览器补查结果，准备阶段验收；该补查时刻至 06:00 的最后一段未重查）</li><li><strong>月之暗面 Moonshot</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 5 处，最新 2026-10-24；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>智谱 Z.ai</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 325 处，最新 2026-11-23；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>阶跃星辰 StepFun</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面上提取不到日期，无法判断窗口内有无新条目</li><li><strong>Mistral</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 101 处，最新 2026-12-03；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>European Commission Digital Strategy</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 16 处，最新 2027-01-01；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>UNESCO AI</strong>：访问或抓取失败。RemoteDisconnected: Remote end closed connection without response</li><li><strong>OECD.AI</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 204 处，最新 2027-01-15；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>arXiv cs.AI / cs.LG / cs.CL</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>Hugging Face Daily Papers</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>OpenReview</strong>：已检查部分内容，覆盖或日期待核。内置浏览器只打开首页：News 最新 Dec 01, 2026；Open for Submissions 列出 HiPEAC 2027 Workshop APEX-AI、NACIL 2027 等截止 12-14 起，未扫描具体 venue 投稿时间，按 note 记 partial。（复用 ai-daily-collect 05:44 内置浏览器补查结果，准备阶段验收；该补查时刻至 06:00 的最后一段未重查）</li><li><strong>GitHub Trending（日榜 + Python 日榜）</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>36氪 AI 频道（逐篇核验原创与转载）</strong>：已检查部分内容，覆盖或日期待核。内置浏览器读取 AI 频道前 14 篇：11–21 小时前 7 篇（换算为 2026-12-13 北京时间，粒度到天）、标 2026-12-12 6 篇；共 3 篇链接 ID 被浏览器工具遮蔽未收（见 browser_seen）。署名为频道显示作者，original/relay 未逐篇核。（复用 ai-daily-collect 05:44 内置浏览器补查结果，准备阶段验收；该补查时刻至 06:00 的最后一段未重查）</li><li><strong>国家网信办·网信发布（AI 相关）</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 20 处，最新 2026-12-04；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>字节跳动 Seed·博客与论文</strong>：已检查部分内容，覆盖或日期待核。内置浏览器渲染：最新日期 2026.11.30，窗口内 0 条；分类博客列表与全部论文页未逐一核，记 partial。（复用 ai-daily-collect 05:44 内置浏览器补查结果，准备阶段验收；该补查时刻至 06:00 的最后一段未重查）</li><li><strong>TechCrunch</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 52 处，最新 2026-12-13；窗口内 4 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>Ars Technica</strong>：访问或抓取失败。HTTPError: HTTP Error 403: Forbidden</li><li><strong>404 Media</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 31 处，最新 2026-12-12；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>Databricks Research</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 13 处，最新 2026-12-08；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li></ul><p>来源核验不等于独立实测；论文阅读范围按各条说明，未复现。</p></div></details>
+<details class="paper-observation source-catalog" id="source-catalog"><summary class="label">资讯源 <span class="source-catalog-count">15 条</span></summary><div class="content"><h3 class="source-catalog-heading">新闻资讯 · 12 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/" target="_blank" rel="noopener">Anthropic 研究院公布近 50 万人访谈：最多的人要 AI 更安全，低收入国家更多人嫌 AI 太贵<span class="source-catalog-original">What half a million people want from AI</span></a><span class="source-catalog-name">Anthropic</span></li><li><a href="https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/" target="_blank" rel="noopener">Armin Ronacher：智能体开始给智能体造编程语言，写出来的代码不再为人类读者着想<span class="source-catalog-original">A Language for Nobody</span></a><span class="source-catalog-name">Hacker News</span></li><li><a href="https://www.air.security/blog-posts/ai-hulud" target="_blank" rel="noopener">安全公司 AIR 披露 AI Hulud：用偷来的 GitHub 令牌往约 385 个仓库植入智能体配置文件，打开文件夹就运行窃密程序<span class="source-catalog-original">AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading</span></a><span class="source-catalog-name">Hacker News</span></li><li><a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html" target="_blank" rel="noopener">研究者让 AI 智能体翻查 814 个显示器固件，找出 12 组 HDCP 2.x 私钥，涉及 31 个品牌 303 款型号<span class="source-catalog-original">Breaking HDCP 2.x -- Part 1: Keys in the Firmware</span></a><span class="source-catalog-name">Binary Ninja</span></li><li><a href="https://www.36kr.com/p/4110376862140167" target="_blank" rel="noopener">投中网：AI 编程公司 Rocket 向投资人报的年化收入约 6000 万美元，尽调认定只有数百万，平台月底关停<span class="source-catalog-original">收入造假？融了三轮的AI明星公司黄了</span></a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.qbitai.com/2026/12/516918.html" target="_blank" rel="noopener">2026年度AI十大趋势发布｜量子位智库</a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/" target="_blank" rel="noopener">《连线》上手体验谷歌 Nano Banana 3：AI 修图的时代正式到来<span class="source-catalog-original">I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here</span></a><span class="source-catalog-name">WIRED</span></li><li><a href="https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/" target="_blank" rel="noopener">TechCrunch：网上流传的 AI 维京人视频，背后还有更多故事<span class="source-catalog-original">There’s more to the AI viking slop that’s circulating the internet</span></a><span class="source-catalog-name">TechCrunch</span></li><li><a href="https://www.36kr.com/p/4109996474893827" target="_blank" rel="noopener">升级版黎曼猜想被AI证明！OpenAI连甩12篇论文攻向数学圣杯，MIT数学家火速核验</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4110163670681093" target="_blank" rel="noopener">AI开始自己造科研工具了！GPT-6.2啃下诺奖技术几周苦活</a><span class="source-catalog-name">36氪</span></li><li><a href="https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/" target="_blank" rel="noopener">TechCrunch：谷歌可能已暂停与数据标注公司 Mercor 的合作<span class="source-catalog-original">Google may have paused its work with data labeling startup Mercor</span></a><span class="source-catalog-name">TechCrunch</span></li><li><a href="https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/" target="_blank" rel="noopener">TechCrunch：前 OpenAI、Anthropic 安全研究人员转向立法者，要求约束老东家<span class="source-catalog-original">Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers</span></a><span class="source-catalog-name">TechCrunch</span></li></ul><h3 class="source-catalog-heading">话语场 · 3 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://q.cxspace.com/talks/source-f78ee3bb3707fdd1/" target="_blank" rel="noopener">Bun 的创建者 Jarred Sumner 谈：怎样检查智能体为 Bun 写下的大量代码<span class="source-catalog-original">How to Ship Millions of Lines of Agent-Written Code — Jarred Sumner, Anthropic</span></a><span class="source-catalog-name">AI 话语场</span></li><li><a href="https://q.cxspace.com/talks/source-fa1b34c9aaf9e515/" target="_blank" rel="noopener">Airbyte 的 Pedro Lopez 谈：为智能体设计命令行工具，而不只是为人设计<span class="source-catalog-original">Designing CLIs for Agents, Not Humans — Pedro Lopez, Airbyte</span></a><span class="source-catalog-name">AI 话语场</span></li><li><a href="https://www.36kr.com/p/4109077181597186" target="_blank" rel="noopener">《时代》年度人物的事，能叫偷书吗？</a><span class="source-catalog-name">36氪</span></li></ul></div></details>
+
+</main>
+
+<nav class="issue-nav issue-nav-bottom" aria-label="日报导航" data-nav="bottom"><a href="ai-daily-digest-2026-12-13.html">上一期 · 12-13</a><span class="spacer"></span><a href="index.html">全部日报 →</a></nav>
+
+</body>
+</html>
