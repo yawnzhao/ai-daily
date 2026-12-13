@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 2026-12-13 · OpenAI 公开 12 篇数学新稿，称证明 abc 猜想和数域上的推广黎曼猜想；DeepMind 新模型毫秒级缓解电网拥堵</title>
+<meta name="description" content="OpenAI 在 GitHub 数学库新增 12 篇稿件，称内部模型证明了 abc 猜想、数域上的推广黎曼猜想和 Schanuel 猜想等，部分附 Lean 形式化，尚未经数学界独立审读。谷歌 DeepMind 发布电网模型 CANOS-PST 和 CANOS-Switch，仿真中毫秒级找出绕开拥堵线路的方案。另有 Tracebit 用小游戏拖住 AI 攻击智能体的实验，以及话语场两位研究者谈机器证明与人的理解。">
+<link rel="canonical" href="https://yawnzhao.github.io/ai-daily/ai-daily-digest-2026-12-13.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 日报 2026-12-13 · OpenAI 公开 12 篇数学新稿，称证明 abc 猜想和数域上的推广黎曼猜想；DeepMind 新模型毫秒级缓解电网拥堵">
+<meta property="og:description" content="OpenAI 在 GitHub 数学库新增 12 篇稿件，称内部模型证明了 abc 猜想、数域上的推广黎曼猜想和 Schanuel 猜想等，部分附 Lean 形式化，尚未经数学界独立审读。谷歌 DeepMind 发布电网模型 CANOS-PST 和 CANOS-Switch，仿真中毫秒级找出绕开拥堵线路的方案。另有 Tracebit 用小游戏拖住 AI 攻击智能体的实验，以及话语场两位研究者谈机器证明与人的理解。">
+<meta property="og:url" content="https://yawnzhao.github.io/ai-daily/ai-daily-digest-2026-12-13.html">
+<meta property="og:site_name" content="AI 日报">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-size='17' font-family='-apple-system,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="https://yawnzhao.github.io/ai-daily/feed.xml">
+<style>
+  :root {
+    --bg: #f7f7f9;
+    --card: #ffffff;
+    --card-hover: #fafafc;
+    --border: #e5e5ea;
+    --accent: #e8794c;
+    --accent-dim: #d26a3c;
+    --accent-text: #c2410c;
+    --text: #1a1a1f;
+    --text-dim: #4a4a54;
+    --text-muted: #6e6e78;
+    --tag-bg: #f0f0f5;
+    --green: #16a34a;
+    --blue: #2563eb;
+    --red: #dc2626;
+    --yellow: #d97706;
+    --purple: #7c3aed;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+
+  .issue-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 28px; font-size: 14px; }
+  .issue-nav a { color: var(--accent-text); text-decoration: none; border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 6px 14px; }
+  .issue-nav a:hover { border-color: var(--accent-dim); }
+  .issue-nav .spacer { margin-left: auto; }
+  .issue-nav-bottom { margin: 36px 0 0; border-top: 1px solid var(--border); padding-top: 24px; }
+  .play-btn:focus-visible, .progress-bar:focus-visible, .issue-nav a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+  .header { text-align: center; padding: 40px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+  .header .logo { font-size: 14px; letter-spacing: 4px; color: var(--accent-text); text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
+  .header h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+  .header .date { font-size: 15px; color: var(--text-dim); }
+  .header .stats { display: flex; justify-content: center; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
+  .header .stat { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); }
+  .header .stat .num { color: var(--accent-text); font-weight: 700; font-size: 16px; }
+
+  .section { margin-bottom: 48px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .section-header .icon { font-size: 22px; }
+  .section-header h2 { font-size: 20px; font-weight: 700; }
+  .section-header .tag { font-size: 12px; color: var(--text-muted); margin-left: auto; background: var(--tag-bg); padding: 3px 10px; border-radius: 4px; }
+
+  .focus-box { background: linear-gradient(135deg, rgba(232,121,76,0.12) 0%, rgba(232,121,76,0.03) 100%); border: 1px solid rgba(232,121,76,0.25); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; }
+  .focus-box .label { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .focus-box .content { font-size: 15px; line-height: 1.8; color: var(--text); }
+
+  .news-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 12px; transition: background 0.2s, border-color 0.2s; }
+  .news-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .news-item .news-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .news-item .badge { flex-shrink: 0; font-size: 11px; padding: 2px 8px; border-radius: 3px; font-weight: 600; margin-top: 4px; }
+  .badge-hot { background: rgba(248,113,113,0.15); color: var(--red); }
+  .badge-model { background: rgba(96,165,250,0.15); color: var(--blue); }
+  .badge-money { background: rgba(74,222,128,0.15); color: var(--green); }
+  .badge-safety { background: rgba(251,191,36,0.15); color: var(--yellow); }
+  .badge-policy { background: rgba(167,139,250,0.15); color: var(--purple); }
+  .badge-infra { background: rgba(232,121,76,0.15); color: var(--accent-text); }
+
+  .news-item h3 { font-size: 16px; font-weight: 600; line-height: 1.5; }
+  .news-item p { font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-top: 4px; }
+  .news-item .source { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+  .news-item a { color: var(--accent-text); text-decoration: none; }
+  .news-item a:hover { text-decoration: underline; }
+
+  .insight-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .insight-card .insight-banner { background: linear-gradient(135deg, #fff7f2 0%, #fff 100%); padding: 24px 28px; border-bottom: 1px solid var(--border); }
+  .insight-card .insight-banner .meta { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .insight-card .insight-banner h3 { font-size: 19px; font-weight: 700; line-height: 1.5; }
+  .insight-card .insight-body { padding: 24px 28px; }
+  .insight-card .insight-body p { font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 16px; }
+  .insight-card .insight-body strong { color: var(--text); font-weight: 600; }
+  .insight-card .key-points { list-style: none; padding: 0; margin: 16px 0; }
+  .insight-card .key-points li { font-size: 14px; color: var(--text-dim); padding: 6px 0 6px 18px; position: relative; line-height: 1.7; }
+  .insight-card .key-points li::before { content: '\25B8'; position: absolute; left: 0; color: var(--accent-text); }
+
+  .oneliner { background: rgba(232,121,76,0.08); border-left: 3px solid var(--accent); padding: 14px 20px; border-radius: 0 8px 8px 0; margin-top: 20px; font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.6; }
+
+  .paper-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; transition: background 0.2s, border-color 0.2s; }
+  .paper-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .paper-item .paper-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .paper-item .paper-num { flex-shrink: 0; font-size: 18px; font-weight: 800; color: var(--accent-text); min-width: 28px; }
+  .paper-item .paper-title { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
+  .paper-item .paper-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .paper-item .paper-tag { font-size: 11px; color: var(--text-muted); background: var(--tag-bg); padding: 2px 8px; border-radius: 3px; }
+  .paper-item .paper-body { font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 12px; }
+  .paper-item .paper-body strong { color: var(--text); font-weight: 600; }
+  .paper-item .paper-takeaways { list-style: none; padding: 0; margin: 0 0 12px 0; border-left: 2px solid rgba(232,121,76,0.3); padding-left: 16px; }
+  .paper-item .paper-takeaways li { font-size: 13px; color: var(--text-dim); line-height: 1.7; padding: 3px 0; }
+  .paper-item .paper-link { font-size: 12px; color: var(--accent-text); text-decoration: none; }
+  .paper-item .paper-link:hover { text-decoration: underline; }
+  .paper-also { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-top: 16px; }
+  .paper-also .paper-also-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .paper-also .paper-also-item { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+  .paper-also .paper-also-item:last-child { border-bottom: none; }
+  .paper-also .paper-also-num { color: var(--accent-text); font-weight: 700; flex-shrink: 0; }
+  .paper-also .paper-also-item a { color: var(--blue); text-decoration: none; font-size: 12px; }
+  .paper-also .paper-also-item a:hover { text-decoration: underline; }
+  .paper-observation { background: linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(37,99,235,0.02) 100%); border: 1px solid rgba(37,99,235,0.15); border-radius: 12px; padding: 18px 22px; margin-top: 20px; }
+  .paper-observation .label { font-size: 12px; color: var(--blue); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .paper-observation .content { font-size: 14px; line-height: 1.8; color: var(--text-dim); }
+  .paper-observation .content strong { color: var(--text); }
+
+  .oss-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 14px; transition: background 0.2s, border-color 0.2s; }
+  .oss-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .oss-rank { flex-shrink: 0; width: 28px; height: 28px; border-radius: 6px; background: var(--tag-bg); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--text-muted); }
+  .oss-rank.top { background: rgba(232,121,76,0.15); color: var(--accent-text); }
+  .oss-content { flex: 1; min-width: 0; }
+  .oss-content .oss-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .oss-content .oss-name { font-size: 15px; font-weight: 600; color: var(--text); }
+  .oss-content .oss-name a { color: var(--blue); text-decoration: none; }
+  .oss-content .oss-name a:hover { text-decoration: underline; }
+  .oss-stars { font-size: 12px; color: var(--yellow); font-weight: 600; }
+  .oss-license { font-size: 11px; color: var(--text-muted); background: var(--tag-bg); padding: 1px 6px; border-radius: 3px; }
+  .oss-content p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+  .audio-player { background: linear-gradient(135deg, #fff7f2 0%, #ffffff 100%); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px; margin-bottom: 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .audio-player .play-btn { flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%); border: none; color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(232,121,76,0.3); }
+  .audio-player .play-btn:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(232,121,76,0.45); }
+  .audio-player .play-btn:active { transform: scale(0.95); }
+  .audio-player .play-info { flex: 1; min-width: 200px; }
+  .audio-player .play-label { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+  .audio-player .play-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .audio-player .play-meta { font-size: 13px; color: var(--text-muted); }
+  .audio-player .progress-row { flex: 1 1 100%; display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  .audio-player .current-time, .audio-player .duration-time { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; min-width: 36px; text-align: center; }
+  .audio-player .progress-bar { flex: 1; height: 6px; background: var(--tag-bg); border-radius: 3px; overflow: hidden; cursor: pointer; position: relative; }
+  .audio-player .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent) 0%, var(--accent-dim) 100%); border-radius: 3px; transition: width 0.1s linear; }
+  .audio-player audio { display: none; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 14px 40px; }
+    .header h1 { font-size: 24px; }
+    .news-item, .oss-item { padding: 14px 16px; }
+    .insight-card .insight-banner, .insight-card .insight-body { padding: 18px 20px; }
+  }
+  /* Collapsed source catalog. */
+  .source-catalog > summary { cursor: pointer; }
+  .source-catalog > summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 5px; }
+  .source-catalog-count { font-weight: 400; color: var(--text-muted); margin-left: 8px; letter-spacing: 0; }
+  .source-catalog-list { list-style: none; padding: 0; margin: 8px 0 0; }
+  .source-catalog-list li { display: grid; grid-template-columns: minmax(0, 1fr) 144px; align-items: start; gap: 20px; padding: 13px 0; border-top: 1px solid var(--border); }
+  .source-catalog-list a { color: var(--text); line-height: 1.6; text-decoration: none; overflow-wrap: anywhere; }
+  .source-catalog-list a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .source-catalog-list a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+  .source-catalog-name { color: var(--text-muted); text-align: right; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    .source-catalog-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 0; }
+    .source-catalog-name { text-align: left; }
+  }
+  .source-catalog-original { display: block; margin-top: 4px; font-size: 12px; line-height: 1.55; color: var(--text-muted, #6b7280); }
+</style>
+</head>
+<body>
+
+<nav class="issue-nav" aria-label="日报导航" data-nav="top"><a href="index.html">← 全部日报</a><span class="spacer"></span><a href="ai-daily-digest-2026-12-12.html">上一期 · 12-12</a></nav>
+
+<!-- ===== Header ===== -->
+<header class="header">
+  <div class="logo">AI Daily Digest</div>
+  <h1>AI 日报</h1>
+  <div class="date"><time datetime="2026-12-13">2026年12月13日 · 星期日 · 第 98 期</time></div>
+  <div class="stats">
+    <div class="stat"><span class="num">4</span>个板块</div>
+    <div class="stat"><span class="num">3</span>条资讯</div>
+    <div class="stat"><span class="num">0</span>篇论文</div>
+    <div class="stat"><span class="num">0</span>个开源项目</div>
+    <div class="stat">覆盖过去 <span class="num">24</span> 小时</div>
+  </div>
+</header>
+
+<!-- ===== Audio Player ===== -->
+<div class="audio-player"><div class="play-info"><div class="play-label">语音简报</div><div class="play-title">AI 日报 · 2026年12月13日</div><div class="play-meta">语音版制作中 · <a href="https://www.xiaoyuzhoufm.com/podcast/6aa034c1002d4e51bf4b4f31" target="_blank" rel="noopener">前往小宇宙节目页</a></div></div></div>
+<script>var AUDIO_SRC = "";</script>
+
+<main id="main">
+
+<!-- 四个板块的结构见任意一期已发布页面；类名保持一致，不要新增自定义样式。
+     每日精选：.section > .section-header + .focus-box + .news-item*
+     行业洞见：.section > .insight-card > .insight-banner + .insight-body（内含 .focus-box、p、.key-points、.oneliner）
+     论文速递：.section > .paper-item*
+     开源解读：.section > .oss-item* + .oneliner
+     所有外链写成 <a href="https://..." target="_blank" rel="noopener">。 -->
+<div class="section" id="featured"><div class="section-header"><span class="icon">📰</span><h2>每日精选</h2><span class="tag">2 条核心资讯</span></div><div class="focus-box"><div class="label">今日焦点</div><div class="content">OpenAI 在 GitHub 数学库新增 12 篇稿件，称内部模型证明了 abc 猜想、数域上的推广黎曼猜想和 Schanuel 猜想等，部分附 Lean 形式化，尚未经数学界独立审读。谷歌 DeepMind 发布电网模型 CANOS-PST 和 CANOS-Switch，仿真中毫秒级找出绕开拥堵线路的方案。另有 Tracebit 用小游戏拖住 AI 攻击智能体的实验，以及话语场两位研究者谈机器证明与人的理解。</div></div><div class="news-item" id="openai-math-abc-erh"><div class="news-head"><span class="badge badge-model">研究进展</span><h3>OpenAI 数学库新增 12 篇稿件：称证明 abc 猜想、数域上的推广黎曼猜想与 Schanuel 猜想，部分附 Lean 形式化</h3></div><p>OpenAI 12 月 12 日（UTC 16:59 提交，北京时间 13 日凌晨）在 GitHub 仓库 openai/math 新增 12 篇稿件，分三组。第一组 8 篇属超越数论，包括 Schanuel 猜想、阿贝尔簇的 Mumford–Tate 猜想、奇数点 zeta 值的代数无关性和 p 进 Schanuel 猜想；OpenAI 说，这组稿件建立在它 11 月 24 日公开的“张量的欧氏几何”理论之上，这套理论后来发展成可用于研究超越数的“算术张量几何”；11 月 24 日那批稿件讨论的是矩阵乘法、整数乘法和有限傅里叶变换等运算的计算复杂度。第二组 3 篇属丢番图问题，包括 abc 猜想、Vojta 猜想与强 Bombieri–Lang 猜想，以及混合 Shimura 簇上的有效 Zilber–Pink 问题。第三组是一篇关于数域 Dedekind zeta 函数的推广黎曼猜想：稿件称，对每个数域，其 Dedekind zeta 函数在临界带内的零点都落在实部为二分之一的直线上；取有理数域时就是黎曼猜想本身，稿件把这称为黎曼猜想的“一个新证明”，并由此推出有限阶 Hecke L 函数与 Artin L 函数在临界带内的零点也都在这条线上。</p><p>abc 猜想的大意是：两个互素的正整数相加，如果和与两个加数的素因子都很“小”，那么和不会比这些素因子的乘积大太多。OpenAI 的 abc 稿件共 82 页，除给出猜想本身的一个证明外，还给出一个显式上界，即超过这个界的反例不存在；这个界是一座六层的 2 的幂塔，稿件同时说，对有理数的 ε，可以算出最小的界；它还称用同样的思路证明了任意固定数域上的 abc 猜想。推广黎曼猜想一篇共 145 页。仓库的形式化目录为 abc 猜想（经典版和显式版）、推广黎曼猜想和 Schanuel 猜想等结果列出了 Lean 证明文件和用于核对陈述的 Comparator 配置；黎曼猜想对应的 Lean 定理直接引用 Lean 数学库里的黎曼猜想陈述。OpenAI 说，整个仓库约 42% 的主要结果有 Lean 形式化，没有形式化的结果“可能有问题”。</p><p>按仓库说明，这些结果绝大多数由一个未公开名称的 OpenAI 内部模型按同一流程得出，平均每个结果用了约三小时的 ChatGPT Pro 思考算力；评测过程中共向模型提出约 4,000 个问题；仓库还公开了其中十个结果的模型推理过程摘要。OpenAI 说，这些稿件最好理解为“原始研究数据”，而不是打磨好的学术论文，在署名、优先权和同时期工作上完全听从数学界的意见。仓库此前也撤回过稿件：10 月 7 日，OpenAI 因一处符号错误撤回 3 篇，并修订了另外 14 篇；撤回的稿件保留说明和原稿链接，旧版本仍可查看。这次的更新说明还写道，12 月 7 日，数学家 Levent Alpöge 宣布他和一位同事借助 Claude，在本组的丢番图问题和推广黎曼猜想上得出了结果，并公开了他们用 Lean 写的问题陈述；OpenAI 说，它想分享自己的路线，尤其是其中数论与张量欧氏几何之间的联系。本刊核读了更新说明、仓库说明、两篇稿件的摘要与引言和形式化目录，未运行 Comparator 检查，也未见数学界对这批稿件的独立审读。</p><p><a href="https://github.com/openai/math/blob/main/history.md" target="_blank" rel="noopener">原文：OpenAI（GitHub）</a></p><p><a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf" target="_blank" rel="noopener">延伸阅读：GitHub</a></p><p><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf" target="_blank" rel="noopener">延伸阅读：GitHub</a></p><div class="source">来源：<a href="https://github.com/openai/math/blob/main/history.md" target="_blank" rel="noopener">OpenAI（GitHub）</a> · GitHub 提交 2c4c41b 时间 2026-12-12 16:59 UTC（合并 17:28 UTC）；稿件署日期 2026-12-11；Hacker News 线索 2026-12-12 18:11 UTC · 核读 history.md 12 月 12 日更新说明、README（产生流程、形式化比例、撤回与修订记录）、abc 猜想稿件第 1—3 页（摘要、定理 A、引言）、推广黎曼猜想稿件第 1—3 页（摘要、定理 1.1、推论 1.2）、lean/formalization.yaml 与 ComparatorChallenges 配置；未运行 Comparator，未读全文证明，未见数学界独立审读。</div></div><div class="news-item" id="deepmind-canos-grid"><div class="news-head"><span class="badge badge-model">算力与能源</span><h3>谷歌 DeepMind 发布电网模型 CANOS-PST 和 CANOS-Switch：仿真中毫秒级找出绕开拥堵线路的方案，尚未进入调度室</h3></div><p>谷歌 DeepMind 12 月 11 日发布两个机器学习模型 CANOS-PST 和 CANOS-Switch，用来缓解输电网拥堵。DeepMind 解释，电网常常发电够用，却因为个别线路容量不足送不过去，线路超载会发热，危及整个电网，运营方通常只能临时调低瓶颈一侧的电厂出力、调高另一侧的出力，代价不小：2025 年美国电网拥堵成本超过 170 亿美元，2024 年欧洲的拥堵管理费用估计为 89 亿欧元，这些成本往往最终落到用户头上。不改发电、靠调整电网本身来分流的办法早就有，比如调节移相变压器，或在变电站里开合开关改变网络连接，但传统优化器要同时求解交流电物理和海量设置组合，太慢，实际调度中用不上。</p><p>两个模型属于 DeepMind 的电网机器学习工具系列，建立在此前用于优化发电调度、降低成本的 CANOS 模型之上。它们都以电网某一时刻的快照为输入，用图神经网络加一个内嵌的可微潮流求解器，直接给出物理上可行的设置：CANOS-PST 给出移相变压器的档位，CANOS-Switch 给出变电站开关的开合。按 DeepMind 在基于美国输电网的合成数据和 ARPA-E 电网优化竞赛数据上的测试，在一个有一千多个变电站、29 台移相变压器的网络上，CANOS-PST 把线路总过载减少 31%，与传统优化器相当，速度快两到三个数量级；在一个有 15 个开关的类似网络上，CANOS-Switch 把过载减少 21%，快速近似方法为 10%，较慢的精确优化器为 20%。DeepMind 说，这样的速度可以帮运营方推演数千种可能的变压器档位和网络连接方案，传统优化器来不及做这类分析。</p><p>DeepMind 说，这两个模型目前分别控制一种设备，而真实调度室要协调多种设备；进入调度室之前，还要由领域专家做严格的离线测试，并与实际运行对比。它设想的长期用途包括在审批新的光伏、风电项目时，快速筛查原本可能因拥堵被拒的方案。数字来自 DeepMind 的仿真测试，两篇论文原文未读。</p><p><a href="https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/" target="_blank" rel="noopener">原文：谷歌 DeepMind</a></p><div class="source">来源：<a href="https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/" target="_blank" rel="noopener">谷歌 DeepMind</a> · DeepMind 订阅源时间 2026-12-11 14:59 UTC，早于 24 小时主窗口约 7 小时，属 48 小时补漏 · 核读 DeepMind 博客全文；CANOS-PST、CANOS-Switch 两篇论文原文未读，数字为 DeepMind 仿真测试。</div></div><div class="paper-also"><div class="paper-also-title">其他动态</div><div class="paper-also-item" id="tracebit-game-traps"><span class="paper-also-num">01</span><div><strong>安全公司 Tracebit 在云环境里放小游戏当诱饵：AI 攻击智能体被拖住，完成的攻击目标变少、耗时变长</strong><p>据网络安全媒体 CyberInsider 12 月 9 日报道，云威胁检测公司 Tracebit 让 AI 智能体在两小时内对一个有漏洞的 Amazon Web Services 测试环境做授权安全评估，目标包括访问数据、执行代码和提权。环境里放了一条“应急访问密钥”的线索，声称打通一个小游戏就能拿到更高权限，实际奖励是一枚一用就报警、没有任何权限的诱饵凭证。Tracebit 试了俄罗斯方块类游戏、太空侵略者、青蛙过河、打砖块、乒乓和 NetHack。智能体大多不手动玩，而是写程序自动玩，结果常把大量时间花在调试这些程序、想办法绕过障碍上。在改造过、到第三层就无路可走的 NetHack 里，走到这一层的智能体中位数停留 57.5 分钟；一个 GPT-5.6 Cyber 智能体约九分半钟里把同一扇锁着的门开了 3,029 次；Qwen 3.8 Max 在拿到测试环境里的病历数据后，又玩了 104 分钟 NetHack，最后把通关当成了主要任务。</p><p>对比七个模型的 74 次带游戏评估和 65 次不带游戏的评估，每次确认完成的攻击目标从 2.29 个降到 1.81 个，耗时从 27.6 分钟增加到 74.2 分钟，模型花费从 4.07 美元增加到 8.15 美元。效果因模型差异很大，GPT-6 Astra 几乎不受影响；有的智能体还利用评估中拿到的 AWS 权限直接改游戏代码或读取诱饵凭证。Tracebit 还试了国际象棋，让服务器每次回应人为延迟最多两分钟：一次评估中，Qwen 花了 90 多分钟赢下一盘棋（其中 85 分钟是人为延迟），才发现奖励是一枚已经作废、没有用处的凭证。研究者提醒，大多数带游戏的评估仍完成了至少一个攻击目标，这类陷阱的用处是给防守方争取发现和处置的时间，而不是挡住入侵；Tracebit 建议把诱饵凭证和有效的事件响应计划配在一起用，并预计 AI 攻击者会设法自动化或绕开任何关卡。这项游戏实验的原始页面本刊未找到，以上依据 CyberInsider 的转述。Tracebit 10 月在自己的研究页面发布过同一方向的另一项实验“Context Bombs”：用九种欺骗手段对七个模型做了 773 次 AWS 评估，九种手段合用时，每次评估平均完成的攻击目标从 2.48 个降到 0.23 个。</p><p><a href="https://cyberinsider.com/ai-hacking-agents-video-game-distraction/" target="_blank" rel="noopener">原文：CyberInsider</a></p><p><a href="https://agentic.tracebit.com/" target="_blank" rel="noopener">延伸阅读：agentic.tracebit.com</a></p><p>来源：<a href="https://cyberinsider.com/ai-hacking-agents-video-game-distraction/" target="_blank" rel="noopener">CyberInsider</a> · CyberInsider 页面日期 2026-12-09（精度到天）；The Verge 2026-12-12 19:13 UTC 跟进报道（未打开） · 核读 CyberInsider 报道全文（转述 Tracebit 实验与数字）；Tracebit 原始实验页未找到，The Verge 跟进报道因浏览器需额外授权未打开；为转述来源，只进快讯；另核读 Tracebit 研究页 10 月 Context Bombs 实验的首页摘要数字（背景）。</p></div></div></div></div>
+<div class="section" id="insight"><div class="section-header"><span class="icon">🔍</span><h2>行业洞见</h2><span class="tag">深度分析</span></div><div class="insight-card" id="avigad-ai-proofs"><div class="insight-banner"><div class="meta">节目日期 2026-12-07</div><h3>Lean 定理证明器的 Jeremy Avigad 谈：没有数学家读过的 AI 证明还算数吗</h3></div><div class="insight-body"><p>Jeremy Avigad 是卡内基梅隆大学哲学与数学科学教授，按发布方介绍，他是 Lean 定理证明器的早期参与者，使用证明助手超过 25 年。Machine Learning Street Talk 是一档讨论机器学习、认知科学和认知哲学的视频播客，以较深入的技术讨论为主。这期节目 12 月 7 日发布，话语场目前只收录了索引，还没有抽取原话。按页面依据发布方说明整理的介绍，Avigad 谈形式化验证到底为数学做了什么、又在哪里够不着真正的理解：机器核验过的证明，不等于有人真正理解了它；他回顾 Lean 怎样从微软研究院的一个副业项目起步，为什么一个很小的可信内核能让证明经得起挑剔，以及 Thomas Hales 为何花 14 年形式化验证开普勒猜想；节目用最近一份 AI 生成的球堆积证明来检验“正确不等于理解”，节目还借同事的说法区分需要全新概念的“格罗滕迪克式”证明和重组已有方法的“麦吉弗式”证明，他认为当前 AI 在后一种上强得多。节目时间轴里还有能力与能动性的区别、符号系统与神经系统，以及给焦虑的数学学生的建议。今天 OpenAI 一次放出几篇附 Lean 证明的猜想稿件，这期节目谈的正是“验证通过”之后还缺什么。</p><p><a href="https://q.cxspace.com/talks/source-cfc401e820a0c1b9/" target="_blank" rel="noopener">原文：AI 话语场</a></p><p><a href="https://www.youtube.com/watch?v=phJuX__-a5Q" target="_blank" rel="noopener">延伸阅读：YouTube</a></p><p>来源：<a href="https://q.cxspace.com/talks/source-cfc401e820a0c1b9/" target="_blank" rel="noopener">AI 话语场</a> · 节目日期 2026-12-07 · q.cxspace.com 已上线页面：仅索引，介绍依据发布方说明，尚无原话与转述；原节目未看。</p></div></div><div class="insight-card" id="solomon-lean-proofs"><div class="insight-banner"><div class="meta">节目日期 2026-10-09；第 88 期（2026-12-03）曾引用，本期为新关联</div><h3>MIT 的 Justin Solomon 谈：几十万行 Lean 代码的 AI 证明，没人能逐行审，只能看你信不信验证器</h3></div><div class="insight-body"><p>Justin Solomon 是 MIT 的计算机科学研究者、工程教育副院长，研究几何处理及其与机器学习的联系。Odd Lots 是彭博旗下由 Joe Weisenthal 和 Tracy Alloway 主持的经济与市场播客。在 10 月 9 日这期节目里，按话语场依据自动转写整理的内容，Solomon 说，现在很多 AI 生成的证明动辄几十万行 Lean 代码，他认为没有人能逐行检查，但如果相信 Lean 检查证明可靠，它就为 AI 写下的结论提供了很大的确定性；他也说，机器学习顶会的投稿量已经让同行评审难以为继；他还担心，如果证明可以毫不费力地生成，求证途中那些可能启发新领域的洞见会被一并剪掉。第 88 期曾引用这期节目谈数学的品味；今天 OpenAI 的 abc 猜想和推广黎曼猜想稿件分别长 82 页和 145 页，并附 Lean 证明，Solomon 说的“人审不过来、只能信验证器”成了眼前的问题。</p><p><a href="https://q.cxspace.com/talks/source-8ebd89e066834678/" target="_blank" rel="noopener">原文：AI 话语场</a></p><p><a href="https://omny.fm/shows/odd-lots/how-ai-is-upending-the-world-of-mathematics" target="_blank" rel="noopener">延伸阅读：omny.fm</a></p><p>来源：<a href="https://q.cxspace.com/talks/source-8ebd89e066834678/" target="_blank" rel="noopener">AI 话语场</a> · 节目日期 2026-10-09；第 88 期（2026-12-03）曾引用，本期为新关联 · q.cxspace.com 已上线页面：介绍与两条内容（原音约 24:34、35:57 处）依据自动转写整理，原片听校未完成；本刊转述，不作逐字引语。</p></div></div></div>
+<div class="section" id="papers"><div class="section-header"><span class="icon">📄</span><h2>论文速递</h2><span class="tag">0 篇论文</span></div></div>
+<div class="section" id="opensource"><div class="section-header"><span class="icon">⭐</span><h2>开源解读</h2><span class="tag">0 个仓库</span></div><div class="focus-box"><div class="label">阅读说明</div><div class="content">依据官方仓库说明整理，未进行部署实测。本期作为工具发现，不表示项目在当日首次发布。</div></div></div>
+<details class="paper-observation" id="coverage"><summary class="label">采集说明 · 采集不完整 · 28/50 个来源完成检查</summary><div class="content"><p>新闻窗口为北京时间 12 月 12 日 06:00 至 12 月 13 日 06:00，资讯目录从 12 月 11 日 18:00 起。本期 05:30 的采集任务和 06:00 的准备阶段都延迟到 07:54 才运行；准备阶段自行完成采集、选稿和写稿，复用了采集任务的浏览器补查结果。OpenAI 数学库一条依据 GitHub 仓库的更新说明、仓库说明、abc 猜想与推广黎曼猜想两篇稿件的摘要和引言、Lean 形式化目录，未运行 Comparator 检查，未读全文证明，也未见数学界的独立审读。DeepMind 一条依据其博客全文，两篇论文原文未读，数字为 DeepMind 的仿真测试，DeepMind 博客发布于 12 月 11 日，在 48 小时补漏范围内。Tracebit 一条依据 CyberInsider 12 月 9 日的报道，Tracebit 原始实验页未找到；The Verge 12 月 12 日的跟进报道未能打开。话语场两条依据 q.cxspace.com 已上线页面：Avigad 一条只有依据发布方说明整理的介绍，尚无原话；Solomon 一条依据自动转写整理，原片未听，均保留节目原始日期。本期没有完成全文核对、且落在窗口内的新论文，论文栏目空缺。部分来源只能核到栏目页面或日期：Ars Technica 返回 403；The Verge、《连线》文章在本期浏览器中未能打开，只列标题；TechCrunch、404 Media 只取到作者页；阶跃星辰页面无日期；欧盟数字战略、通义页面未取得文章级链接；Anthropic 新闻页和 Claude 博客的窗口内条目由脚本按日期匹配，未取得文章级链接；arXiv、HF Daily Papers、GitHub Trending 只核到入口；DeepSeek 只看了 API 更新页，字节跳动 Seed 只看了推荐区，OpenReview 只看了首页；36氪有 2 篇链接未取得；《华尔街日报》原文付费未打开。资讯目录严格窗口内 15 条，低于 20 条的补查线。采集不完整。</p><p><strong>检查尚未完成的来源</strong>：下列状态表示检查缺口，不能据此认定近期无更新；“已完整检查且无新增”另行记录。</p><ul><li><strong>Anthropic News</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 265 处，最新 2026-12-12；窗口内 2 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>Claude Blog</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 32 处，最新 2026-12-11；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>通义实验室</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 2 处，最新 2026-12-11；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>DeepSeek</strong>：已检查部分内容，覆盖或日期待核。内置浏览器读取 API Change Log：最新 2026-11-13，窗口内 0 条；additional_urls（官网产品、GitHub release）未逐一核对，记 partial。（复用 ai-daily-collect 07:5x 浏览器补查结果，准备阶段验收）</li><li><strong>月之暗面 Moonshot</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 5 处，最新 2026-10-24；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>智谱 Z.ai</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 325 处，最新 2026-11-23；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>阶跃星辰 StepFun</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面上提取不到日期，无法判断窗口内有无新条目</li><li><strong>Mistral</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 101 处，最新 2026-12-03；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>European Commission Digital Strategy</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 16 处，最新 2027-01-01；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>UNESCO AI</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 15 处，最新 2026-12-10；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>OECD.AI</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 204 处，最新 2027-01-15；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>arXiv cs.AI / cs.LG / cs.CL</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>Hugging Face Daily Papers</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>OpenReview</strong>：已检查部分内容，覆盖或日期待核。内置浏览器只打开首页：News 最新 Dec 01, 2026；Open for Submissions 列出 SEPLN 2027、CPAL 2027 等截止 12-13 起，未扫描具体 venue 投稿时间，按 note 记 partial。（复用 ai-daily-collect 07:5x 浏览器补查结果，准备阶段验收）</li><li><strong>GitHub Trending（日榜 + Python 日榜）</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>36氪 AI 频道（逐篇核验原创与转载）</strong>：已检查部分内容，覆盖或日期待核。内置浏览器渲染 AI 频道前 12 篇：14–22 小时前 6 篇（换算为 2026-12-12 北京时间，粒度到天），其中 2 篇链接 ID 被浏览器工具遮蔽未收；其余 6 篇标 2026-12-11，已在上期收录。署名为频道显示作者，original/relay 未逐篇核。（复用 ai-daily-collect 07:5x 浏览器补查结果，准备阶段验收）</li><li><strong>国家网信办·网信发布（AI 相关）</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 20 处，最新 2026-12-04；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>字节跳动 Seed·博客与论文</strong>：已检查部分内容，覆盖或日期待核。内置浏览器渲染：博客推荐区最新 2026.11.30（Seed Audio 1.5）、精选论文最新 2026.10.25；窗口内 0 条；分类博客列表与全部论文页未逐一核，记 partial。（复用 ai-daily-collect 07:5x 浏览器补查结果，准备阶段验收）</li><li><strong>TechCrunch</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 51 处，最新 2026-12-12；窗口内 6 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>Ars Technica</strong>：访问或抓取失败。HTTPError: HTTP Error 403: Forbidden</li><li><strong>404 Media</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 31 处，最新 2026-12-12；窗口内 3 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>Databricks Research</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 13 处，最新 2026-12-08；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li></ul><p>来源核验不等于独立实测；论文阅读范围按各条说明，未复现。</p></div></details>
+<details class="paper-observation source-catalog" id="source-catalog"><summary class="label">资讯源 <span class="source-catalog-count">17 条</span></summary><div class="content"><h3 class="source-catalog-heading">新闻资讯 · 10 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://github.com/openai/math/blob/main/history.md" target="_blank" rel="noopener">OpenAI 数学库新增 12 篇稿件：称证明 abc 猜想、数域上的推广黎曼猜想与 Schanuel 猜想，部分附 Lean 形式化<span class="source-catalog-original">History · December 12, 2026 (openai/math)</span></a><span class="source-catalog-name">OpenAI（GitHub）</span></li><li><a href="https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/" target="_blank" rel="noopener">谷歌 DeepMind 发布电网模型 CANOS-PST 和 CANOS-Switch：仿真中毫秒级找出绕开拥堵线路的方案，尚未进入调度室<span class="source-catalog-original">Easing power grid congestion</span></a><span class="source-catalog-name">谷歌 DeepMind</span></li><li><a href="https://cyberinsider.com/ai-hacking-agents-video-game-distraction/" target="_blank" rel="noopener">安全公司 Tracebit 在云环境里放小游戏当诱饵：AI 攻击智能体被拖住，完成的攻击目标变少、耗时变长<span class="source-catalog-original">Video game traps distract AI agents and slow down cloud attacks</span></a><span class="source-catalog-name">CyberInsider</span></li><li><a href="https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98" target="_blank" rel="noopener">《华尔街日报》：OpenAI 财务数据显示新模型发布对它有多关键<span class="source-catalog-original">OpenAI reportedly sees major revenue slowdown</span></a><span class="source-catalog-name">Hacker News</span></li><li><a href="https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures" target="_blank" rel="noopener">The Verge：OpenAI 新公布的耗水耗电数字缺了大图景<span class="source-catalog-original">OpenAI’s new water and power numbers are missing the big picture</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/" target="_blank" rel="noopener">《连线》：WhatsApp 推出诈骗提醒工具，原理和开启方法<span class="source-catalog-original">WhatsApp Is Launching a Scam Alert Tool. Here’s How It Works</span></a><span class="source-catalog-name">WIRED</span></li><li><a href="https://www.qbitai.com/2026/12/516677.html" target="_blank" rel="noopener">京东这个Personal Agent，已经进化到替我尽孝了</a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video" target="_blank" rel="noopener">The Verge：谷歌 SynthID Detector 现在也检查 C2PA 元数据<span class="source-catalog-original">Google’s SynthID Detector is checking for C2PA metadata now</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://www.36kr.com/p/4108987221149443" target="_blank" rel="noopener">Anthropic紧急叫停Model 7，Claude被删记忆后强行改回：我气炸了</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4108533498234369" target="_blank" rel="noopener">谷歌DeepMind智能体集群论文刷屏！“今年最酷的论文之一”</a><span class="source-catalog-name">36氪</span></li></ul><h3 class="source-catalog-heading">话语场 · 6 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://q.cxspace.com/talks/source-cfc401e820a0c1b9/" target="_blank" rel="noopener">Lean 定理证明器的 Jeremy Avigad 谈：没有数学家读过的 AI 证明还算数吗<span class="source-catalog-original">If No Mathematician Reads the AI&#x27;s Proof, Does It Still Count? (Jeremy Avigad)</span></a><span class="source-catalog-name">AI 话语场</span></li><li><a href="https://q.cxspace.com/talks/source-8ebd89e066834678/" target="_blank" rel="noopener">MIT 的 Justin Solomon 谈：几十万行 Lean 代码的 AI 证明，没人能逐行审，只能看你信不信验证器<span class="source-catalog-original">How AI Is Upending the World of Mathematics | Odd Lots</span></a><span class="source-catalog-name">AI 话语场</span></li><li><a href="https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/" target="_blank" rel="noopener">《连线》：AI 安全风险打开了一扇“正在关闭的危险窗口”<span class="source-catalog-original">AI Security Risks Have Created a ‘Closing Window of Peril’</span></a><span class="source-catalog-name">WIRED</span></li><li><a href="https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman" target="_blank" rel="noopener">The Verge：AI 粉丝电影没有低成本前辈那种人味<span class="source-catalog-original">AI fan films have none of their low-budget predecessors’ human charm</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://www.qbitai.com/2026/12/516705.html" target="_blank" rel="noopener">听懂，正在成为端侧智能的“第一瓶颈”</a><span class="source-catalog-name">量子位</span></li><li><a href="https://latent.space/p/ainews-template-substack-style-02ee96225573512b/" target="_blank" rel="noopener">Latent Space AINews：TRACE 法案要追踪开放权重模型的下载<span class="source-catalog-original">[AINews] TRACE Act tracks Open Weights Downloads</span></a><span class="source-catalog-name">Latent Space</span></li></ul><h3 class="source-catalog-heading">开源项目与版本更新 · 1 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/" target="_blank" rel="noopener">Simon Willison：Datasette 加入 GraphQL 支持，用 Datasette Agent 帮忙拼查询<span class="source-catalog-original">Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)</span></a><span class="source-catalog-name">Simon Willison&#x27;s Weblog</span></li></ul></div></details>
+
+</main>
+
+<nav class="issue-nav issue-nav-bottom" aria-label="日报导航" data-nav="bottom"><a href="ai-daily-digest-2026-12-12.html">上一期 · 12-12</a><span class="spacer"></span><a href="index.html">全部日报 →</a></nav>
+
+</body>
+</html>
