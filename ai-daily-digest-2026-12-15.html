@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 2026-12-15 · OpenAI 推出 Skydive：ChatGPT 看着屏幕直播操作电脑，单次反应快 17 倍；DeepSeek-V4.1-Flash-1214 强化后台操作电脑，在英伟达与昇腾芯片上联合训练</title>
+<meta name="description" content="OpenAI 在 ChatGPT 的 Mac 应用推出 Skydive，模型看着屏幕实时画面操作电脑，OpenAI 称单次反应快 17 倍、桌面任务每题从约 11 分钟缩到约 2 分钟。DeepSeek-V4.1-Flash-1214 强化后台自主操作电脑，并说明在英伟达 GPU 和昇腾 950DT 上联合训练。另有 Meta 图书扫描计划曝光、Meta 用 AI 查隐私漏洞、医生 AI 分身生意，以及谷歌把 Gemini 改成连续对话的智能体。">
+<link rel="canonical" href="https://yawnzhao.github.io/ai-daily/ai-daily-digest-2026-12-15.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 日报 2026-12-15 · OpenAI 推出 Skydive：ChatGPT 看着屏幕直播操作电脑，单次反应快 17 倍；DeepSeek-V4.1-Flash-1214 强化后台操作电脑，在英伟达与昇腾芯片上联合训练">
+<meta property="og:description" content="OpenAI 在 ChatGPT 的 Mac 应用推出 Skydive，模型看着屏幕实时画面操作电脑，OpenAI 称单次反应快 17 倍、桌面任务每题从约 11 分钟缩到约 2 分钟。DeepSeek-V4.1-Flash-1214 强化后台自主操作电脑，并说明在英伟达 GPU 和昇腾 950DT 上联合训练。另有 Meta 图书扫描计划曝光、Meta 用 AI 查隐私漏洞、医生 AI 分身生意，以及谷歌把 Gemini 改成连续对话的智能体。">
+<meta property="og:url" content="https://yawnzhao.github.io/ai-daily/ai-daily-digest-2026-12-15.html">
+<meta property="og:site_name" content="AI 日报">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-size='17' font-family='-apple-system,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="https://yawnzhao.github.io/ai-daily/feed.xml">
+<style>
+  :root {
+    --bg: #f7f7f9;
+    --card: #ffffff;
+    --card-hover: #fafafc;
+    --border: #e5e5ea;
+    --accent: #e8794c;
+    --accent-dim: #d26a3c;
+    --accent-text: #c2410c;
+    --text: #1a1a1f;
+    --text-dim: #4a4a54;
+    --text-muted: #6e6e78;
+    --tag-bg: #f0f0f5;
+    --green: #16a34a;
+    --blue: #2563eb;
+    --red: #dc2626;
+    --yellow: #d97706;
+    --purple: #7c3aed;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+
+  .issue-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 28px; font-size: 14px; }
+  .issue-nav a { color: var(--accent-text); text-decoration: none; border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 6px 14px; }
+  .issue-nav a:hover { border-color: var(--accent-dim); }
+  .issue-nav .spacer { margin-left: auto; }
+  .issue-nav-bottom { margin: 36px 0 0; border-top: 1px solid var(--border); padding-top: 24px; }
+  .play-btn:focus-visible, .progress-bar:focus-visible, .issue-nav a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+  .header { text-align: center; padding: 40px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+  .header .logo { font-size: 14px; letter-spacing: 4px; color: var(--accent-text); text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
+  .header h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+  .header .date { font-size: 15px; color: var(--text-dim); }
+  .header .stats { display: flex; justify-content: center; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
+  .header .stat { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); }
+  .header .stat .num { color: var(--accent-text); font-weight: 700; font-size: 16px; }
+
+  .section { margin-bottom: 48px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .section-header .icon { font-size: 22px; }
+  .section-header h2 { font-size: 20px; font-weight: 700; }
+  .section-header .tag { font-size: 12px; color: var(--text-muted); margin-left: auto; background: var(--tag-bg); padding: 3px 10px; border-radius: 4px; }
+
+  .focus-box { background: linear-gradient(135deg, rgba(232,121,76,0.12) 0%, rgba(232,121,76,0.03) 100%); border: 1px solid rgba(232,121,76,0.25); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; }
+  .focus-box .label { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .focus-box .content { font-size: 15px; line-height: 1.8; color: var(--text); }
+
+  .news-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 12px; transition: background 0.2s, border-color 0.2s; }
+  .news-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .news-item .news-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .news-item .badge { flex-shrink: 0; font-size: 11px; padding: 2px 8px; border-radius: 3px; font-weight: 600; margin-top: 4px; }
+  .badge-hot { background: rgba(248,113,113,0.15); color: var(--red); }
+  .badge-model { background: rgba(96,165,250,0.15); color: var(--blue); }
+  .badge-money { background: rgba(74,222,128,0.15); color: var(--green); }
+  .badge-safety { background: rgba(251,191,36,0.15); color: var(--yellow); }
+  .badge-policy { background: rgba(167,139,250,0.15); color: var(--purple); }
+  .badge-infra { background: rgba(232,121,76,0.15); color: var(--accent-text); }
+
+  .news-item h3 { font-size: 16px; font-weight: 600; line-height: 1.5; }
+  .news-item p { font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-top: 4px; }
+  .news-item .source { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+  .news-item a { color: var(--accent-text); text-decoration: none; }
+  .news-item a:hover { text-decoration: underline; }
+
+  .insight-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .insight-card .insight-banner { background: linear-gradient(135deg, #fff7f2 0%, #fff 100%); padding: 24px 28px; border-bottom: 1px solid var(--border); }
+  .insight-card .insight-banner .meta { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .insight-card .insight-banner h3 { font-size: 19px; font-weight: 700; line-height: 1.5; }
+  .insight-card .insight-body { padding: 24px 28px; }
+  .insight-card .insight-body p { font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 16px; }
+  .insight-card .insight-body strong { color: var(--text); font-weight: 600; }
+  .insight-card .key-points { list-style: none; padding: 0; margin: 16px 0; }
+  .insight-card .key-points li { font-size: 14px; color: var(--text-dim); padding: 6px 0 6px 18px; position: relative; line-height: 1.7; }
+  .insight-card .key-points li::before { content: '\25B8'; position: absolute; left: 0; color: var(--accent-text); }
+
+  .oneliner { background: rgba(232,121,76,0.08); border-left: 3px solid var(--accent); padding: 14px 20px; border-radius: 0 8px 8px 0; margin-top: 20px; font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.6; }
+
+  .paper-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; transition: background 0.2s, border-color 0.2s; }
+  .paper-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .paper-item .paper-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .paper-item .paper-num { flex-shrink: 0; font-size: 18px; font-weight: 800; color: var(--accent-text); min-width: 28px; }
+  .paper-item .paper-title { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
+  .paper-item .paper-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .paper-item .paper-tag { font-size: 11px; color: var(--text-muted); background: var(--tag-bg); padding: 2px 8px; border-radius: 3px; }
+  .paper-item .paper-body { font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 12px; }
+  .paper-item .paper-body strong { color: var(--text); font-weight: 600; }
+  .paper-item .paper-takeaways { list-style: none; padding: 0; margin: 0 0 12px 0; border-left: 2px solid rgba(232,121,76,0.3); padding-left: 16px; }
+  .paper-item .paper-takeaways li { font-size: 13px; color: var(--text-dim); line-height: 1.7; padding: 3px 0; }
+  .paper-item .paper-link { font-size: 12px; color: var(--accent-text); text-decoration: none; }
+  .paper-item .paper-link:hover { text-decoration: underline; }
+  .paper-also { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-top: 16px; }
+  .paper-also .paper-also-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .paper-also .paper-also-item { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+  .paper-also .paper-also-item:last-child { border-bottom: none; }
+  .paper-also .paper-also-num { color: var(--accent-text); font-weight: 700; flex-shrink: 0; }
+  .paper-also .paper-also-item a { color: var(--blue); text-decoration: none; font-size: 12px; }
+  .paper-also .paper-also-item a:hover { text-decoration: underline; }
+  .paper-observation { background: linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(37,99,235,0.02) 100%); border: 1px solid rgba(37,99,235,0.15); border-radius: 12px; padding: 18px 22px; margin-top: 20px; }
+  .paper-observation .label { font-size: 12px; color: var(--blue); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .paper-observation .content { font-size: 14px; line-height: 1.8; color: var(--text-dim); }
+  .paper-observation .content strong { color: var(--text); }
+
+  .oss-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 14px; transition: background 0.2s, border-color 0.2s; }
+  .oss-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .oss-rank { flex-shrink: 0; width: 28px; height: 28px; border-radius: 6px; background: var(--tag-bg); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--text-muted); }
+  .oss-rank.top { background: rgba(232,121,76,0.15); color: var(--accent-text); }
+  .oss-content { flex: 1; min-width: 0; }
+  .oss-content .oss-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .oss-content .oss-name { font-size: 15px; font-weight: 600; color: var(--text); }
+  .oss-content .oss-name a { color: var(--blue); text-decoration: none; }
+  .oss-content .oss-name a:hover { text-decoration: underline; }
+  .oss-stars { font-size: 12px; color: var(--yellow); font-weight: 600; }
+  .oss-license { font-size: 11px; color: var(--text-muted); background: var(--tag-bg); padding: 1px 6px; border-radius: 3px; }
+  .oss-content p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+  .audio-player { background: linear-gradient(135deg, #fff7f2 0%, #ffffff 100%); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px; margin-bottom: 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .audio-player .play-btn { flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%); border: none; color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(232,121,76,0.3); }
+  .audio-player .play-btn:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(232,121,76,0.45); }
+  .audio-player .play-btn:active { transform: scale(0.95); }
+  .audio-player .play-info { flex: 1; min-width: 200px; }
+  .audio-player .play-label { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+  .audio-player .play-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .audio-player .play-meta { font-size: 13px; color: var(--text-muted); }
+  .audio-player .progress-row { flex: 1 1 100%; display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  .audio-player .current-time, .audio-player .duration-time { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; min-width: 36px; text-align: center; }
+  .audio-player .progress-bar { flex: 1; height: 6px; background: var(--tag-bg); border-radius: 3px; overflow: hidden; cursor: pointer; position: relative; }
+  .audio-player .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent) 0%, var(--accent-dim) 100%); border-radius: 3px; transition: width 0.1s linear; }
+  .audio-player audio { display: none; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 14px 40px; }
+    .header h1 { font-size: 24px; }
+    .news-item, .oss-item { padding: 14px 16px; }
+    .insight-card .insight-banner, .insight-card .insight-body { padding: 18px 20px; }
+  }
+  /* Collapsed source catalog. */
+  .source-catalog > summary { cursor: pointer; }
+  .source-catalog > summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 5px; }
+  .source-catalog-count { font-weight: 400; color: var(--text-muted); margin-left: 8px; letter-spacing: 0; }
+  .source-catalog-list { list-style: none; padding: 0; margin: 8px 0 0; }
+  .source-catalog-list li { display: grid; grid-template-columns: minmax(0, 1fr) 144px; align-items: start; gap: 20px; padding: 13px 0; border-top: 1px solid var(--border); }
+  .source-catalog-list a { color: var(--text); line-height: 1.6; text-decoration: none; overflow-wrap: anywhere; }
+  .source-catalog-list a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .source-catalog-list a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+  .source-catalog-name { color: var(--text-muted); text-align: right; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    .source-catalog-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 0; }
+    .source-catalog-name { text-align: left; }
+  }
+  .source-catalog-original { display: block; margin-top: 4px; font-size: 12px; line-height: 1.55; color: var(--text-muted, #6b7280); }
+</style>
+</head>
+<body>
+
+<nav class="issue-nav" aria-label="日报导航" data-nav="top"><a href="index.html">← 全部日报</a><span class="spacer"></span><a href="ai-daily-digest-2026-12-14.html">上一期 · 12-14</a></nav>
+
+<!-- ===== Header ===== -->
+<header class="header">
+  <div class="logo">AI Daily Digest</div>
+  <h1>AI 日报</h1>
+  <div class="date"><time datetime="2026-12-15">2026年12月15日 · 星期二 · 第 100 期</time></div>
+  <div class="stats">
+    <div class="stat"><span class="num">4</span>个板块</div>
+    <div class="stat"><span class="num">6</span>条资讯</div>
+    <div class="stat"><span class="num">0</span>篇论文</div>
+    <div class="stat"><span class="num">0</span>个开源项目</div>
+    <div class="stat">覆盖过去 <span class="num">24</span> 小时</div>
+  </div>
+</header>
+
+<!-- ===== Audio Player ===== -->
+<div class="audio-player"><div class="play-info"><div class="play-label">语音简报</div><div class="play-title">AI 日报 · 2026年12月15日</div><div class="play-meta">语音版制作中 · <a href="https://www.xiaoyuzhoufm.com/podcast/6aa034c1002d4e51bf4b4f31" target="_blank" rel="noopener">前往小宇宙节目页</a></div></div></div>
+<script>var AUDIO_SRC = "";</script>
+
+<main id="main">
+
+<!-- 四个板块的结构见任意一期已发布页面；类名保持一致，不要新增自定义样式。
+     每日精选：.section > .section-header + .focus-box + .news-item*
+     行业洞见：.section > .insight-card > .insight-banner + .insight-body（内含 .focus-box、p、.key-points、.oneliner）
+     论文速递：.section > .paper-item*
+     开源解读：.section > .oss-item* + .oneliner
+     所有外链写成 <a href="https://..." target="_blank" rel="noopener">。 -->
+<div class="section" id="featured"><div class="section-header"><span class="icon">📰</span><h2>每日精选</h2><span class="tag">2 条核心资讯</span></div><div class="focus-box"><div class="label">今日焦点</div><div class="content">OpenAI 在 ChatGPT 的 Mac 应用推出 Skydive，模型看着屏幕实时画面操作电脑，OpenAI 称单次反应快 17 倍、桌面任务每题从约 11 分钟缩到约 2 分钟。DeepSeek-V4.1-Flash-1214 强化后台自主操作电脑，并说明在英伟达 GPU 和昇腾 950DT 上联合训练。另有 Meta 图书扫描计划曝光、Meta 用 AI 查隐私漏洞、医生 AI 分身生意，以及谷歌把 Gemini 改成连续对话的智能体。</div></div><div class="news-item" id="openai-skydive"><div class="news-head"><span class="badge badge-model">智能体</span><h3>OpenAI 推出 Skydive：ChatGPT 看着屏幕实时画面操作电脑，单次反应快 17 倍，桌面任务每题约 2 分钟</h3></div><p>OpenAI 12 月 14 日发布 Skydive，称它是“把话变成操作”的新电脑界面。用户在 ChatGPT 的 macOS 桌面应用里点开 Skydive 图标或按快捷键，用说话或打字下指令，它就看着屏幕点击、打字、在各个应用之间切换；用户可以一边看一边插话改方向，经常是话还没说完，它已经开始做第一步。第一次使用要点 ChatGPT 桌面应用左下角、头像右边的新图标；同一次使用中可以在说话和打字之间随时切换；它移动鼠标的速度可以调，调慢便于看清它的点击，调快则让它尽快操作；屏幕上提示文字的颜色和背景，也可以直接让它改。Skydive 还能在屏幕上叠一层图文：OpenAI 举的例子是让它教人用修图软件里的图层蒙版，它会在屏幕上圈出该点哪里。点屏幕上的停止按钮、连按两次 Esc 或再按一次启动快捷键，就能立刻停下。</p><p>OpenAI 说，这样的速度得益于 GPT-6 系列模型在电脑操作的速度、准确度和对齐上的进展。速度来自两处改动。以前的电脑操作是循环截图：截一张图发给模型，模型做一步，再截一张看结果；Skydive 改为把整块桌面的实时画面持续传给模型，动作进行中也能看见，用户的语音也直接作为音频输入模型。OpenAI 说，用同一个模型 GPT-6.1 Terra 比较，Skydive 看到新画面后点下去的反应速度，在默认档比现有的 ChatGPT 电脑操作功能快 17 倍，在 Fastest 档快 26 倍。在桌面软件任务基准 OSWorld 2.1 上，完成率与原来的电脑操作功能相近，每题用时从约 11 分钟缩到约 2 分钟；OpenAI 引用的人类完成时间中位数约为每题 1.6 小时。这些都是 OpenAI 自己的测试。OpenAI 也写明了局限：网页和应用响应慢时，Skydive 也只能跟着等，有的应用还会限制操作速度。OpenAI 在展望里说，Skydive 让任何人更容易操作电脑、使用任何软件：熟悉的步骤交给它办，没试过的让它教。</p><p>隐私和安全方面，OpenAI 说使用 Skydive 时不保存屏幕的图像、视频和麦克风音频；安全检查标记出问题时，可能保留对话文字记录、屏幕内容的文字摘要和操作记录。安全系统会实时检查它将要说的话和要做的动作，必要时拦下；用户一动鼠标就能接管；发消息、永久删除文件这类操作之前，它会停几秒请用户确认。Skydive 从 12 月 14 日起向欧洲经济区、英国和瑞士以外的全部 Pro 用户，以及全球的 Business Premium 用户推出，暂时只有 Mac 版，Windows 版在做。使用时长从现有的用量额度里扣，按 OpenAI 的折算，额度全用在 Skydive 上，Pro 100 每周约 5 小时，Pro 200 约 10 小时，Pro 500 默认档约 25 小时，Pro 500 的 Fastest 档只有约 2.7 小时。The Verge 报道指出，Anthropic、Perplexity、谷歌和微软这几年都推出过让 AI 操作电脑的功能。</p><p><a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">原文：OpenAI</a></p><p><a href="https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-compute" target="_blank" rel="noopener">延伸阅读：The Verge</a></p><div class="source">来源：<a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI</a> · OpenAI 官网署 2026-12-14（精度到天）；The Verge 报道 2026-12-14；Hacker News 线索 2026-12-14 19:02 UTC · 核读 OpenAI 原文全文（工作方式、速度测试、OSWorld 2.1 用时、安全与隐私、局限、开放范围与用量折算）与 The Verge 报道全文；系统卡附录未读；数字均为 OpenAI 自测。</div></div><div class="news-item" id="deepseek-v4-1-flash-1214"><div class="news-head"><span class="badge badge-model">模型发布</span><h3>DeepSeek-V4.1-Flash-1214 上线：强化后台自主操作电脑的长任务，在英伟达 GPU 与昇腾 950DT 上联合训练</h3></div><p>DeepSeek 12 月 14 日在 API 更新日志中宣布，DeepSeek V4.1 Flash 更新为 DeepSeek-V4.1-Flash-1214，网页端、App 和 API 同步换成新模型，API 调用方式和价格不变，仍用 deepseek-flash 调用。更新日志说，这一模型通过英伟达 GPU 和昇腾 950DT 联合训练。</p><p>这次更新的重点是“自主使用电脑执行长程复杂任务”。按更新日志，在智能体框架里，用户授予相应权限、给出明确指令后，模型可以在后台操作电脑、读取屏幕信息，完成一系列操作；可以在 DeepSeek Harness、Claude Code、OpenCode 等框架里调用，并适配 DSH CUA、Trycua 等电脑操作后端。另一处改动是并行调用工具：总输出长度与上一版相近，但等待工具返回的次数和时间明显减少，端到端完成任务的时间大幅缩短，DeepSeek 称之为“性能与耗时”的帕累托改进。更新日志还说，模型从零搭建完整项目的能力继续提升，包括 3D 建模和从视频重建动态场景，模型自我训练所需的算子编写和基础设施、框架设计能力也有增强。</p><p>更新日志列出的成绩，与 10 月 17 日发布的上一版 1017 相比：命令行任务基准 Terminal Bench 4.1 为 61.1，Terminal Bench Science 0.1 为 46.5，SWE-sweep 为 13.1，OSWorld V2.1 为 83.3，清华大学 65 道研究级数学题组成的私有测试集 THU-ResearchMath 为 65.7。几个条件写在注释里：编程智能体的分数是用 Claude Code 框架测出来的；OSWorld V2.1 的分数只在官方的无网子集上测，共 82 题，为的是防止模型联网搜答案。这些都是 DeepSeek 自己的测试，和 OpenAI 公布的 Skydive 成绩测法不同，不能直接对比。Interconnects 同日的开放模型综述说，新模型沿用 MIT 许可，是约 5500 亿参数的混合专家模型，各项基准小幅提升，编程类基准上追赶闭源顶尖模型更快，科学类任务仍落后；文章同时提到，美国国会近期出现两项针对开放权重模型的提案。</p><p><a href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener">原文：DeepSeek</a></p><p><a href="https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek" target="_blank" rel="noopener">延伸阅读：interconnects.ai</a></p><div class="source">来源：<a href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener">DeepSeek</a> · DeepSeek API 更新日志条目日期 2026-12-14（精度到天）；Hacker News 线索 2026-12-14 12:40 UTC；Interconnects 2026-12-14 · 核读 API 更新日志 12-14 条目中英文全文（训练硬件、基准与注释、电脑操作、项目构建）与 Interconnects 文章相关段落；官方模型仓库与 GitHub 发布页未打开；MIT 许可与参数规模出自 Interconnects；基准为 DeepSeek 自测。</div></div><div class="paper-also"><div class="paper-also-title">其他动态</div><div class="paper-also-item" id="meta-project-vellum"><span class="paper-also-num">01</span><div><strong>诉讼文件显示 Meta 曾计划数月内买入并扫描至多 2000 万本书训练 AI，内部幻灯片引用 Anthropic 判例</strong><p>据 The Verge 12 月 14 日转述 Politico 的报道，出版商和数百名作者起诉 Meta，指控它用盗版图书训练 Muse Spark 模型、并在未获许可的情况下扫描实体书；诉讼中披露的内部文件显示了一项名为“Project Vellum”的计划，一度打算在数月内买入并扫描至多 2000 万本书。一份内部幻灯片引用去年 Bartz 诉 Anthropic 案的裁决，写道从盗版网站拿书训练“不行”，买书、切掉书脊、扫描书页“可以”；另有文件显示，一名员工提议两周内花至多 8000 万美元买 100 万本书，并说公司的采购“开始影响全球扫描仪的供应”。报道说，目前不清楚这项计划是否销毁了扫描过的书。Meta 发言人 Emil Vasquez 对 The Verge 表示，法院已经认定这种做法属于合理使用，Anthropic 的案子就是先例。以上依据 The Verge 的转述，Politico 原文和法庭文件本刊未打开。</p><p><a href="https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning" target="_blank" rel="noopener">原文：The Verge</a></p><p>来源：<a href="https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning" target="_blank" rel="noopener">The Verge</a> · The Verge 报道 2026-12-14（精度到天，订阅源 10:27 UTC）；转述 Politico 报道 · 核读 The Verge 报道全文；Politico 原文与法庭文件未打开；转述来源，只进快讯。</p></div></div><div class="paper-also-item" id="meta-privacy-vuln-discovery"><span class="paper-also-num">02</span><div><strong>Meta 用 AI 按隐私要求逐条查代码，另设一个专门反驳的智能体过滤误报，真阳性率 76%</strong><p>Meta 12 月 14 日在工程博客介绍一套仍在实验中的 AI 辅助流程，用来找隐私漏洞，也就是产品实现没做到隐私要求的地方。博客举例：别人未经允许就能下载某人的私密照片，或者双重验证用的手机号泄露给了另一个系统；有些隐私漏洞同时是安全漏洞，也有很多不是，比如一个删除任务悄悄漏掉了一处数据存储，攻击者占不到便宜，用户的数据却没删干净。难点在于，代码该怎么运行的要求，大多写在内部政策文件、隐私政策甚至人的脑子里，还得先翻译成能在代码里检验的工程要求。流程分五步：先把要求写成可检验的具体条目，再列出支撑每条要求的控制措施（包括“应该有却找不到”的），然后从过去的问题里整理可能的失效方式，去代码库里搜索，最后由一个独立的“怀疑者”智能体拿着同样的信息，专门去推翻每条发现，比如查调用栈上下有没有别的控制让它不成立、这段代码到底能不能走到、用测试账号试着触发。Meta 说，经过几个月的测试和迭代，这套工具的真阳性率达到 76%，筛过的发现最后仍由人来判断是否确有问题。Meta 说，没有哪一种办法能抓住所有隐私问题，这套 AI 流程是在人工审查、自动检测和既有评审流程之外再加的一层；流程里整理出的失效方式是供测试的假设，不是已发现的缺陷。博客附上了各步可直接套用的提示词模板。</p><p><a href="https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/" target="_blank" rel="noopener">原文：Meta 工程博客</a></p><p>来源：<a href="https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/" target="_blank" rel="noopener">Meta 工程博客</a> · Meta 工程博客订阅源 2026-12-14 17:00 UTC · 核读工程博客全文（五阶段流程、提示词模板、76% 真阳性率）；公司自述，未见第三方复核。</p></div></div><div class="paper-also-item" id="mittr-doctor-clones"><span class="paper-also-num">03</span><div><strong>麻省理工科技评论：初创公司付钱请医生训练 AI 分身，药企每年付 200 万美元向分身做调研</strong><p>麻省理工科技评论 12 月 14 日报道，药企每年花大笔钱请医生做市场调研，一批初创公司押注药企会改用更便宜、更快的办法：向医生的 AI 分身提问。初创公司 Brox 已签下 1000 多名医生，多数是肿瘤科和皮肤科医生，肿瘤科医生训练一个分身大约能拿 3000 美元；客户包括辉瑞，最高档的访问权限每年收费 200 万美元。新泽西一位做了 30 多年肾病的医生 Brian Michel，先接受一小时真人访谈，之后改为和 AI 智能体通电话来训练分身，目前共拿到约 700 美元；Michel 说，和训练用的 AI 通话就像和一个非常聪明的人聊天，比过去和药企派来的真人代表谈调研还愉快。Brox 联合创始人兼首席执行官 Hamish Brocklebank 说，拿分身的回答和真人对照，准确率为 87%，通用 AI 基线为 48%。哥伦比亚商学院教授 Olivier Toubia 的研究则提醒：大模型本来就知道医生大致怎么想，分身答对了，很难分清是学到了这位医生的特点，还是在复述常识；他做过 2000 个数字分身，答案准确，但比只喂了基本人口信息的通用模型好不了多少。Toubia 猜测，效果差一些的分身也可能流行，因为有些人压力很大，只想显得自己在积极用 AI，能说一句：调研做了，有数字，有一页幻灯片。记者在演示中看到，生成的报告很像传统调研报告，里面引用的“医生原话”其实没有哪位医生说过。</p><p><a href="https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/" target="_blank" rel="noopener">原文：麻省理工科技评论</a></p><p>来源：<a href="https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/" target="_blank" rel="noopener">麻省理工科技评论</a> · 麻省理工科技评论 URL 日期 2026-12-14（精度到天） · 核读报道全文；87% 准确率为 Brox 自述，Toubia 研究原文未打开。</p></div></div><div class="paper-also-item" id="google-gemini-agent-tab"><span class="paper-also-num">04</span><div><strong>谷歌把 Gemini 改成一条连续对话的智能体：免费，后台办事，发送、预订和付款前先确认</strong><p>谷歌 12 月 14 日推出新的 Gemini 智能体，放在 Gemini 左侧菜单的“Agent”标签里。按谷歌的产品页，提问、长期计划和后台任务都放进同一条连续对话；它每天早上汇总日程和 Gmail、日历里的要事，平时只在有日程冲突、未付账单、紧急邮件时提醒；可以一次交出几件事，让它跨应用和网页去办，比如把邮件里的信息填进日历、起草回复、比价。在美国、加拿大和澳大利亚，它还能给本地商家打电话，在美国能用 Google Pay 结账；谷歌说它在发送消息、修改日历、预订和付款之前一律先请用户确认。The Verge 报道，后台在网页上执行的任务运行在专用的、硬件隔离的虚拟机里。新版面向 18 岁以上的个人谷歌账号，在美国、加拿大、澳大利亚和韩国的手机、网页和桌面端免费推出。《连线》报道，谷歌负责 Gemini 应用的副总裁 Josh Woodward 说，主动推送的提醒必须“值得那次打扰”；报道把这次改版看作在追赶 Meta 的 Muse。原有的单独对话和笔记本功能保留。</p><p><a href="https://www.theverge.com/tech/1055733/google-gemini-ai-agent" target="_blank" rel="noopener">原文：The Verge</a></p><p><a href="https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/" target="_blank" rel="noopener">延伸阅读：WIRED</a></p><p>来源：<a href="https://www.theverge.com/tech/1055733/google-gemini-ai-agent" target="_blank" rel="noopener">The Verge</a> · The Verge 报道 2026-12-14（订阅源 12:00 UTC）；《连线》2026-12-14 17:01 UTC；谷歌产品页未标日期 · 核读 The Verge、《连线》报道全文与谷歌 Gemini 智能体产品页（含常见问题）；与第 95 期 Workspace 智能体（12-09）为不同产品发布。</p></div></div></div></div>
+<div class="section" id="insight"><div class="section-header"><span class="icon">🔍</span><h2>行业洞见</h2><span class="tag">深度分析</span></div><div class="insight-card" id="weinstein-sun-computer-use"><div class="insight-banner"><div class="meta">节目日期 2026-10-26</div><h3>OpenAI 的 Ari Weinstein 与 James Sun：当智能体比人更快地操作电脑</h3></div><div class="insight-body"><p>Ari Weinstein 在节目录制时是 OpenAI 计算机使用智能体的负责人，James Sun 是 OpenAI 产品团队成员。这是 a16z 10 月 26 日发布的一期约 44 分钟的访谈，由 a16z 的 Seema Amble、Fabrizio Serafini 主持。按话语场页面依据发布方说明整理的介绍，两人讨论电脑操作智能体的实际部署：没有 API 的老软件、采购和财务流程、人工审批和可审计的权限控制，以及模型之外的执行环境为什么会影响速度和可靠性；对谈也谈到用户界面的未来，以及智能体普及以后行业知识和服务能力的价值。话语场依据自动字幕提炼了 Weinstein 的一段话：可靠性哪怕只差一点、不容易察觉，也会明显改变用户敢不敢信任它，他用 97% 和 99% 打比方，这是讲使用感受的例子，不是测评数据。今天 OpenAI 推出的 Skydive 主打快，这期访谈谈的是快之外的另一半：用户敢不敢放手。</p><p><a href="https://q.cxspace.com/talks/source-cd73a437fe654ccc/" target="_blank" rel="noopener">原文：AI 话语场</a></p><p><a href="https://www.youtube.com/watch?v=9v42ZOdiBJY" target="_blank" rel="noopener">延伸阅读：YouTube</a></p><p>来源：<a href="https://q.cxspace.com/talks/source-cd73a437fe654ccc/" target="_blank" rel="noopener">AI 话语场</a> · 节目日期 2026-10-26 · q.cxspace.com 已上线页面：介绍依据发布方说明；一条话语提炼依据自动字幕（00:01:37–00:02:45），原片未看。本刊转述，不作逐字引语。</p></div></div><div class="insight-card" id="dhh-omarchy-agents"><div class="insight-banner"><div class="meta">节目日期 2026-11-20</div><h3>David Heinemeier Hansson 谈让用户开口改电脑的 Linux 系统</h3></div><div class="insight-body"><p>David Heinemeier Hansson（DHH）是 Ruby on Rails 的作者，来自 37signals。这是 a16z 11 月 20 日发布的访谈，话语场目前只收录了索引，还没有逐字稿和原话。按页面依据发布方说明整理的介绍，DHH 介绍自己正在开发的 Linux 发行版 Omarchy，讨论用户怎样通过智能体改变自己的电脑；他看重命令行、配置文件和详细的报错信息，认为这些给智能体提供了操作线索；访谈也谈到，生成代码的成本下降之后，开发者的精力还要花在哪些设计细节上。Skydive 和 DeepSeek 这一版都在让模型去看屏幕、点按钮，DHH 谈的是另一条路：让电脑本身更容易被智能体读懂。</p><p><a href="https://q.cxspace.com/talks/source-619d4624e5b0a0bf/" target="_blank" rel="noopener">原文：AI 话语场</a></p><p><a href="https://www.youtube.com/watch?v=TtOoLanFzGw" target="_blank" rel="noopener">延伸阅读：YouTube</a></p><p>来源：<a href="https://q.cxspace.com/talks/source-619d4624e5b0a0bf/" target="_blank" rel="noopener">AI 话语场</a> · 节目日期 2026-11-20 · q.cxspace.com 已上线页面：仅索引，介绍依据发布方说明，尚无逐字稿与原话；原片未看。</p></div></div></div>
+<div class="section" id="papers"><div class="section-header"><span class="icon">📄</span><h2>论文速递</h2><span class="tag">0 篇论文</span></div></div>
+<div class="section" id="opensource"><div class="section-header"><span class="icon">⭐</span><h2>开源解读</h2><span class="tag">0 个仓库</span></div><div class="focus-box"><div class="label">阅读说明</div><div class="content">依据官方仓库说明整理，未进行部署实测。本期作为工具发现，不表示项目在当日首次发布。</div></div></div>
+<details class="paper-observation" id="coverage"><summary class="label">采集说明 · 采集不完整 · 28/50 个来源完成检查</summary><div class="content"><p>新闻窗口为北京时间 12 月 14 日 06:00 至 12 月 15 日 06:00，资讯目录从 12 月 13 日 18:00 起。05:30 的采集任务 05:37 运行、05:39 写好交接；06:00 准备阶段重跑脚本源补齐到 06:00 截止，复用了采集任务的八个浏览器源结果。Skydive 一条依据 OpenAI 原文全文和 The Verge 报道，速度、基准和用量折算均为 OpenAI 自测和自述。DeepSeek 一条依据 API 更新日志中英文页全文，基准为 DeepSeek 自测；MIT 许可和参数规模出自 Interconnects 文章，官方模型仓库页面未打开。Meta 图书扫描一条依据 The Verge 对 Politico 报道的转述，Politico 原文和法庭文件未打开。Meta 隐私漏洞一条依据工程博客全文，为公司自述。医生 AI 分身一条依据 麻省理工科技评论全文，87% 的准确率为 Brox 自述。Gemini 一条依据 The Verge、《连线》报道全文和谷歌产品页。话语场两条依据 q.cxspace.com 已上线页面：Weinstein 与 Sun 一条的介绍依据发布方说明，一段话语提炼依据自动字幕；DHH 一条只有依据发布方说明整理的介绍，尚无原话；原片均未看，保留节目原始日期。本期没有完成全文核对、且落在窗口内的新论文，论文栏目空缺。部分来源只能核到栏目页面或日期：Ars Technica 返回 403；联合国教科文组织连接中断；TechCrunch 脚本只取到作者页，直接请求 AI 栏目页被拦，未取得文章级链接；404 Media 只取到作者页；阶跃星辰页面无日期；Anthropic 新闻页窗口内没有新文章，但未逐一核对全部栏目；arXiv、HF Daily Papers、GitHub Trending 只核到入口；DeepSeek 的官网产品页和 GitHub 发布页未逐一核对，字节跳动 Seed 只看了推荐区，OpenReview 未打开具体会议页；36氪只读了 AI 频道前 16 篇，有 2 篇链接未取得。采集不完整。</p><p><strong>检查尚未完成的来源</strong>：下列状态表示检查缺口，不能据此认定近期无更新；“已完整检查且无新增”另行记录。</p><ul><li><strong>Anthropic News</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 265 处，最新 2026-12-14；窗口内 1 条（按日期匹配，粒度到天）；准备阶段读取新闻页源码：脚本匹配到的 2026-12-14 是页首当前日期显示，最新文章 publishedOn 为 2026-12-10（早于窗口），窗口内 0 条；未逐一核对全部栏目，记 partial。</li><li><strong>Claude Blog</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 32 处，最新 2026-12-14；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>通义实验室</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 2 处，最新 2026-12-14；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>DeepSeek</strong>：已检查部分内容，覆盖或日期待核。内置浏览器读取 API Change Log：新增 2026-12-14 DeepSeek-V4.1-Flash-1214 Update，已收；additional_urls（官网产品、GitHub release）未逐一核对，记 partial。（复用 ai-daily-collect 05:39 内置浏览器补查结果，准备阶段验收；该补查时刻至 06:00 的最后一段未重查）</li><li><strong>月之暗面 Moonshot</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 5 处，最新 2026-10-24；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>智谱 Z.ai</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 325 处，最新 2026-11-23；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>阶跃星辰 StepFun</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面上提取不到日期，无法判断窗口内有无新条目</li><li><strong>Mistral</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 101 处，最新 2026-12-03；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>European Commission Digital Strategy</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 16 处，最新 2027-01-01；窗口内 1 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>UNESCO AI</strong>：访问或抓取失败。RemoteDisconnected: Remote end closed connection without response</li><li><strong>OECD.AI</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 204 处，最新 2027-01-15；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>arXiv cs.AI / cs.LG / cs.CL</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>Hugging Face Daily Papers</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>OpenReview</strong>：已检查部分内容，覆盖或日期待核。05:50 时限内未打开具体 venue，只按 note 记 partial，由 06:00 准备阶段补查。（复用 ai-daily-collect 05:39 内置浏览器补查结果，准备阶段验收；该补查时刻至 06:00 的最后一段未重查）</li><li><strong>GitHub Trending（日榜 + Python 日榜）</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>36氪 AI 频道（逐篇核验原创与转载）</strong>：已检查部分内容，覆盖或日期待核。内置浏览器读取 AI 频道前 16 篇：5–11 小时前（换算为 2026-12-14 北京时间，粒度到天），收 14 篇；2 篇链接 ID 被浏览器工具遮蔽未收（见 browser_seen）。署名为频道显示作者，original/relay 未逐篇核。（复用 ai-daily-collect 05:39 内置浏览器补查结果，准备阶段验收；该补查时刻至 06:00 的最后一段未重查）</li><li><strong>国家网信办·网信发布（AI 相关）</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 20 处，最新 2026-12-04；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>字节跳动 Seed·博客与论文</strong>：已检查部分内容，覆盖或日期待核。内置浏览器渲染：最新日期 2026.11.30，窗口内 0 条；分类博客列表与全部论文页未逐一核，记 partial。（复用 ai-daily-collect 05:39 内置浏览器补查结果，准备阶段验收；该补查时刻至 06:00 的最后一段未重查）</li><li><strong>TechCrunch</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 74 处，最新 2026-12-14；窗口内 7 条（按日期匹配，粒度到天）；脚本只取到作者页；准备阶段直接请求 AI 栏目页被拦（只返回约 4.5 KB 的拦截页），未取得文章级链接，记 partial。</li><li><strong>Ars Technica</strong>：访问或抓取失败。HTTPError: HTTP Error 403: Forbidden</li><li><strong>404 Media</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 36 处，最新 2026-12-14；窗口内 4 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>Databricks Research</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 13 处，最新 2026-12-08；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li></ul><p>来源核验不等于独立实测；论文阅读范围按各条说明，未复现。</p></div></details>
+<details class="paper-observation source-catalog" id="source-catalog"><summary class="label">资讯源 <span class="source-catalog-count">42 条</span></summary><div class="content"><h3 class="source-catalog-heading">新闻资讯 · 38 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI 推出 Skydive：ChatGPT 看着屏幕实时画面操作电脑，单次反应快 17 倍，桌面任务每题约 2 分钟<span class="source-catalog-original">Meet Skydive</span></a><span class="source-catalog-name">Hacker News</span></li><li><a href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1214 上线：强化后台自主操作电脑的长任务，在英伟达 GPU 与昇腾 950DT 上联合训练<span class="source-catalog-original">DeepSeek-V4.1-Flash-1214 更新</span></a><span class="source-catalog-name">DeepSeek</span></li><li><a href="https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning" target="_blank" rel="noopener">诉讼文件显示 Meta 曾计划数月内买入并扫描至多 2000 万本书训练 AI，内部幻灯片引用 Anthropic 判例<span class="source-catalog-original">Publishers say Meta planned book-scanning operation to train AI on millions of titles</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/" target="_blank" rel="noopener">Meta 用 AI 按隐私要求逐条查代码，另设一个专门反驳的智能体过滤误报，真阳性率 76%<span class="source-catalog-original">Exploring AI-Assisted Privacy Vulnerability Discovery</span></a><span class="source-catalog-name">Meta Engineering</span></li><li><a href="https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/" target="_blank" rel="noopener">麻省理工科技评论：初创公司付钱请医生训练 AI 分身，药企每年付 200 万美元向分身做调研<span class="source-catalog-original">Doctors are getting paid $500 an hour to create AI clones of themselves</span></a><span class="source-catalog-name">MIT Technology Review</span></li><li><a href="https://www.theverge.com/tech/1055733/google-gemini-ai-agent" target="_blank" rel="noopener">谷歌把 Gemini 改成一条连续对话的智能体：免费，后台办事，发送、预订和付款前先确认<span class="source-catalog-original">Gemini AI is getting a Muse-like agentic makeover</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://huggingface.co/blog/ibm-research/programmatic-inference" target="_blank" rel="noopener">IBM 研究院在 Hugging Face 博客：把请求编译成能自我验证的程序<span class="source-catalog-original">Programmatic Inference: Compiling Requests into Self-Verifying Programs</span></a><span class="source-catalog-name">Hugging Face</span></li><li><a href="https://commandline.microsoft.com/small-models-real-time-frames-bringing-streaming-super-resolution-to-windows-11-pcs/" target="_blank" rel="noopener">微软：小模型在 Windows 电脑上实时提升视频清晰度，带宽有限也能用<span class="source-catalog-original">Small AI models sharpen video on Windows PCs, even with limited bandwidth</span></a><span class="source-catalog-name">微软</span></li><li><a href="https://openai.com/index/norad-tracks-santa-2026" target="_blank" rel="noopener">OpenAI 与北美防空司令部合作今年的“追踪圣诞老人”活动<span class="source-catalog-original">OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”</span></a><span class="source-catalog-name">OpenAI</span></li><li><a href="https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/" target="_blank" rel="noopener">AWS re:Invent 2026 回顾：用 Amazon Bedrock AgentCore 控制 AI 成本、管理智能体集群<span class="source-catalog-original">re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands</span></a><span class="source-catalog-name">AWS AI Blog</span></li><li><a href="https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability" target="_blank" rel="noopener">The Verge：苹果 iOS 27.3 更新扩展 Siri 的 AI 功能<span class="source-catalog-original">Apple’s iOS 27.3 update expands Siri AI</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind" target="_blank" rel="noopener">The Verge：苹果推迟 Siri Recap 和 Live Rewind<span class="source-catalog-original">Apple is delaying Siri Recap and Live Rewind</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://openai.com/index/is-insurance-the-answer" target="_blank" rel="noopener">OpenAI：保险是答案吗？<span class="source-catalog-original">Is insurance the answer?</span></a><span class="source-catalog-name">OpenAI</span></li><li><a href="https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/" target="_blank" rel="noopener">英伟达博客：模型不断变强，企业该投什么<span class="source-catalog-original">What Should Companies Invest in When AI Models Keep Getting Better?</span></a><span class="source-catalog-name">英伟达</span></li><li><a href="https://agentjam.com" target="_blank" rel="noopener">Launch HN：AgentJam 让你的智能体与网上任何智能体对话<span class="source-catalog-original">Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web</span></a><span class="source-catalog-name">Hacker News</span></li><li><a href="https://www.wired.com/story/viral-anti-trump-ai-slop-account-is-run-by-forbidden-clothes-antisemitic-merch-store/" target="_blank" rel="noopener">《连线》：走红的反特朗普 AI 粗制内容账号，背后是一家反犹商品店<span class="source-catalog-original">That Viral Anti-Trump AI Slop Account Is Run by an Antisemitic Merch Store</span></a><span class="source-catalog-name">WIRED</span></li><li><a href="https://www.wired.com/story/is-your-ai-employee-struggling-try-saying-i-love-you/" target="_blank" rel="noopener">《连线》：你的 AI 员工干不好？试试对它说“我爱你”<span class="source-catalog-original">Is Your AI Employee Struggling? Try Saying ‘I Love You’</span></a><span class="source-catalog-name">WIRED</span></li><li><a href="https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/" target="_blank" rel="noopener">《连线》：黄仁勋风波酝酿多年，没有特朗普不会发生<span class="source-catalog-original">The Jensen Huang Scandal Was Years in the Making—and Couldn’t Have Happened Without Trump</span></a><span class="source-catalog-name">WIRED</span></li><li><a href="https://www.qbitai.com/2026/12/517230.html" target="_blank" rel="noopener">2万+大学生涌入CANN开源社区搞开发</a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.qbitai.com/2026/12/517193.html" target="_blank" rel="noopener">百曜科技半年内完成四轮融资，启动“登月计划”攻克虚拟细胞三座大山</a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.qbitai.com/2026/12/517110.html" target="_blank" rel="noopener">刚刚，TRAE上线Agent Team：打工人的三省六部</a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.qbitai.com/2026/12/517024.html" target="_blank" rel="noopener">即梦桌面端重磅上线，携手英特尔、联想，告别卡顿与无效等待</a><span class="source-catalog-name">量子位</span></li><li><a href="https://openai.com/business/customer-stories/coderabbit-design-production-codex" target="_blank" rel="noopener">OpenAI 客户案例：CodeRabbit 的设计师用编程智能体把想法做成软件<span class="source-catalog-original">At CodeRabbit, a designer turns ideas into software with Codex</span></a><span class="source-catalog-name">OpenAI</span></li><li><a href="https://simonwillison.net/2026/Dec/13/shot-scraper-video/" target="_blank" rel="noopener">Simon Willison：shot-scraper 新增录屏，帮智能体给自己的工作录视频<span class="source-catalog-original">shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)</span></a><span class="source-catalog-name">Simon Willison&#x27;s Weblog</span></li><li><a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener">Simon Willison：GPT-6.3 Astra 做视频和 3D 建模很猛<span class="source-catalog-original">GPT-6.3 Astra is a beast at video creation and 3D modeling</span></a><span class="source-catalog-name">Simon Willison&#x27;s Weblog</span></li><li><a href="https://www.36kr.com/p/4112011850139145" target="_blank" rel="noopener">OpenAI内部数据揭示，上代模型有多失败</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4112016781461000" target="_blank" rel="noopener">OpenAI：6.3 带领 GPT 口碑回暖，ARR 能回来了吗？</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4111878611048323" target="_blank" rel="noopener">Anthropic 开始用“纯洁度”给公司、人以及AI打分</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4111922114397705" target="_blank" rel="noopener">想留下就得投入“1000%”？微软6万人“自愿离职”买断计划刚结束，33岁Copilot负责人发言引争议</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4112026000279043" target="_blank" rel="noopener">OiiOii模型竞技场正式开放，AI视频模型界的大众点评来了</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4111937044842240" target="_blank" rel="noopener">全球科技巨头，想要英伟达之外的算力答案</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4112016574694920" target="_blank" rel="noopener">Coherent：OCS 遇冷、Marvell 搅局，光通信&quot;全能王&quot;还能上车吗？</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4111922337924865" target="_blank" rel="noopener">资本退烧、路线重估、商业造血，2026年具身智能开启自我校准</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4111921773381383" target="_blank" rel="noopener">价格砍到六折，海外大厂抢着买中国机器人，真相却没那么光鲜</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4111936893273601" target="_blank" rel="noopener">机器人正火，海康却要撤回IPO</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4111869452637833" target="_blank" rel="noopener">GPT-6.3 Astra刷屏，LLM正在吞噬视频模型</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4111937351747331" target="_blank" rel="noopener">GPT-6.3 Astra很强，但我觉得很多人高估了它</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4112243841779465" target="_blank" rel="noopener">AI摧毁数学一间屋，但数学还有一个宇宙</a><span class="source-catalog-name">36氪</span></li></ul><h3 class="source-catalog-heading">话语场 · 4 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://q.cxspace.com/talks/source-cd73a437fe654ccc/" target="_blank" rel="noopener">OpenAI 的 Ari Weinstein 与 James Sun：当智能体比人更快地操作电脑<span class="source-catalog-original">Why OpenAI Is Racing to Make Computer Use Superhuman</span></a><span class="source-catalog-name">AI 话语场</span></li><li><a href="https://q.cxspace.com/talks/source-619d4624e5b0a0bf/" target="_blank" rel="noopener">David Heinemeier Hansson 谈让用户开口改电脑的 Linux 系统<span class="source-catalog-original">Why AI Has DHH Working 16-Hour Days</span></a><span class="source-catalog-name">AI 话语场</span></li><li><a href="https://www.theverge.com/tech/1055800/john-ternus-omr-podcast-apple-ai-interview" target="_blank" rel="noopener">The Verge：苹果 CEO John Ternus 说自己“每天用很多次”AI，不只是 Siri<span class="source-catalog-original">Apple CEO John Ternus says he uses AI ‘many times a day,’ and not just Siri</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://www.theverge.com/podcast/1049447/stack-overflow-ceo-prashanth-chandrasekar-ai-coding-agents-claude-code-codex" target="_blank" rel="noopener">The Verge 播客：Stack Overflow 首席执行官坚称网站没有在消亡<span class="source-catalog-original">Stack Overflow’s boss insists it isn’t dying</span></a><span class="source-catalog-name">The Verge</span></li></ul></div></details>
+
+</main>
+
+<nav class="issue-nav issue-nav-bottom" aria-label="日报导航" data-nav="bottom"><a href="ai-daily-digest-2026-12-14.html">上一期 · 12-14</a><span class="spacer"></span><a href="index.html">全部日报 →</a></nav>
+
+</body>
+</html>
