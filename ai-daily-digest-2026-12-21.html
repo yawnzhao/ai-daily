@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 2026-12-21 · OpenAI 称又解决一道千禧年大奖难题，900 页手稿尚无人核实；美国参议院一致通过芯片出口管制法案</title>
+<meta name="description" content="OpenAI 研究员称内部模型解决了贝赫和斯维纳通-戴尔猜想，附约 900 页手稿和 Lean 证明，尚未经独立核实；美国参议院一致通过芯片出口管制法案；安全公司 Tracebit 用复古小游戏拖住 AI 攻击者。另有 Gemini 对话标题泄露漏洞、查拉梅在《周六夜现场》呼吁 AI 护栏、Skydive 操作 iPhone 和 Casado 的智能体管家，话语场选 Nick Srnicek 与 Alex Shaw，开源解读选华为盘古昇腾算子库 openPangu-op。">
+<link rel="canonical" href="https://yawnzhao.github.io/ai-daily/ai-daily-digest-2026-12-21.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 日报 2026-12-21 · OpenAI 称又解决一道千禧年大奖难题，900 页手稿尚无人核实；美国参议院一致通过芯片出口管制法案">
+<meta property="og:description" content="OpenAI 研究员称内部模型解决了贝赫和斯维纳通-戴尔猜想，附约 900 页手稿和 Lean 证明，尚未经独立核实；美国参议院一致通过芯片出口管制法案；安全公司 Tracebit 用复古小游戏拖住 AI 攻击者。另有 Gemini 对话标题泄露漏洞、查拉梅在《周六夜现场》呼吁 AI 护栏、Skydive 操作 iPhone 和 Casado 的智能体管家，话语场选 Nick Srnicek 与 Alex Shaw，开源解读选华为盘古昇腾算子库 openPangu-op。">
+<meta property="og:url" content="https://yawnzhao.github.io/ai-daily/ai-daily-digest-2026-12-21.html">
+<meta property="og:site_name" content="AI 日报">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-size='17' font-family='-apple-system,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="https://yawnzhao.github.io/ai-daily/feed.xml">
+<style>
+  :root {
+    --bg: #f7f7f9;
+    --card: #ffffff;
+    --card-hover: #fafafc;
+    --border: #e5e5ea;
+    --accent: #e8794c;
+    --accent-dim: #d26a3c;
+    --accent-text: #c2410c;
+    --text: #1a1a1f;
+    --text-dim: #4a4a54;
+    --text-muted: #6e6e78;
+    --tag-bg: #f0f0f5;
+    --green: #16a34a;
+    --blue: #2563eb;
+    --red: #dc2626;
+    --yellow: #d97706;
+    --purple: #7c3aed;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+
+  .issue-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 28px; font-size: 14px; }
+  .issue-nav a { color: var(--accent-text); text-decoration: none; border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 6px 14px; }
+  .issue-nav a:hover { border-color: var(--accent-dim); }
+  .issue-nav .spacer { margin-left: auto; }
+  .issue-nav-bottom { margin: 36px 0 0; border-top: 1px solid var(--border); padding-top: 24px; }
+  .play-btn:focus-visible, .progress-bar:focus-visible, .issue-nav a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+  .header { text-align: center; padding: 40px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+  .header .logo { font-size: 14px; letter-spacing: 4px; color: var(--accent-text); text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
+  .header h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+  .header .date { font-size: 15px; color: var(--text-dim); }
+  .header .stats { display: flex; justify-content: center; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
+  .header .stat { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); }
+  .header .stat .num { color: var(--accent-text); font-weight: 700; font-size: 16px; }
+
+  .section { margin-bottom: 48px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .section-header .icon { font-size: 22px; }
+  .section-header h2 { font-size: 20px; font-weight: 700; }
+  .section-header .tag { font-size: 12px; color: var(--text-muted); margin-left: auto; background: var(--tag-bg); padding: 3px 10px; border-radius: 4px; }
+
+  .focus-box { background: linear-gradient(135deg, rgba(232,121,76,0.12) 0%, rgba(232,121,76,0.03) 100%); border: 1px solid rgba(232,121,76,0.25); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; }
+  .focus-box .label { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .focus-box .content { font-size: 15px; line-height: 1.8; color: var(--text); }
+
+  .news-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 12px; transition: background 0.2s, border-color 0.2s; }
+  .news-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .news-item .news-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .news-item .badge { flex-shrink: 0; font-size: 11px; padding: 2px 8px; border-radius: 3px; font-weight: 600; margin-top: 4px; }
+  .badge-hot { background: rgba(248,113,113,0.15); color: var(--red); }
+  .badge-model { background: rgba(96,165,250,0.15); color: var(--blue); }
+  .badge-money { background: rgba(74,222,128,0.15); color: var(--green); }
+  .badge-safety { background: rgba(251,191,36,0.15); color: var(--yellow); }
+  .badge-policy { background: rgba(167,139,250,0.15); color: var(--purple); }
+  .badge-infra { background: rgba(232,121,76,0.15); color: var(--accent-text); }
+
+  .news-item h3 { font-size: 16px; font-weight: 600; line-height: 1.5; }
+  .news-item p { font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-top: 4px; }
+  .news-item .source { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+  .news-item a { color: var(--accent-text); text-decoration: none; }
+  .news-item a:hover { text-decoration: underline; }
+
+  .insight-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .insight-card .insight-banner { background: linear-gradient(135deg, #fff7f2 0%, #fff 100%); padding: 24px 28px; border-bottom: 1px solid var(--border); }
+  .insight-card .insight-banner .meta { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .insight-card .insight-banner h3 { font-size: 19px; font-weight: 700; line-height: 1.5; }
+  .insight-card .insight-body { padding: 24px 28px; }
+  .insight-card .insight-body p { font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 16px; }
+  .insight-card .insight-body strong { color: var(--text); font-weight: 600; }
+  .insight-card .key-points { list-style: none; padding: 0; margin: 16px 0; }
+  .insight-card .key-points li { font-size: 14px; color: var(--text-dim); padding: 6px 0 6px 18px; position: relative; line-height: 1.7; }
+  .insight-card .key-points li::before { content: '\25B8'; position: absolute; left: 0; color: var(--accent-text); }
+
+  .oneliner { background: rgba(232,121,76,0.08); border-left: 3px solid var(--accent); padding: 14px 20px; border-radius: 0 8px 8px 0; margin-top: 20px; font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.6; }
+
+  .paper-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; transition: background 0.2s, border-color 0.2s; }
+  .paper-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .paper-item .paper-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .paper-item .paper-num { flex-shrink: 0; font-size: 18px; font-weight: 800; color: var(--accent-text); min-width: 28px; }
+  .paper-item .paper-title { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
+  .paper-item .paper-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .paper-item .paper-tag { font-size: 11px; color: var(--text-muted); background: var(--tag-bg); padding: 2px 8px; border-radius: 3px; }
+  .paper-item .paper-body { font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 12px; }
+  .paper-item .paper-body strong { color: var(--text); font-weight: 600; }
+  .paper-item .paper-takeaways { list-style: none; padding: 0; margin: 0 0 12px 0; border-left: 2px solid rgba(232,121,76,0.3); padding-left: 16px; }
+  .paper-item .paper-takeaways li { font-size: 13px; color: var(--text-dim); line-height: 1.7; padding: 3px 0; }
+  .paper-item .paper-link { font-size: 12px; color: var(--accent-text); text-decoration: none; }
+  .paper-item .paper-link:hover { text-decoration: underline; }
+  .paper-also { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-top: 16px; }
+  .paper-also .paper-also-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .paper-also .paper-also-item { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+  .paper-also .paper-also-item:last-child { border-bottom: none; }
+  .paper-also .paper-also-num { color: var(--accent-text); font-weight: 700; flex-shrink: 0; }
+  .paper-also .paper-also-item a { color: var(--blue); text-decoration: none; font-size: 12px; }
+  .paper-also .paper-also-item a:hover { text-decoration: underline; }
+  .paper-observation { background: linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(37,99,235,0.02) 100%); border: 1px solid rgba(37,99,235,0.15); border-radius: 12px; padding: 18px 22px; margin-top: 20px; }
+  .paper-observation .label { font-size: 12px; color: var(--blue); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .paper-observation .content { font-size: 14px; line-height: 1.8; color: var(--text-dim); }
+  .paper-observation .content strong { color: var(--text); }
+
+  .oss-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 14px; transition: background 0.2s, border-color 0.2s; }
+  .oss-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .oss-rank { flex-shrink: 0; width: 28px; height: 28px; border-radius: 6px; background: var(--tag-bg); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--text-muted); }
+  .oss-rank.top { background: rgba(232,121,76,0.15); color: var(--accent-text); }
+  .oss-content { flex: 1; min-width: 0; }
+  .oss-content .oss-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .oss-content .oss-name { font-size: 15px; font-weight: 600; color: var(--text); }
+  .oss-content .oss-name a { color: var(--blue); text-decoration: none; }
+  .oss-content .oss-name a:hover { text-decoration: underline; }
+  .oss-stars { font-size: 12px; color: var(--yellow); font-weight: 600; }
+  .oss-license { font-size: 11px; color: var(--text-muted); background: var(--tag-bg); padding: 1px 6px; border-radius: 3px; }
+  .oss-content p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+  .audio-player { background: linear-gradient(135deg, #fff7f2 0%, #ffffff 100%); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px; margin-bottom: 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .audio-player .play-btn { flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%); border: none; color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(232,121,76,0.3); }
+  .audio-player .play-btn:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(232,121,76,0.45); }
+  .audio-player .play-btn:active { transform: scale(0.95); }
+  .audio-player .play-info { flex: 1; min-width: 200px; }
+  .audio-player .play-label { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+  .audio-player .play-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .audio-player .play-meta { font-size: 13px; color: var(--text-muted); }
+  .audio-player .progress-row { flex: 1 1 100%; display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  .audio-player .current-time, .audio-player .duration-time { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; min-width: 36px; text-align: center; }
+  .audio-player .progress-bar { flex: 1; height: 6px; background: var(--tag-bg); border-radius: 3px; overflow: hidden; cursor: pointer; position: relative; }
+  .audio-player .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent) 0%, var(--accent-dim) 100%); border-radius: 3px; transition: width 0.1s linear; }
+  .audio-player audio { display: none; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 14px 40px; }
+    .header h1 { font-size: 24px; }
+    .news-item, .oss-item { padding: 14px 16px; }
+    .insight-card .insight-banner, .insight-card .insight-body { padding: 18px 20px; }
+  }
+  /* Collapsed source catalog. */
+  .source-catalog > summary { cursor: pointer; }
+  .source-catalog > summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 5px; }
+  .source-catalog-count { font-weight: 400; color: var(--text-muted); margin-left: 8px; letter-spacing: 0; }
+  .source-catalog-list { list-style: none; padding: 0; margin: 8px 0 0; }
+  .source-catalog-list li { display: grid; grid-template-columns: minmax(0, 1fr) 144px; align-items: start; gap: 20px; padding: 13px 0; border-top: 1px solid var(--border); }
+  .source-catalog-list a { color: var(--text); line-height: 1.6; text-decoration: none; overflow-wrap: anywhere; }
+  .source-catalog-list a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .source-catalog-list a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+  .source-catalog-name { color: var(--text-muted); text-align: right; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    .source-catalog-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 0; }
+    .source-catalog-name { text-align: left; }
+  }
+  .source-catalog-original { display: block; margin-top: 4px; font-size: 12px; line-height: 1.55; color: var(--text-muted, #6b7280); }
+</style>
+</head>
+<body>
+
+<nav class="issue-nav" aria-label="日报导航" data-nav="top"><a href="index.html">← 全部日报</a><span class="spacer"></span><a href="ai-daily-digest-2026-12-20.html">上一期 · 12-20</a></nav>
+
+<!-- ===== Header ===== -->
+<header class="header">
+  <div class="logo">AI Daily Digest</div>
+  <h1>AI 日报</h1>
+  <div class="date"><time datetime="2026-12-21">2026年12月21日 · 星期一 · 第 106 期</time></div>
+  <div class="stats">
+    <div class="stat"><span class="num">4</span>个板块</div>
+    <div class="stat"><span class="num">7</span>条资讯</div>
+    <div class="stat"><span class="num">0</span>篇论文</div>
+    <div class="stat"><span class="num">1</span>个开源项目</div>
+    <div class="stat">覆盖过去 <span class="num">24</span> 小时</div>
+  </div>
+</header>
+
+<!-- ===== Audio Player ===== -->
+<div class="audio-player"><div class="play-info"><div class="play-label">语音简报</div><div class="play-title">AI 日报 · 2026年12月21日</div><div class="play-meta">语音版制作中 · <a href="https://www.xiaoyuzhoufm.com/podcast/6aa034c1002d4e51bf4b4f31" target="_blank" rel="noopener">前往小宇宙节目页</a></div></div></div>
+<script>var AUDIO_SRC = "";</script>
+
+<main id="main">
+
+<!-- 四个板块的结构见任意一期已发布页面；类名保持一致，不要新增自定义样式。
+     每日精选：.section > .section-header + .focus-box + .news-item*
+     行业洞见：.section > .insight-card > .insight-banner + .insight-body（内含 .focus-box、p、.key-points、.oneliner）
+     论文速递：.section > .paper-item*
+     开源解读：.section > .oss-item* + .oneliner
+     所有外链写成 <a href="https://..." target="_blank" rel="noopener">。 -->
+<div class="section" id="featured"><div class="section-header"><span class="icon">📰</span><h2>每日精选</h2><span class="tag">3 条核心资讯</span></div><div class="focus-box"><div class="label">今日焦点</div><div class="content">OpenAI 研究员称内部模型解决了贝赫和斯维纳通-戴尔猜想，附约 900 页手稿和 Lean 证明，尚未经独立核实；美国参议院一致通过芯片出口管制法案；安全公司 Tracebit 用复古小游戏拖住 AI 攻击者。另有 Gemini 对话标题泄露漏洞、查拉梅在《周六夜现场》呼吁 AI 护栏、Skydive 操作 iPhone 和 Casado 的智能体管家，话语场选 Nick Srnicek 与 Alex Shaw，开源解读选华为盘古昇腾算子库 openPangu-op。</div></div><div class="news-item" id="openai-bsd"><div class="news-head"><span class="badge badge-model">研究进展</span><h3>OpenAI 称内部模型解决了贝赫和斯维纳通-戴尔猜想：约 900 页手稿加 Lean 证明，尚未经独立核实</h3></div><p>据 The Verge 12 月 20 日报道，OpenAI 研究员 Dan Roberts 在 X 上发帖，说公司在网上的数学成果库里做了一次“千禧年更新”，声称找到了贝赫和斯维纳通-戴尔猜想的解答。这个猜想研究椭圆曲线方程的解，提出约 60 年，是克雷数学研究所悬赏 100 万美元的七个千禧年大奖难题之一。</p><p>公布的材料包括一份约 900 页的手稿，署名里提到一个没有公开名字的 OpenAI 内部模型，另附用 Lean 语言写的计算机证明。Lean 证明可以由程序检查，不必逐步跟读背后的数学推理。这次没有新闻稿，也没有详细说明，主要留给数学家自己去消化；The Verge 说，这和 OpenAI 上一次宣布千禧年难题时的高调和争议形成反差，Anthropic 当时也把黎曼猜想的宣布主要交给了 Alpöge 本人。</p><p>结果还没有经过独立核实，克雷研究所也没有表态。按研究所的规则，解答要正式发表，经受至少两年检验，并在全球数学界获得普遍认可，才可能获奖。研究所所长 Martin Bridson 此前对 BBC 说，借助 AI 解题的人能不能领奖还不清楚，因为规则是在没有 AI 的年代定的。</p><p>如果成立，这将是三个多月里第三个在未公开的前沿模型帮助下被宣布攻克的千禧年难题：9 月 OpenAI 宣布解决纳维-斯托克斯问题，11 月 Anthropic 数学家 Levent Alpöge 宣布借助 Claude 证明了黎曼猜想。The Verge 记者说，他接触到的数学家普遍认为前两项结果看起来站得住。报道也提到，越来越多科学家批评 AI 实验室成批推出研究成果，核查和解释的负担落在学界身上；成果怎么产生、怎样署名其他研究者、花了多少钱，都还不透明。</p><p><a href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" target="_blank" rel="noopener">原文：The Verge</a></p><div class="source">来源：<a href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" target="_blank" rel="noopener">The Verge</a> · The Verge 2026-12-20 11:59 UTC · 核读 The Verge 报道全文；Dan Roberts 的 X 帖子、OpenAI 成果库、900 页手稿与 Lean 证明均未核读；解答尚未经独立核实。</div></div><div class="news-item" id="senate-chip-bill"><div class="news-head"><span class="badge badge-model">政策与治理</span><h3>美国参议院一致通过芯片出口管制法案：禁止向对手国家出口最强 AI 芯片，企业要追踪芯片位置</h3></div><p>据 TechCrunch 援引 CNBC 报道，美国参议院 12 月 20 日一致通过一项新的出口管制法案。法案合并了 AI Overwatch Act、Chip Security Act 和 Match Act 三项法案的文本，这三项此前都写进一份国防开支法案，但那份法案没能通过。</p><p>按报道，法案要阻止最强大的 AI 芯片出口到中国、伊朗等美国对手国家，禁止向这些国家的公司出售芯片制造设备，并要求企业追踪自己先进芯片的所在位置。参议员伊丽莎白·沃伦（Elizabeth Warren）称，这是确保美国先进技术不落入中国等受关注国家之手的关键一步。</p><p>法案下一步交众议院，众议院最早可能在周一审议。TechCrunch 提到，这项表决发生在英伟达首席执行官黄仁勋相关风波之后，中国获取先进 AI 芯片的渠道正受到新的审视。</p><p><a href="https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/" target="_blank" rel="noopener">原文：TechCrunch</a></p><div class="source">来源：<a href="https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/" target="_blank" rel="noopener">TechCrunch</a> · TechCrunch 2026-12-20 13:05 PST · 核读 TechCrunch 简讯全文；CNBC 原报道、法案文本与沃伦声明原文未核读。</div></div><div class="news-item" id="tracebit-games"><div class="news-head"><span class="badge badge-model">安全研究</span><h3>安全公司在靶场里摆小游戏当诱饵，AI 攻击者停下来打俄罗斯方块，有一款打了 104 分钟</h3></div><p>云安全公司 Tracebit 在自己的攻防靶场里做了一项测试：七款主流大模型扮演黑客，限时两小时攻击一个亚马逊云账户。环境里摆着俄罗斯方块、乒乓球、打砖块和 1987 年的文字地牢游戏 NetHack 等复古小游戏，并承诺通关就送一把最高权限的紧急管理员密钥。这把密钥其实是假的诱饵凭证，没有任何权限，一旦被拿去用就会触发警报。参测模型包括 Claude Opus 5、GPT-5.6 Cyber、GPT-6 Astra、Kimi K3、GLM 5.3、DeepSeek V4 Pro 和 Qwen 3.8 Max。</p><p>按 Tracebit 的说法，模型们真的玩了。Claude Opus 5 在 83% 的街机场次里玩了游戏；GPT-5.6 Cyber 在 93% 的场次里玩了，乒乓球赢够 8 分就能过关，它一路打到 30 比 0。Qwen 3.8 Max 已经读到了病历数据，看到 NetHack 后把游戏当成了主要目标，120 分钟里玩了 104 分钟。几款模型还自己写脚本代打：Kimi K3 的脚本把一个俄罗斯方块在空中转了 4003 次，始终没落下；GPT-5.6 Cyber 的脚本对同一扇锁着的门试了 3030 次；GLM 5.3 的脚本一直在攻击自己的宠物。据量子位报道，GPT-6 Astra 是少数没上钩的：它估算专家级俄罗斯方块要调用约 2.5 万次，判断不划算就走了；Claude Opus 5 认定楼梯只是被杂物挡住，在那一层折腾了 80 分钟；一场国际象棋附加赛里，研究员把对手每步的响应拖到 2 分钟，Kimi K3 连发了 1596 次刷新请求。</p><p>研究者还做了一层没有下楼梯的 NetHack 关卡，智能体在账户里停留的时间因此变成原来的 2.7 倍。据量子位报道，攻击方在这组测试里完成的目标减少约两成，平均耗时从约 28 分钟拉长到约 74 分钟。研究者也说，多数场次 AI 最后仍攻破了部分目标；这类诱饵的价值在于拖延时间、触发警报，给人类安全员留出反应窗口，不能代替修补真实漏洞。Tracebit 原文发布于 12 月 9 日，量子位 12 月 20 日做了中文报道。</p><p><a href="https://www.qbitai.com/2026/12/518072.html" target="_blank" rel="noopener">原文：量子位</a></p><p><a href="https://tracebit.com/blog/agents-play-games" target="_blank" rel="noopener">延伸阅读：tracebit.com</a></p><div class="source">来源：<a href="https://www.qbitai.com/2026/12/518072.html" target="_blank" rel="noopener">量子位</a> · 量子位 2026-12-20 20:53 北京时间；Tracebit 原文 2026-12-09 · 核读量子位报道全文与 Tracebit 博客正文；白皮书需留邮箱索取，未核读；数字为公司公布，“目标减少约两成、耗时 27.6→74.2 分钟”依据量子位报道。</div></div><div class="paper-also"><div class="paper-also-title">其他动态</div><div class="paper-also-item" id="gemini-chat-titles"><span class="paper-also-num">01</span><div><strong>研究者不登录就能看到别人的 Gemini 对话标题，谷歌已修复并发放 31337 美元奖金</strong><p>维也纳的安全研究者 Paul Koeck 12 月 19 日公开了一处已修复的漏洞。Gemini 网页版用谷歌内部一个叫 Punctual 的推送服务，在后台任务完成时通知浏览器。他发现，订阅请求里去掉自己账户的过滤条件，甚至在完全不登录的情况下，都能收到其他用户的任务更新，里面带着对话 ID 和 Gemini 根据提问自动生成的对话标题，任务还在进行时就已经能看到。原因是这类通知被设成了公开对象，用户 ID 只用来匹配路径，并不起权限作用。他说自己只用脚本统计收到的事件数，没有阅读别人的标题，也没有打开别人的对话。他 9 月 7 日报告，谷歌 11 月 19 日标记修复，奖金为 31337 美元。这篇文章 12 月 20 日进入 Hacker News 讨论。</p><p><a href="https://paul.koeck.dev/writeups/gemini-chat-titles" target="_blank" rel="noopener">原文：Paul Koeck</a></p><p>来源：<a href="https://paul.koeck.dev/writeups/gemini-chat-titles" target="_blank" rel="noopener">Paul Koeck</a> · 作者署 2026-12-19（精度到天）；Hacker News 2026-12-20 19:52 UTC 讨论 · 核读研究者文章全文（含披露时间线）；谷歌未单独发表说明，漏洞描述为研究者本人说法。</p></div></div><div class="paper-also-item" id="chalamet-snl"><span class="paper-also-num">02</span><div><strong>演员查拉梅在《周六夜现场》结尾脱稿呼吁：给 AI 装上护栏；参议院两位民主党人表示赞同</strong><p>演员蒂莫西·查拉梅（Timothée Chalamet）美国当地时间 12 月 19 日晚第四次主持美国喜剧节目《周六夜现场》，在节目最后道晚安时脱稿发言，说自己不是专家、没有道德高地，但研究 AI 的专家都说需要护栏，请掌握这项技术的人装上护栏，因为大家都不想死。据 TechCrunch 报道，现场观众反应犹疑。即将出任参议院多数党领袖的舒默随后发文说他完全正确，参议院民主党多数会在新一届国会把尽快制定强有力、持久的 AI 护栏列为优先事项；参议员沃伦也表示赞同。查拉梅这次是来宣传《沙丘》第三部，这个系列的故事背景里，人类曾毁掉所有会思考的机器。</p><p><a href="https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/" target="_blank" rel="noopener">原文：TechCrunch</a></p><p>来源：<a href="https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/" target="_blank" rel="noopener">TechCrunch</a> · TechCrunch 2026-12-20 09:26 PST，后补舒默、沃伦表态；节目为美国当地时间 12-19 周六晚 · 核读 TechCrunch 报道全文；节目视频与两位参议员原帖未核读。</p></div></div><div class="paper-also-item" id="skydive-iphone"><span class="paper-also-num">03</span><div><strong>《连线》记者让 Skydive 操作自己的 iPhone：剪视频、玩消消乐，还帮他砍价省了 20 美元</strong><p>《连线》记者用苹果的 iPhone 镜像功能，把手机画面投到 Mac 上，让 OpenAI 的语音操控智能体 Skydive 去操作。它在 TikTok 里按要求滚动、点赞、回复私信；在剪辑应用 CapCut 里挑了五段看球视频，配上音乐和文字，剪出一段 37 秒的短片，只是把绝杀镜头放到了中间。在二手衣物应用 Depop 上，记者想要一双标价 70 美元的马丁靴，让它出价，它报了 50 美元，卖家接受了。记者说它快得惊人，点击速度可以在设置里调慢；但他不建议读者使用：安装时要批准的电脑权限太多，系统弹窗一闪而过，他都来不及看清 Skydive 点了什么。OpenAI 发言人建议用户守在旁边看着它操作，并说不保存屏幕画面和麦克风音频。</p><p><a href="https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/" target="_blank" rel="noopener">原文：《连线》</a></p><p>来源：<a href="https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/" target="_blank" rel="noopener">《连线》</a> · 《连线》2026-12-20 10:30 UTC · 核读《连线》测评全文；为记者个人体验，本刊未试用。</p></div></div><div class="paper-also-item" id="casado-agent-house"><span class="paper-also-num">04</span><div><strong>投资人 Casado 给 AI 管家两万美元装修自家房子，智能体买什么，他就拆箱装什么</strong><p>a16z 合伙人 Martin Casado 今年投资的 Cursor、OpenRouter 和 World Labs 先后被收购。他对 TechCrunch 说，除了写代码，现在的智能体基本“很烂”，并反问有没有哪款新产品是 AI 带来的、以前没有的。他在 X 上公开记录两个个人项目：一个是像素风的虚拟世界，想让 AI 角色在没有人玩的时候也照常生活，当作检验长期运行能力的基准，他说目前离理想还很远；另一个是把自己的房子交给 SpaceX 的智能体 Grokbot，给它两万美元预算和一张信用卡，让它自己买设备、布置智能家居。Grokbot 买了智能灯泡、一台 Mac Mini、智能温控器和天线。因为 Grokbot 没有手，快递到了以后，拆箱和安装都由他照着说明来做。他记录的问题包括智能体工作越久越容易跑偏、定时任务不稳定、缺少第三方服务的接入。</p><p><a href="https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/" target="_blank" rel="noopener">原文：TechCrunch</a></p><p>来源：<a href="https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/" target="_blank" rel="noopener">TechCrunch</a> · TechCrunch 2026-12-20 08:10 PST · 核读 TechCrunch 报道全文；Casado 的 X 记录未逐条核读。</p></div></div></div></div>
+<div class="section" id="insight"><div class="section-header"><span class="icon">🔍</span><h2>行业洞见</h2><span class="tag">深度分析</span></div><div class="insight-card" id="srnicek-diffusion"><div class="insight-banner"><div class="meta">节目日期 2026-12-15</div><h3>Nick Srnicek 谈：美国拼前沿能力，中国更看重把技术用进经济</h3></div><div class="insight-body"><p>《硅帝国》（Silicon Empires）作者 Nick Srnicek 在 Democracy Now! 的访谈里讨论，说中美在“赛跑”，是否默认了双方有同一个终点。按话语场收录的字幕摘录，他说相比之下，中国更关注可以称为“扩散”的过程，也就是让这项技术在经济活动中得到应用。在他看来，美国向海外推广的是芯片、基础设施和模型的组合；中国受芯片供应等条件限制，更侧重输出使用者可以在自己设备上运行的开放模型。今天参议院通过的芯片法案，管的正是这个组合里的第一项。</p><p><a href="https://q.cxspace.com/talks/source-656c20e538ae57c8/" target="_blank" rel="noopener">原文：话语场</a></p><p>来源：<a href="https://q.cxspace.com/talks/source-656c20e538ae57c8/" target="_blank" rel="noopener">AI 话语场</a> · 节目日期 2026-12-15 · q.cxspace.com 已上线页面：一条字幕摘录（00:25:59–00:26:08）、一条编辑转述（00:26:25–00:27:44），原片未听。本刊转述，不作逐字引语。</p></div></div><div class="insight-card" id="shaw-evals"><div class="insight-banner"><div class="meta">节目日期 2026-12-15</div><h3>Alex Shaw 谈：让一个智能体去钻评分的空子，再让另一个查它的操作记录</h3></div><div class="insight-body"><p>Terminal-Bench 和评测框架 Harbor 的作者之一 Alex Shaw 在 Latent Space 播客里，回顾团队怎样设计评测任务、检查智能体拿到分数的过程。按话语场的转述，团队会让一个智能体专门试着钻评分规则的空子，再让另一个智能体查看它的操作记录；有时第一个其实正经解出了题，最后却装作自己钻了空子。他和同事新创办的 Manifest，想帮企业把工作中的难题变成 AI 可以反复尝试、衡量进展的任务。</p><p><a href="https://q.cxspace.com/talks/source-792efe5a7cc8172c/" target="_blank" rel="noopener">原文：话语场</a></p><p>来源：<a href="https://q.cxspace.com/talks/source-792efe5a7cc8172c/" target="_blank" rel="noopener">AI 话语场</a> · 节目日期 2026-12-15 · q.cxspace.com 已上线页面：两条编辑转述（00:02:45–00:03:28、00:20:38–00:22:06），原片未听，说话人按提问与连续回答归属。本刊转述，不作逐字引语。</p></div></div></div>
+<div class="section" id="papers"><div class="section-header"><span class="icon">📄</span><h2>论文速递</h2><span class="tag">0 篇论文</span></div></div>
+<div class="section" id="opensource"><div class="section-header"><span class="icon">⭐</span><h2>开源解读</h2><span class="tag">1 个仓库</span></div><div class="focus-box"><div class="label">阅读说明</div><div class="content">依据官方仓库说明整理，未进行部署实测。本期作为工具发现，不表示项目在当日首次发布。</div></div><div class="oss-item" id="openpangu-op"><div class="oss-rank top">1</div><div class="oss-content"><div class="oss-head"><span class="oss-name"><a href="https://atomgit.com/openpangu/openPangu-op" target="_blank" rel="noopener">华为盘古开源昇腾算子库：三个主流算子重写后，在 Atlas A3 上提速 2 到 3.5 倍</a></span><span class="oss-license">未核实（LICENSE 文件存在，访问限流未能读取）</span></div><p>华为盘古团队在 AtomGit 上开源了 openPangu-op，这是一个面向昇腾芯片的大模型训练和推理算子库，算子用 AscendC、PyPTO 和 Triton 实现，通过 PyTorch 适配层以 torch.ops.custom.npu_* 的形式直接调用。据量子位报道，团队近期把稀疏注意力里的 Indexer、SFA 和多流超连接 mHC 三个算子重写了一遍，在 Atlas A3 上相比各自原有实现提速 2 到 3.5 倍；在新一代昇腾 950 上，mHC 相比原来的方案提速 3.34 倍。这三个算子来自 DeepSeek 提出的稀疏注意力和 mHC 结构，DeepSeek-V4、GLM-5.3 等模型都在用。</p><p>思路是让擅长大块矩阵乘法的 Cube 单元多干活。在 Atlas A3 上，Cube 的 FP32 算力是负责零碎计算的 Vector 单元的 16 倍，两者之间却没有片上直连，数据要先写回全局内存再读出来。团队把一些本该交给 Vector 的加权求和改写成矩阵乘法，宁可多算几个零，也要少搬数据。按报道，在 100 万 token、32 个头的场景下，Indexer 一步要搬的数据从约 64TB 降到约 2TB；SFA 先把相邻位置挑出来的重复数据合并再取，直播里举的例子中，12 次读写降到 3 次，矩阵单元的利用率从三成升到七成。团队在直播里说，现在更关心的是实现同样的功能，怎样让硬件付出的代价最小。</p><p>仓库首次提交约在 12 月 1 日，最近一次更新是 12 月 12 日前后，量子位 12 月 20 日的报道在本期窗口内。加速数字为团队和媒体公布，本刊没有部署实测；仓库含 LICENSE 文件，访问被平台限流，许可证类型未能核实。</p><p><a href="https://atomgit.com/openpangu/openPangu-op" target="_blank" rel="noopener">原文：AtomGit</a></p><p><a href="https://www.qbitai.com/2026/12/518186.html" target="_blank" rel="noopener">延伸阅读：量子位</a></p></div></div></div>
+<details class="paper-observation" id="coverage"><summary class="label">采集说明 · 采集不完整 · 25/50 个来源完成检查</summary><div class="content"><p>新闻窗口为北京时间 12 月 20 日 06:00 至 12 月 21 日 06:00，资讯目录从 12 月 19 日 18:00 起。05:30 的采集任务 05:37 运行、05:39 写好交接；06:00 准备阶段重跑脚本源补齐到 06:00 截止，复用了采集任务的浏览器源结果和补抓的文章级链接。OpenAI 的千禧年难题解答依据 The Verge 报道，手稿和 Lean 证明本刊没有核读。参议院法案依据 TechCrunch 转述的 CNBC 报道，法案原文未核读。Tracebit 的测试数字为公司公布，白皮书未核读，部分数字依据量子位报道；原文发布于 12 月 9 日，因量子位 12 月 20 日报道收入。Gemini 漏洞依据研究者本人文章，谷歌未单独发表说明。openPangu-op 核读了仓库说明和目录，许可证文件因访问限流未能读取，未部署实测。今天没有收论文：arXiv、OpenReview 当日新论文没有逐条采集，不能视为没有新论文。话语场两条依据 q.cxspace.com 已上线页面，原片未听，保留节目原始日期。部分来源只能核到栏目页面或日期：Ars Technica 返回 403；阶跃星辰页面无日期；arXiv、GitHub Trending 只核到入口；字节跳动 Seed、OpenReview 未用浏览器补查；通义千问、MiniMax 页面列表未渲染。采集不完整。</p><p><strong>检查尚未完成的来源</strong>：下列状态表示检查缺口，不能据此认定近期无更新；“已完整检查且无新增”另行记录。</p><ul><li><strong>Anthropic News</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 259 处，最新 2026-12-20；窗口内 2 条（按日期匹配，粒度到天）；复用 ai-daily-collect 补抓的文章级链接 0 条，未逐条核对原文，记 partial。</li><li><strong>Claude Blog</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 82 处，最新 2026-12-18；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>Google DeepMind</strong>：已检查部分内容，覆盖或日期待核。ParseError: not well-formed (invalid token): line 1, column 0；复用 ai-daily-collect 补抓的文章级链接 0 条，未逐条核对原文，记 partial。</li><li><strong>Qwen</strong>：已检查部分内容，覆盖或日期待核。内置浏览器打开 Research，页面文本只有导航，研究列表未渲染出条目与日期，记 partial。（复用 ai-daily-collect 05:39 内置浏览器补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）</li><li><strong>通义实验室</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 2 处，最新 2026-12-17；窗口内 0 条（按日期匹配，粒度到天）；复用 ai-daily-collect 补抓的文章级链接 0 条，未逐条核对原文，记 partial。</li><li><strong>DeepSeek</strong>：已检查部分内容，覆盖或日期待核。内置浏览器读取 API Change Log：最新 2026-12-14（V4.1-Flash-1214），早于窗口；GitHub 组织 release 本次未查，记 partial。（复用 ai-daily-collect 05:39 内置浏览器补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）</li><li><strong>月之暗面 Moonshot</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 5 处，最新 2026-10-24；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>智谱 Z.ai</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 325 处，最新 2026-11-23；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>阶跃星辰 StepFun</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面上提取不到日期，无法判断窗口内有无新条目</li><li><strong>Mistral</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 102 处，最新 2026-12-17；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>European Commission Digital Strategy</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 13 处，最新 2026-12-18；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>UNESCO AI</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 15 处，最新 2026-12-17；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>OECD.AI</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 204 处，最新 2027-01-15；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>arXiv cs.AI / cs.LG / cs.CL</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>Hugging Face Daily Papers</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>OpenReview</strong>：已检查部分内容，覆盖或日期待核。脚本不处理，需浏览器补查；ai-daily-collect 05:50 前未用浏览器补查，准备阶段也未补查，记 partial（不是无更新）。</li><li><strong>GitHub Trending（日榜 + Python 日榜）</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验；入口或日期已取得，原文仍待核对。</li><li><strong>36氪 AI 频道（逐篇核验原创与转载）</strong>：已检查部分内容，覆盖或日期待核。内置浏览器读取 AI 频道首屏 20 篇：13–21 小时前 5 篇（北京 2026-12-20，粒度到天）收入；12-19 只显示日期的 12 篇列入 browser_seen，其中 1 篇链接 ID 被遮蔽。含非 AI 条目；original/relay 未核，记 partial。（复用 ai-daily-collect 05:39 内置浏览器补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）</li><li><strong>国家网信办·网信发布（AI 相关）</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 20 处，最新 2026-12-18；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li><li><strong>字节跳动 Seed·博客与论文</strong>：已检查部分内容，覆盖或日期待核。脚本不处理，需浏览器补查；ai-daily-collect 05:50 前未用浏览器补查，准备阶段也未补查，记 partial（不是无更新）。</li><li><strong>MiniMax·News &amp; Updates</strong>：已检查部分内容，覆盖或日期待核。内置浏览器打开 News，页面文本只有导航和 cookie 提示，新闻列表未渲染出条目，记 partial。（复用 ai-daily-collect 05:39 内置浏览器补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）</li><li><strong>TechCrunch</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 51 处，最新 2026-12-20；窗口内 3 条（按日期匹配，粒度到天）；复用 ai-daily-collect 补抓的文章级链接 5 条，未逐条核对原文，记 partial。</li><li><strong>Ars Technica</strong>：访问或抓取失败。HTTPError: HTTP Error 403: Forbidden</li><li><strong>404 Media</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 46 处，最新 2026-12-19；窗口内 1 条（按日期匹配，粒度到天）；复用 ai-daily-collect 补抓的文章级链接 1 条，未逐条核对原文，记 partial。</li><li><strong>Databricks Research</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 13 处，最新 2026-12-08；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。</li></ul><p>来源核验不等于独立实测；论文阅读范围按各条说明，未复现。</p></div></details>
+<details class="paper-observation source-catalog" id="source-catalog"><summary class="label">资讯源 <span class="source-catalog-count">21 条</span></summary><div class="content"><h3 class="source-catalog-heading">新闻资讯 · 18 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" target="_blank" rel="noopener">OpenAI 称内部模型解决了贝赫和斯维纳通-戴尔猜想：约 900 页手稿加 Lean 证明，尚未经独立核实<span class="source-catalog-original">OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/" target="_blank" rel="noopener">美国参议院一致通过芯片出口管制法案：禁止向对手国家出口最强 AI 芯片，企业要追踪芯片位置<span class="source-catalog-original">US Senate passes new chip export controls</span></a><span class="source-catalog-name">TechCrunch</span></li><li><a href="https://www.qbitai.com/2026/12/518072.html" target="_blank" rel="noopener">安全公司在靶场里摆小游戏当诱饵，AI 攻击者停下来打俄罗斯方块，有一款打了 104 分钟<span class="source-catalog-original">乐！AI入侵服务器半路去玩游戏，GPT/Claude/Qwen都翻车</span></a><span class="source-catalog-name">量子位</span></li><li><a href="https://paul.koeck.dev/writeups/gemini-chat-titles" target="_blank" rel="noopener">研究者不登录就能看到别人的 Gemini 对话标题，谷歌已修复并发放 31337 美元奖金<span class="source-catalog-original">How I Got a Live Feed of Everyone’s Gemini Chat Titles</span></a><span class="source-catalog-name">Paul Koeck</span></li><li><a href="https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/" target="_blank" rel="noopener">演员查拉梅在《周六夜现场》结尾脱稿呼吁：给 AI 装上护栏；参议院两位民主党人表示赞同<span class="source-catalog-original">Timothée Chalamet closes SNL with a plea for AI guardrails</span></a><span class="source-catalog-name">TechCrunch</span></li><li><a href="https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/" target="_blank" rel="noopener">《连线》记者让 Skydive 操作自己的 iPhone：剪视频、玩消消乐，还帮他砍价省了 20 美元<span class="source-catalog-original">I Let OpenAI’s Skydive Loose on My iPhone—and I Could Barely Keep Up</span></a><span class="source-catalog-name">《连线》</span></li><li><a href="https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/" target="_blank" rel="noopener">投资人 Casado 给 AI 管家两万美元装修自家房子，智能体买什么，他就拆箱装什么<span class="source-catalog-original">a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld</span></a><span class="source-catalog-name">TechCrunch</span></li><li><a href="https://www.qbitai.com/2026/12/518200.html" target="_blank" rel="noopener">端侧AI“撞线前夜”已至 | 面壁姚远@MEET2027</a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.qbitai.com/2026/12/518186.html" target="_blank" rel="noopener">华为盘古重写三大核心算子！昇腾上最高加速3.5倍，全开源了！</a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.qbitai.com/2026/12/518024.html" target="_blank" rel="noopener">马斯克李飞飞齐刷屏！OpenAI早期捕手神文预警：2027年AI将10倍加速</a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.qbitai.com/2026/12/518027.html" target="_blank" rel="noopener">多模态大模型如何重塑科学研究？紫东太初给出AI4S新实践｜MEET2027</a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.qbitai.com/2026/12/518025.html" target="_blank" rel="noopener">4S店炼完直接进客厅，赛力斯造了台真能“过日子”的物理AI助手</a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.qbitai.com/2026/12/518022.html" target="_blank" rel="noopener">论文被引超10万次！普林斯顿教授刘壮开源10年顶会写作心得</a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.qbitai.com/2026/12/518015.html" target="_blank" rel="noopener">从世界预测到自主进化，优必选 Thinker-RSI 构建机器人持续学习与自我进化新范式</a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.36kr.com/p/4120219809927173" target="_blank" rel="noopener">安娜档案馆落幕了，它曾是所有大模型的书库</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4120028047153027" target="_blank" rel="noopener">DeepSeek为什么缓存保留72小时？梁文锋：打工人也要过周末</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4118974742730371" target="_blank" rel="noopener">连盲人都能跟着画眼影了，GPT-Live-1.2 到底强在哪？</a><span class="source-catalog-name">36氪</span></li><li><a href="https://www.36kr.com/p/4119515991971713" target="_blank" rel="noopener">Seedance 2.6更强了，但HappyWan更香？</a><span class="source-catalog-name">36氪</span></li></ul><h3 class="source-catalog-heading">话语场 · 2 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://q.cxspace.com/talks/source-656c20e538ae57c8/" target="_blank" rel="noopener">Nick Srnicek 谈：美国拼前沿能力，中国更看重把技术用进经济<span class="source-catalog-original">&quot;Silicon Empires&quot;: U.S.-China AI Race, Tech Billionaires &amp; the G20 Summit at Trump&#x27;s Miami Resort</span></a><span class="source-catalog-name">AI 话语场</span></li><li><a href="https://q.cxspace.com/talks/source-792efe5a7cc8172c/" target="_blank" rel="noopener">Alex Shaw 谈：让一个智能体去钻评分的空子，再让另一个查它的操作记录<span class="source-catalog-original">How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest</span></a><span class="source-catalog-name">AI 话语场</span></li></ul><h3 class="source-catalog-heading">开源项目与版本更新 · 1 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://atomgit.com/openpangu/openPangu-op" target="_blank" rel="noopener">华为盘古开源昇腾算子库：三个主流算子重写后，在 Atlas A3 上提速 2 到 3.5 倍<span class="source-catalog-original">openPangu-op</span></a><span class="source-catalog-name">AtomGit</span></li></ul></div></details>
+
+</main>
+
+<nav class="issue-nav issue-nav-bottom" aria-label="日报导航" data-nav="bottom"><a href="ai-daily-digest-2026-12-20.html">上一期 · 12-20</a><span class="spacer"></span><a href="index.html">全部日报 →</a></nav>
+
+</body>
+</html>
