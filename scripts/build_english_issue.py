@@ -82,10 +82,13 @@ def build(date):
         ('featured', '📰', 'Top Stories', f'{len(groups["featured"])} stories'
          + (f' + {len(groups["briefs"])} briefs' if groups['briefs'] else '')),
         ('insight', '🔍', 'Industry Insights', 'Editorial analysis' if issue.get('archive_backfill') else 'Conversation Spotlight'),
-        ('papers', '📄', 'Research Briefs', f'{len(groups["papers"])} paper' + ('s' if len(groups['papers']) != 1 else '')),
+        ('papers', '📄', 'Related Research' if date >= renderer.RELATED_RESEARCH_FROM else 'Research Briefs', f'{len(groups["papers"])} paper' + ('s' if len(groups['papers']) != 1 else '')),
         ('opensource', '⭐', 'Open Source Spotlight', f'{len(groups["opensource"])} project' + ('s' if len(groups['opensource']) != 1 else '')),
     ]
     for key, icon, label, tag in labels:
+        if (key == 'papers' and date >= renderer.RELATED_RESEARCH_FROM
+                and not any(i['section'] in ('papers', 'paper_briefs', 'papers_context') for i in items)):
+            continue
         block = (f'<section class="section" id="{key}"><div class="section-header">'
                  f'<span class="icon" aria-hidden="true">{icon}</span><h2>{label}</h2>'
                  f'<span class="tag">{tag}</span></div>')
@@ -145,7 +148,7 @@ def build(date):
                               catalog_html)
         catalog_html = catalog_html.replace('>资讯源 ', '>Sources &amp; discoveries ').replace(' 条</span>', ' links</span>')
         catalog_html = catalog_html.replace('aria-label="资讯标题与来源"', 'aria-label="Original titles and sources"')
-        for zh_label, en_label in zip(renderer.CATALOG_LABELS, ('News', 'Concourse', 'Papers', 'Open source and releases')):
+        for zh_label, en_label in zip(renderer.catalog_labels(date), ('News', 'Concourse', 'Papers', 'Open source and releases')):
             catalog_html = catalog_html.replace('<h3 class="source-catalog-heading">' + zh_label,
                                                 '<h3 class="source-catalog-heading">' + en_label)
         catalog_html = re.sub(r'(<h3 class="source-catalog-heading">.*? · \d+) 条</h3>', r'\1 links</h3>', catalog_html)

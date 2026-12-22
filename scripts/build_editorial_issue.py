@@ -40,6 +40,8 @@ def source(item):
 
 # From this issue on, link-only lines get readable labels and topics must be short tags.
 TIDY_LINKS_FROM = '2026-11-10'
+# 2026-12-22 用户确认：自此刊期起「论文速递」改为「相关研究」，没有合适文献时不出这个栏目；旧刊保持原名。
+RELATED_RESEARCH_FROM = '2026-12-23'
 TOPIC_MAX_CHARS = 8
 LINK_HOSTS = {'artificialanalysis.ai': 'Artificial Analysis', 'oag.ca.gov': '加州司法部长办公室', 'doj.state.or.us': '俄勒冈州司法厅',
               'governor.ny.gov': '纽约州州长办公室', 'x.com': 'X',
@@ -205,7 +207,12 @@ def catalog_entries_for_display(entries, issue, content):
     return sorted(visible, key=order)
 
 
-CATALOG_LABELS = ('新闻资讯', '话语场', '论文速递', '开源项目与版本更新')
+def research_section_name(date):
+    return '相关研究' if date >= RELATED_RESEARCH_FROM else '论文速递'
+
+
+def catalog_labels(date):
+    return ('新闻资讯', '话语场', '论文' if date >= RELATED_RESEARCH_FROM else '论文速递', '开源项目与版本更新')
 
 
 def source_catalog_rows(issue, content):
@@ -264,7 +271,7 @@ def render_source_catalog(issue, content):
         if not entries:
             continue
         if grouped:
-            blocks.append('<h3 class="source-catalog-heading">' + CATALOG_LABELS[group]
+            blocks.append('<h3 class="source-catalog-heading">' + catalog_labels(issue['date'])[group]
                           + ' · ' + str(len(entries)) + ' 条</h3>')
         blocks.append('<ul class="source-catalog-list" aria-label="资讯标题与来源">')
         for row in entries:
@@ -290,7 +297,7 @@ def render_source_catalog_markdown(issue, content):
              '展示条目：' + str(len(rows)) + '。与当期网页共用筛选、分类和排序；每类正文采用项在前，其余按发布时间倒序。', '',
              '本清单含未读全文的候选，收录或标题翻译不表示完成核验。跨日汇总应读取结构化数据并按规范原文链接或论文 ID 去重。', '',
              '结构化数据：[' + issue['source_catalog_path'] + '](../../../' + issue['source_catalog_path'] + ')。', '']
-    for group, label in enumerate(CATALOG_LABELS):
+    for group, label in enumerate(catalog_labels(issue['date'])):
         entries = [r for r in rows if r['kind'] == group]
         if not entries:
             continue
@@ -340,9 +347,11 @@ def build(date):
     sections = []
     labels = [('featured', '📰', '每日精选', f'{len(groups["featured"])} 条核心资讯'),
               ('insight', '🔍', '行业洞见', '深度分析'),
-              ('papers', '📄', '论文速递', f'{len(groups["papers"])} 篇论文'),
+              ('papers', '📄', research_section_name(date), f'{len(groups["papers"])} 篇论文'),
               ('opensource', '⭐', '开源解读', f'{len(groups["opensource"])} 个仓库')]
     for key, icon, name, tag in labels:
+        if key == 'papers' and date >= RELATED_RESEARCH_FROM and not groups['papers']:
+            continue
         block = (f'<div class="section" id="{key}"><div class="section-header">'
                  f'<span class="icon">{icon}</span><h2>{name}</h2><span class="tag">{tag}</span></div>')
         if key == 'featured':

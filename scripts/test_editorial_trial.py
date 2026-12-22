@@ -97,6 +97,14 @@ class EditorialTrialTests(unittest.TestCase):
         self.assertNotIn('校', rules)
         self.assertNotIn('学校', rules)
 
+    def test_related_research_name_starts_on_2026_12_23(self):
+        self.assertEqual(builder.research_section_name('2026-12-22'), '论文速递')
+        self.assertEqual(builder.research_section_name('2026-12-23'), '相关研究')
+        self.assertEqual(builder.catalog_labels('2026-12-22')[2], '论文速递')
+        self.assertEqual(builder.catalog_labels('2026-12-23')[2], '论文')
+        import check_page
+        self.assertEqual(check_page.RELATED_RESEARCH_FROM, builder.RELATED_RESEARCH_FROM)
+
     def test_catalog_markdown_and_html_share_groups_adoption_and_safe_titles(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

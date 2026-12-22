@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGE_RE = re.compile(r'^ai-daily-digest-(\d{4}-\d{2}-\d{2})\.html$')
 SECTIONS = ['每日精选', '行业洞见', '论文速递', '开源解读']
+RELATED_RESEARCH_FROM = '2026-12-23'  # 与 build_editorial_issue.py 一致
 
 
 def check_issue(path, lang='zh-CN'):
@@ -87,6 +88,17 @@ def check_issue(path, lang='zh-CN'):
         bad.append(f'标题要带日期和当期主线，现在是：{title.group(1) if title else ""}')
 
     names = ['Top Stories', 'Industry Insights', 'Research Briefs', 'Open Source Spotlight'] if lang == 'en' else (['每日精选','行业观察','论文速递','开源解读'] if editorial else SECTIONS)
+    if date >= RELATED_RESEARCH_FROM:
+        # 自 12-23 起栏目叫「相关研究」；没有合适文献的一期不出这个栏目，也不能留空标题。
+        old, new = ('Research Briefs', 'Related Research') if lang == 'en' else ('论文速递', '相关研究')
+        count = re.search(r'<span class="num">(\d+)</span>(?:篇论文|papers?)', t)
+        names = [new if n == old else n for n in names]
+        if count and count.group(1) == '0':
+            names.remove(new)
+            if f'<h2>{new}</h2>' in t:
+                bad.append(f'本期没有论文，不应出现空的「{new}」板块')
+        if f'<h2>{old}</h2>' in t:
+            bad.append(f'「{old}」已改名为「{new}」')
     for name in names:
         if f'<h2>{name}</h2>' not in t:
             bad.append(f'少了「{name}」板块')
