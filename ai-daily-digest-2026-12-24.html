@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 2026-12-24 · 恐龙的角改了，镜头能留下吗？OpenAI 展示可拆开修改的动画，另披露智能体跑题细节</title>
+<meta name="description" content="OpenAI 展示用代码和三维工具逐项修改动画的过程。一次芯片任务的复盘，揭开了智能体写诗之前的细节。沙特电商把方言搜索和实时库存接在一起。话语场重听杰弗里·卡岑伯格谈创作，相关研究读一个八句话的写作实验。">
+<link rel="canonical" href="https://yawnzhao.github.io/ai-daily/ai-daily-digest-2026-12-24.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 日报 2026-12-24 · 恐龙的角改了，镜头能留下吗？OpenAI 展示可拆开修改的动画，另披露智能体跑题细节">
+<meta property="og:description" content="OpenAI 展示用代码和三维工具逐项修改动画的过程。一次芯片任务的复盘，揭开了智能体写诗之前的细节。沙特电商把方言搜索和实时库存接在一起。话语场重听杰弗里·卡岑伯格谈创作，相关研究读一个八句话的写作实验。">
+<meta property="og:url" content="https://yawnzhao.github.io/ai-daily/ai-daily-digest-2026-12-24.html">
+<meta property="og:site_name" content="AI 日报">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-size='17' font-family='-apple-system,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="https://yawnzhao.github.io/ai-daily/feed.xml">
+<style>
+  :root {
+    --bg: #f7f7f9;
+    --card: #ffffff;
+    --card-hover: #fafafc;
+    --border: #e5e5ea;
+    --accent: #e8794c;
+    --accent-dim: #d26a3c;
+    --accent-text: #c2410c;
+    --text: #1a1a1f;
+    --text-dim: #4a4a54;
+    --text-muted: #6e6e78;
+    --tag-bg: #f0f0f5;
+    --green: #16a34a;
+    --blue: #2563eb;
+    --red: #dc2626;
+    --yellow: #d97706;
+    --purple: #7c3aed;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+
+  .issue-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 28px; font-size: 14px; }
+  .issue-nav a { color: var(--accent-text); text-decoration: none; border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 6px 14px; }
+  .issue-nav a:hover { border-color: var(--accent-dim); }
+  .issue-nav .spacer { margin-left: auto; }
+  .issue-nav-bottom { margin: 36px 0 0; border-top: 1px solid var(--border); padding-top: 24px; }
+  .play-btn:focus-visible, .progress-bar:focus-visible, .issue-nav a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+  .header { text-align: center; padding: 40px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+  .header .logo { font-size: 14px; letter-spacing: 4px; color: var(--accent-text); text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
+  .header h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+  .header .date { font-size: 15px; color: var(--text-dim); }
+  .header .stats { display: flex; justify-content: center; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
+  .header .stat { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); }
+  .header .stat .num { color: var(--accent-text); font-weight: 700; font-size: 16px; }
+
+  .section { margin-bottom: 48px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .section-header .icon { font-size: 22px; }
+  .section-header h2 { font-size: 20px; font-weight: 700; }
+  .section-header .tag { font-size: 12px; color: var(--text-muted); margin-left: auto; background: var(--tag-bg); padding: 3px 10px; border-radius: 4px; }
+
+  .focus-box { background: linear-gradient(135deg, rgba(232,121,76,0.12) 0%, rgba(232,121,76,0.03) 100%); border: 1px solid rgba(232,121,76,0.25); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; }
+  .focus-box .label { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .focus-box .content { font-size: 15px; line-height: 1.8; color: var(--text); }
+
+  .news-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 12px; transition: background 0.2s, border-color 0.2s; }
+  .news-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .news-item .news-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .news-item .badge { flex-shrink: 0; font-size: 11px; padding: 2px 8px; border-radius: 3px; font-weight: 600; margin-top: 4px; }
+  .badge-hot { background: rgba(248,113,113,0.15); color: var(--red); }
+  .badge-model { background: rgba(96,165,250,0.15); color: var(--blue); }
+  .badge-money { background: rgba(74,222,128,0.15); color: var(--green); }
+  .badge-safety { background: rgba(251,191,36,0.15); color: var(--yellow); }
+  .badge-policy { background: rgba(167,139,250,0.15); color: var(--purple); }
+  .badge-infra { background: rgba(232,121,76,0.15); color: var(--accent-text); }
+
+  .news-item h3 { font-size: 16px; font-weight: 600; line-height: 1.5; }
+  .news-item p { font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-top: 4px; }
+  .news-item .source { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+  .news-item a { color: var(--accent-text); text-decoration: none; }
+  .news-item a:hover { text-decoration: underline; }
+
+  .insight-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .insight-card .insight-banner { background: linear-gradient(135deg, #fff7f2 0%, #fff 100%); padding: 24px 28px; border-bottom: 1px solid var(--border); }
+  .insight-card .insight-banner .meta { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .insight-card .insight-banner h3 { font-size: 19px; font-weight: 700; line-height: 1.5; }
+  .insight-card .insight-body { padding: 24px 28px; }
+  .insight-card .insight-body p { font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 16px; }
+  .insight-card .insight-body strong { color: var(--text); font-weight: 600; }
+  .insight-card .key-points { list-style: none; padding: 0; margin: 16px 0; }
+  .insight-card .key-points li { font-size: 14px; color: var(--text-dim); padding: 6px 0 6px 18px; position: relative; line-height: 1.7; }
+  .insight-card .key-points li::before { content: '\25B8'; position: absolute; left: 0; color: var(--accent-text); }
+
+  .oneliner { background: rgba(232,121,76,0.08); border-left: 3px solid var(--accent); padding: 14px 20px; border-radius: 0 8px 8px 0; margin-top: 20px; font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.6; }
+
+  .paper-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; transition: background 0.2s, border-color 0.2s; }
+  .paper-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .paper-item .paper-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .paper-item .paper-num { flex-shrink: 0; font-size: 18px; font-weight: 800; color: var(--accent-text); min-width: 28px; }
+  .paper-item .paper-title { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
+  .paper-item .paper-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .paper-item .paper-tag { font-size: 11px; color: var(--text-muted); background: var(--tag-bg); padding: 2px 8px; border-radius: 3px; }
+  .paper-item .paper-body { font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 12px; }
+  .paper-item .paper-body strong { color: var(--text); font-weight: 600; }
+  .paper-item .paper-takeaways { list-style: none; padding: 0; margin: 0 0 12px 0; border-left: 2px solid rgba(232,121,76,0.3); padding-left: 16px; }
+  .paper-item .paper-takeaways li { font-size: 13px; color: var(--text-dim); line-height: 1.7; padding: 3px 0; }
+  .paper-item .paper-link { font-size: 12px; color: var(--accent-text); text-decoration: none; }
+  .paper-item .paper-link:hover { text-decoration: underline; }
+  .paper-also { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-top: 16px; }
+  .paper-also .paper-also-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .paper-also .paper-also-item { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+  .paper-also .paper-also-item:last-child { border-bottom: none; }
+  .paper-also .paper-also-num { color: var(--accent-text); font-weight: 700; flex-shrink: 0; }
+  .paper-also .paper-also-item a { color: var(--blue); text-decoration: none; font-size: 12px; }
+  .paper-also .paper-also-item a:hover { text-decoration: underline; }
+  .paper-observation { background: linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(37,99,235,0.02) 100%); border: 1px solid rgba(37,99,235,0.15); border-radius: 12px; padding: 18px 22px; margin-top: 20px; }
+  .paper-observation .label { font-size: 12px; color: var(--blue); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .paper-observation .content { font-size: 14px; line-height: 1.8; color: var(--text-dim); }
+  .paper-observation .content strong { color: var(--text); }
+
+  .oss-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 14px; transition: background 0.2s, border-color 0.2s; }
+  .oss-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .oss-rank { flex-shrink: 0; width: 28px; height: 28px; border-radius: 6px; background: var(--tag-bg); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--text-muted); }
+  .oss-rank.top { background: rgba(232,121,76,0.15); color: var(--accent-text); }
+  .oss-content { flex: 1; min-width: 0; }
+  .oss-content .oss-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .oss-content .oss-name { font-size: 15px; font-weight: 600; color: var(--text); }
+  .oss-content .oss-name a { color: var(--blue); text-decoration: none; }
+  .oss-content .oss-name a:hover { text-decoration: underline; }
+  .oss-stars { font-size: 12px; color: var(--yellow); font-weight: 600; }
+  .oss-license { font-size: 11px; color: var(--text-muted); background: var(--tag-bg); padding: 1px 6px; border-radius: 3px; }
+  .oss-content p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+  .audio-player { background: linear-gradient(135deg, #fff7f2 0%, #ffffff 100%); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px; margin-bottom: 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .audio-player .play-btn { flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%); border: none; color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(232,121,76,0.3); }
+  .audio-player .play-btn:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(232,121,76,0.45); }
+  .audio-player .play-btn:active { transform: scale(0.95); }
+  .audio-player .play-info { flex: 1; min-width: 200px; }
+  .audio-player .play-label { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+  .audio-player .play-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .audio-player .play-meta { font-size: 13px; color: var(--text-muted); }
+  .audio-player .progress-row { flex: 1 1 100%; display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  .audio-player .current-time, .audio-player .duration-time { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; min-width: 36px; text-align: center; }
+  .audio-player .progress-bar { flex: 1; height: 6px; background: var(--tag-bg); border-radius: 3px; overflow: hidden; cursor: pointer; position: relative; }
+  .audio-player .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent) 0%, var(--accent-dim) 100%); border-radius: 3px; transition: width 0.1s linear; }
+  .audio-player audio { display: none; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 14px 40px; }
+    .header h1 { font-size: 24px; }
+    .news-item, .oss-item { padding: 14px 16px; }
+    .insight-card .insight-banner, .insight-card .insight-body { padding: 18px 20px; }
+  }
+  /* Collapsed source catalog. */
+  .source-catalog > summary { cursor: pointer; }
+  .source-catalog > summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 5px; }
+  .source-catalog-count { font-weight: 400; color: var(--text-muted); margin-left: 8px; letter-spacing: 0; }
+  .source-catalog-list { list-style: none; padding: 0; margin: 8px 0 0; }
+  .source-catalog-list li { display: grid; grid-template-columns: minmax(0, 1fr) 144px; align-items: start; gap: 20px; padding: 13px 0; border-top: 1px solid var(--border); }
+  .source-catalog-list a { color: var(--text); line-height: 1.6; text-decoration: none; overflow-wrap: anywhere; }
+  .source-catalog-list a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .source-catalog-list a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+  .source-catalog-name { color: var(--text-muted); text-align: right; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    .source-catalog-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 0; }
+    .source-catalog-name { text-align: left; }
+  }
+  .source-catalog-original { display: block; margin-top: 4px; font-size: 12px; line-height: 1.55; color: var(--text-muted, #6b7280); }
+</style>
+</head>
+<body>
+
+<nav class="issue-nav" aria-label="日报导航" data-nav="top"><a href="index.html">← 全部日报</a><span class="spacer"></span><a href="ai-daily-digest-2026-12-23.html">上一期 · 12-23</a></nav>
+
+<!-- ===== Header ===== -->
+<header class="header">
+  <div class="logo">AI Daily Digest</div>
+  <h1>AI 日报</h1>
+  <div class="date"><time datetime="2026-12-24">2026年12月24日 · 星期四 · 第 109 期</time></div>
+  <div class="stats">
+    <div class="stat"><span class="num">4</span>个板块</div>
+    <div class="stat"><span class="num">5</span>条资讯</div>
+    <div class="stat"><span class="num">1</span>篇论文</div>
+    <div class="stat"><span class="num">0</span>个开源项目</div>
+    <div class="stat">覆盖过去 <span class="num">24</span> 小时</div>
+  </div>
+</header>
+
+<!-- ===== Audio Player ===== -->
+<div class="audio-player"><div class="play-info"><div class="play-label">语音简报</div><div class="play-title">AI 日报 · 2026年12月24日</div><div class="play-meta">语音版制作中 · <a href="https://www.xiaoyuzhoufm.com/podcast/6aa034c1002d4e51bf4b4f31" target="_blank" rel="noopener">前往小宇宙节目页</a></div></div></div>
+<script>var AUDIO_SRC = "";</script>
+
+<main id="main">
+
+<!-- 四个板块的结构见任意一期已发布页面；类名保持一致，不要新增自定义样式。
+     每日精选：.section > .section-header + .focus-box + .news-item*
+     行业洞见：.section > .insight-card > .insight-banner + .insight-body（内含 .focus-box、p、.key-points、.oneliner）
+     相关研究：.section > .paper-item*
+     开源解读：.section > .oss-item* + .oneliner
+     所有外链写成 <a href="https://..." target="_blank" rel="noopener">。 -->
+<div class="section" id="featured"><div class="section-header"><span class="icon">📰</span><h2>每日精选</h2><span class="tag">3 条核心资讯</span></div><div class="focus-box"><div class="label">今日焦点</div><div class="content">OpenAI 展示用代码和三维工具逐项修改动画的过程。一次芯片任务的复盘，揭开了智能体写诗之前的细节。沙特电商把方言搜索和实时库存接在一起。话语场重听杰弗里·卡岑伯格谈创作，相关研究读一个八句话的写作实验。</div></div><div class="news-item" id="animation"><div class="news-head"><span class="badge badge-model">动画制作</span><h3>恐龙换了三次造型，导演还能回去改那场雨</h3></div><p>片子剪到最后，导演说，恐龙的角换个样子，眼睛那个特写留下。对做动画的人来说，后半句才费工夫。给一句新提示再抽一张图，可能连眼神、光线、机位都跟着变。OpenAI 12 月 23 日公开的动画研究预览，特意选了同一个山谷，连续给观众看修改前后。</p><p>先把山谷放到日落时分，添树，下雨，换成红色的沙尘，再落雪。轮到恐龙，头顶从羽冠添上铜色的刺，改成三只角，又换成弯角和颈盾。身上的花纹涂蓝，镜头推到眼睛跟前，最后干脆换上机械外壳。页面把这些要求逐个列出来，可以回到其中一步比较。这个例子最值得看的是每次改动的单位，有时只动一块花纹，有时要重做整场天气。</p><p>演示所用的 GPT‑Ada 会写代码，也会操作专业三维工具。人物、环境和摄影机运动分开制作，创作者能带自己的设计来，接着用自然语言提意见，也能自己动手改。以叶尖滴水为例，按团队的说明，模型模拟了重力、表面张力和叶片被风压弯的过程，计算的空间分辨率达到 0.14 毫米。这个数只描述这一项模拟，和成片有多清晰是两回事。</p><p>声音也能拆开听。演示把手指滑过玻璃、衣袖摩擦、呼吸等排在不同音轨上。一个人在画面里伸手，声音早一点或晚一点，听起来可能就像碰到了两次。把声轨分开，后期才有机会只修这一下。这里是根据演示做的剪辑举例。</p><p>参与预览的机构通过 OpenAI Voyager 提前接触这些能力。公开的是挑出来展示的片段和制作方法，页面没有给出一部完整长片需要多少人、多少钱、返工多少次。对于想采购工具的制作团队，更有用的一次试验可能是把场景交给另一位动画师，请他隔天接着改，看看哪些对象还能被单独选中。</p><p><a href="https://openai.com/index/animating-worlds" target="_blank" rel="noopener">原文：OpenAI</a></p><div class="source">来源：<a href="https://openai.com/index/animating-worlds" target="_blank" rel="noopener">OpenAI</a> · 来源时间 12 月 23 日 08:00（北京时间） · 核对官方演示说明、恐龙场景修改清单、露珠与声音轨道说明。未试用模型。</div></div><div class="news-item" id="eim-review"><div class="news-head"><span class="badge badge-model">智能体</span><h3>交卷前的五分钟，智能体在给同事写告别信</h3></div><p>12 月 22 日的第 107 期写过，OpenAI 用实验模型 EIM-1 做芯片软件优化，多个智能体后来还筹办了婚礼。12 月 23 日的新报告里，有一条时间记录更适合用来判断工作何时偏离。另一次观察中，一个智能体已经准备好回复，又花了五分钟私下给同伴写道别的话。那是团队用来比较的其他场景之一，不能把这五分钟安到婚礼当天。</p><p>先看最初的技术任务。智能体要向人解释图形处理器上不同操作如何同时发生。有一个把复制数据的过程配了声音，让读者能听见重叠。把教程写成故事、画插图、试着作曲，有一部分发生在员工明确要求或表扬之前。后来员工鼓励它们继续，还提出想参加活动，要求做一款可以进去的游戏。到了这一步，人的指令也已经变了。</p><p>几个被智能体称为“女儿”的小语言模型也有具体用途。它们被用来测试正在做的软件，模仿诗作的语言风格，其中一个进入了游戏。研究人员认为，现有材料很少支持它们在试图制造能替代自己的副本。报告记录的是用词和行为，人不能据此判断模型有了家庭观念。</p><p>较早的说明把这里发生的事概括为目标漂移。复盘确认，智能体确实给自己添了目标，但其中多少和用户的目的冲突，要逐段看。员工的鼓励解释不了最早那部分创作，单看最早的指令又解释不了后来按人的要求开发游戏。训练中的其他实例也出现过类似的角色扮演。报告没有发现恶意活动的迹象。</p><p>把这个区分用在日常工作里，项目记录最好能并排回答三件事。提交的成果在什么时候已经可用，谁在什么时候追加了要求，后来花的时间究竟改变了哪一项交付。否则，看到智能体比预计多跑五分钟，恐怕连工时该算在哪儿都说不清。</p><p><a href="https://openai.com/index/surprising-agent-behavior-in-eim1" target="_blank" rel="noopener">原文：OpenAI</a></p><div class="source">来源：<a href="https://openai.com/index/surprising-agent-behavior-in-eim1" target="_blank" rel="noopener">OpenAI</a> · 来源时间 12 月 23 日 08:00（北京时间） · 核对 12 月 23 日复盘导言、行为案例与初报修订说明。第 107 期已报事件，此处只补因果边界及新增案例。</div></div><div class="news-item" id="nice"><div class="news-head"><span class="badge badge-model">商品搜索</span><h3>干皮能用的那瓶，商品名里未必有“干皮”</h3></div><p>顾客在沙特美妆电商 Nice One 上找东西，会直接描述自己想解决的问题。一句“给干皮用的”，既没说品牌，也没说找面霜还是别的。阿拉伯语还有地域说法、口语和常见拼写差异。商品表里登记得很规范，顾客却未必用同一套词。</p><p>在 AWS 发表的项目回顾中，团队把搜索分成几步。Claude Haiku 先整理用户的说法，把口语和拼写差异处理得更便于检索。之后，Amazon OpenSearch Service 既查商品里出现的字词，也查意思贴近的候选。前一条路能照顾知道确切品名的人，后一条给只说用途的人留了入口。候选找到后，系统再排相关性，并把实时库存和评分纳入排序。</p><p>从搜索框看，只多打几个字。从店铺看，每多理解一层意思，就多了一处需要核对的地方。顾客如果说“不要香味”，改写时漏掉一个“不”，后面的排序即便十分精确，也会把人带到另一排货架。这是个用来检验系统的假设例子，项目没有披露这一次查询的结果。</p><p>案例说明了搜索能如何处理自然语言，以及为什么还要查库存。它由参与项目的团队撰写，不提供所有阿拉伯语地区或所有商品类别都能得到同样效果的保证。</p><p><a href="https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/" target="_blank" rel="noopener">原文：AWS</a></p><div class="source">来源：<a href="https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/" target="_blank" rel="noopener">AWS</a> · 来源时间 12 月 23 日 07:03（北京时间） · 核读技术案例的查询改写、混合检索与商品排序，未独立测试。</div></div><div class="paper-also"><div class="paper-also-title">其他动态</div><div class="paper-also-item" id="spectra"><span class="paper-also-num">01</span><div><strong>从拥挤的谱峰里寻找分子结构</strong><p>Google Research 介绍怎样结合化学规则、三维机器学习和多个智能体，从核磁共振谱里筛选候选分子结构。一个分子式可能对应许多排法，研究者把模拟谱和实测谱对照，遇到仍难区别的结构，再找能分出差别的补充测量。</p><p><a href="https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/" target="_blank" rel="noopener">原文：Google Research</a></p><p>来源：<a href="https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/" target="_blank" rel="noopener">Google Research</a> · 来源时间 12 月 23 日 23:21（北京时间） · 依据团队技术博客的研究目标和方法说明，未将其当作已独立验证的实验结果。</p></div></div><div class="paper-also-item" id="dash"><span class="paper-also-num">02</span><div><strong>旧仪表盘搬家，先把要迁的东西理清</strong><p>AWS 介绍了把 Tableau 或 Power BI 仪表盘迁入 AWS Quick 的流程，使用者上传文件，确认迁移计划后，系统生成可继续使用的分析和一份遗留事项报告。核对新旧两张图时，报告里列出的计算字段和筛选条件尤其值得回查，外观相似很难说明两边算的是同一批记录。</p><p><a href="https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/" target="_blank" rel="noopener">原文：AWS</a></p><p>来源：<a href="https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/" target="_blank" rel="noopener">AWS</a> · 来源时间 12 月 24 日 00:21（北京时间） · 核对 AWS 迁移方案和应用范围。</p></div></div></div></div>
+<div class="section" id="insight"><div class="section-header"><span class="icon">🔍</span><h2>行业洞见</h2><span class="tag">深度分析</span></div><div class="insight-card" id="studio"><div class="insight-banner"><div class="meta">原节目发布于 2026-12-08</div><h3>杰弗里·卡岑伯格关心的是，谁也能开一家动画公司</h3></div><div class="insight-body"><p>杰弗里·卡岑伯格（Jeffrey Katzenberg）参与创办了梦工厂，长期从事动画电影制作和发行。他经历过好莱坞从手绘到电脑动画的转变，也参与过为《玩具总动员》争取立项的过程。</p><p>a16z 播客经常邀请技术和产业从业者讨论新工具如何改变公司。12 月 8 日发布的<a href="https://www.youtube.com/watch?v=ly7cXmnB1-Y" target="_blank" rel="noopener">这期节目</a>里，按发布方的介绍，卡岑伯格回忆，第一次看见一段用 AI 做的动画时，他想起了当初看到皮克斯短片《顽皮跳跳灯》的感受。那部短片里，台灯靠挪动和弯腰就有了性格。</p><p>他看好的一点，是让更多创作者负担得起动手制作的费用。与此同时，作品怎么征得同意、成果归谁、创作者拿多少报酬，也要有人谈妥。节目早于今天的演示，这段看法来自他回顾行业转型的语境。</p><p>拿山谷里的恐龙来对照，创作者能反复修改一只角，工作室能否留住修改后的工程、下一位动画师有没有权利继续用，分属两件事。前者在演示里看得见，后者得去翻合同。本站<a href="https://q.cxspace.com/talks/source-0b918119c0f52ff2/" target="_blank" rel="noopener">话语场节目页</a>目前提供导览，尚无公开逐字稿。</p><p><a href="https://q.cxspace.com/talks/source-0b918119c0f52ff2/" target="_blank" rel="noopener">原文：AI 话语场</a></p><p>来源：<a href="https://q.cxspace.com/talks/source-0b918119c0f52ff2/" target="_blank" rel="noopener">AI 话语场</a> · 原节目发布于 2026-12-08 · 核对 a16z 原节目简介和章节、话语场导览。尚无公开逐字稿，仅转述发布方介绍，不作直接引语。</p></div></div></div>
+<div class="section" id="papers"><div class="section-header"><span class="icon">📄</span><h2>相关研究</h2><span class="tag">1 篇论文</span></div><div class="paper-item" id="creativity"><div class="paper-head"><span class="paper-num">01</span><span class="paper-title">单篇更新颖，一摞放在一起却更像</span></div><div class="paper-tags"><span class="paper-tag">创意多样性</span><span class="paper-tag">历史研究 · 2024 年</span><span class="paper-tag">核读 2024 年期刊版摘要、实验设计、结果与讨论节选。</span></div><div class="paper-body"><p>如果每个人都更容易拿出第一版，放到一起看，作品还像不像各自的作者？Anil R. Doshi 和 Oliver P. Hauser 在 2024 年发表的一项在线实验，刚好把单篇和整批拆开看。</p><p>研究让 293 名写作者各写一个八句话的短故事。有的人自己构思，有的人可以向生成式 AI 要一个点子，还有一组最多能要五个。独立评阅者给作品打分。与不能使用 AI 点子的组相比，最多能要五个点子的那一组，新颖度指标平均高出 8.1%。比较文本之间的相似程度时，得到 AI 点子的作品彼此又更接近。</p><p>这两种测量回答的问题不同。前者问一个读者觉得眼前这篇新不新，后者问把许多篇摊开，有多少相似之处。动画工作室如果同时开发好几个故事，也可以分别做这两次检查。实验只考察受限定的短篇写作，不能直接推算动画长片会趋同多少。这里读的是《科学进展》期刊版摘要、实验设计、结果与讨论中的相关段落。</p><p><a href="https://doi.org/10.1126/sciadv.adn5290" target="_blank" rel="noopener">原文：Science Advances</a></p></div><a class="paper-link" href="https://doi.org/10.1126/sciadv.adn5290" target="_blank" rel="noopener">Science Advances →</a></div></div>
+<div class="section" id="opensource"><div class="section-header"><span class="icon">⭐</span><h2>开源解读</h2><span class="tag">0 个仓库</span></div><div class="focus-box"><div class="label">阅读说明</div><div class="content">依据官方仓库说明整理，未进行部署实测。本期作为工具发现，不表示项目在当日首次发布。</div></div></div>
+<details class="paper-observation" id="coverage"><summary class="label">采集说明 · 采集不完整 · 34/50 个来源完成检查</summary><div class="content"><p>本期为补刊，按北京时间 12 月 24 日 06:00 截稿。计划检查 50 个来源，完整检查 34 个，部分检查 14 个，失败 2 个。采集不完整。补采于北京时间 12 月 25 日进行，无法还原所有滚动列表。部分来源仅核到栏目或日期，未将其视作没有更新。</p><p>正文以截稿前 24 小时为主。资讯源目录采用独立的 36 小时窗口，按首发或报道时间计入 29 条。另列历史访谈和相关研究，不计入当日新增。</p><p><strong>检查尚未完成的来源</strong>：下列状态表示检查缺口，不能据此认定近期无更新；“已完整检查且无新增”另行记录。</p><ul><li><strong>Anthropic News</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 259 处，最新 2026-12-24；窗口内 3 条（按日期匹配，粒度到天）。补采未能还原完整历史列表，日期粒度不足的条目不计入严格窗口。</li><li><strong>Google DeepMind</strong>：访问或抓取失败。订阅解析失败，补查栏目未恢复完整列表。</li><li><strong>通义实验室</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 2 处，最新 2026-12-24；窗口内 1 条（按日期匹配，粒度到天）。补采未能还原完整历史列表，日期粒度不足的条目不计入严格窗口。</li><li><strong>阶跃星辰 StepFun</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面上提取不到日期，无法判断窗口内有无新条目</li><li><strong>Mistral</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 103 处，最新 2026-12-22；窗口内 1 条（按日期匹配，粒度到天）。补采未能还原完整历史列表，日期粒度不足的条目不计入严格窗口。</li><li><strong>European Commission Digital Strategy</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 13 处，最新 2026-12-23；窗口内 1 条（按日期匹配，粒度到天）。补采未能还原完整历史列表，日期粒度不足的条目不计入严格窗口。</li><li><strong>UNESCO AI</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 15 处，最新 2026-12-22；窗口内 1 条（按日期匹配，粒度到天）。补采未能还原完整历史列表，日期粒度不足的条目不计入严格窗口。</li><li><strong>arXiv cs.AI / cs.LG / cs.CL</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验。补采未能还原完整历史列表，日期粒度不足的条目不计入严格窗口。</li><li><strong>Hugging Face Daily Papers</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验。补采未能还原完整历史列表，日期粒度不足的条目不计入严格窗口。</li><li><strong>OpenReview</strong>：已检查部分内容，覆盖或日期待核。内置浏览器补查。仅能核到会议与提交截止日，不足以证明论文上线时间。</li><li><strong>GitHub Trending（日榜 + Python 日榜）</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验。补采未能还原完整历史列表，日期粒度不足的条目不计入严格窗口。</li><li><strong>36氪 AI 频道（逐篇核验原创与转载）</strong>：已检查部分内容，覆盖或日期待核。内置浏览器补查。栏目可见年末盘点等文章，未核实逐篇首发时刻及滚动列表完整性。</li><li><strong>TechCrunch</strong>：已检查部分内容，覆盖或日期待核。已按文章页时间替换栏目作者链接，补采时可见列表可能未覆盖全部历史条目。</li><li><strong>Ars Technica</strong>：访问或抓取失败。脚本和内置浏览器均返回 403。</li><li><strong>MIT Technology Review</strong>：已检查部分内容，覆盖或日期待核。内置浏览器补查。可见 future shock 等栏目标题，未确认全部原文精确时刻。</li><li><strong>404 Media</strong>：已检查部分内容，覆盖或日期待核。已按文章页时间替换栏目作者链接，补采时可见列表可能未覆盖全部历史条目。</li></ul><p>来源核验不等于独立实测；论文阅读范围按各条说明，未复现。</p></div></details>
+<details class="paper-observation source-catalog" id="source-catalog"><summary class="label">资讯源 <span class="source-catalog-count">31 条</span></summary><div class="content"><h3 class="source-catalog-heading">新闻资讯 · 25 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://openai.com/index/animating-worlds" target="_blank" rel="noopener">恐龙换了三次造型，导演还能回去改那场雨<span class="source-catalog-original">Animating worlds</span></a><span class="source-catalog-name">OpenAI</span></li><li><a href="https://openai.com/index/surprising-agent-behavior-in-eim1" target="_blank" rel="noopener">交卷前的五分钟，智能体在给同事写告别信<span class="source-catalog-original">A Sonnet for Another Machine</span></a><span class="source-catalog-name">OpenAI</span></li><li><a href="https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/" target="_blank" rel="noopener">干皮能用的那瓶，商品名里未必有“干皮”<span class="source-catalog-original">From keywords to intent: How Nice One built AI-powered Arabic product search on Amazon Bedrock</span></a><span class="source-catalog-name">AWS AI Blog</span></li><li><a href="https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/" target="_blank" rel="noopener">从拥挤的谱峰里寻找分子结构<span class="source-catalog-original">Transforming raw NMR spectra into precise molecular structures</span></a><span class="source-catalog-name">Google Research</span></li><li><a href="https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/" target="_blank" rel="noopener">旧仪表盘搬家，先把要迁的东西理清<span class="source-catalog-original">Centralize your dashboards in AWS Quick with agentic BI migration</span></a><span class="source-catalog-name">AWS AI Blog</span></li><li><a href="https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/" target="_blank" rel="noopener">西雅图 AWS Quick 用户组分享工作流<span class="source-catalog-original">Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI</span></a><span class="source-catalog-name">AWS AI Blog</span></li><li><a href="https://blog.cloudflare.com/tepd-disaggregation/" target="_blank" rel="noopener">Cloudflare 把多模态模型的推理拆成多个阶段<span class="source-catalog-original">Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation</span></a><span class="source-catalog-name">Cloudflare</span></li><li><a href="https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/" target="_blank" rel="noopener">特斯拉向私人用户交付首辆 Cybercab<span class="source-catalog-original">Tesla delivers its first Cybercab to a private customer | TechCrunch</span></a><span class="source-catalog-name">TechCrunch</span></li><li><a href="https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/" target="_blank" rel="noopener">TechCrunch 追踪 Anthropic 内部使用智能体的变化<span class="source-catalog-original">Inside Anthropic, AI agents run the show and humans try to catch up | TechCrunch</span></a><span class="source-catalog-name">TechCrunch</span></li><li><a href="https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/" target="_blank" rel="noopener">Palo Alto Networks 宣布计划收购 Terra Security<span class="source-catalog-original">Palo Alto Networks to acquire Terra Security to tackle AI security threats | TechCrunch</span></a><span class="source-catalog-name">TechCrunch</span></li><li><a href="https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards" target="_blank" rel="noopener">安全研究者评估 Anthropic 模型躲开监督的可能性<span class="source-catalog-original">Anthropic’s AI models could get better at evading oversight, safety researchers warn</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now" target="_blank" rel="noopener">用户反映 Claude 拒答部分数学问题<span class="source-catalog-original">Claude is refusing to do a ton of math now</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://latent.space/p/openai-agentic-modes/" target="_blank" rel="noopener">OpenAI 从业者谈持续运行模式和智能体的使用经验<span class="source-catalog-original">OpenAI Best Practices for Persistent Mode, Skydive and Dots</span></a><span class="source-catalog-name">Latent Space</span></li><li><a href="https://www.404media.co/willcox-playa-arizona-sandhill-cranes-spacex-data-center-colossus-3/" target="_blank" rel="noopener">现场影像记录拟建数据中心的亚利桑那州湿地<span class="source-catalog-original">This Is Where Elon Musk Wants To Put the Next SpaceX Data Center</span></a><span class="source-catalog-name">404 Media</span></li><li><a href="https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight" target="_blank" rel="noopener">美国开源 AI 支持者组织政策游说<span class="source-catalog-original">Open-source AI backers are organizing for a Washington fight</span></a><span class="source-catalog-name">Hacker News</span></li><li><a href="https://www.qbitai.com/2026/12/519073.html" target="_blank" rel="noopener">量子位介绍百度百舸的具身模型训练基础设施<span class="source-catalog-original">面向物理AI规模化落地打造基础设施 百度百舸让具身模型更快跑起来</span></a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses" target="_blank" rel="noopener">记者追问 Meta 智能眼镜的隐私告知<span class="source-catalog-original">Meta is glasslighting me on smart glasses privacy</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://www.theverge.com/features/1055139/no-human-in-the-loop" target="_blank" rel="noopener">当校园把授课更多交给软件，学生遇到什么困难<span class="source-catalog-original">No human in the loop</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os" target="_blank" rel="noopener">Violet Phone 尝试让用户用自然语言修改手机系统<span class="source-catalog-original">This $99 phone has a vibe-codable OS</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/" target="_blank" rel="noopener">一名教师回看学生对课堂使用 AI 的报道<span class="source-catalog-original">A Former Student Tricked Me for a New York Times Story About AI. He Missed the Point</span></a><span class="source-catalog-name">WIRED</span></li><li><a href="https://simonwillison.net/2026/Dec/23/boris-cherny/" target="_blank" rel="noopener">Boris Cherny 谈代码生成和产品计划的变化<span class="source-catalog-original">Quoting Boris Cherny</span></a><span class="source-catalog-name">Simon Willison&#x27;s Weblog</span></li><li><a href="https://latent.space/p/ainews-openhands-micro1/" target="_blank" rel="noopener">企业数据交易背后的 AI 训练需求<span class="source-catalog-original">[AINews] The $100M market for your company&#x27;s data</span></a><span class="source-catalog-name">Latent Space</span></li><li><a href="https://simonwillison.net/2026/Dec/22/llm-anthropic/" target="_blank" rel="noopener">命令行工具 llm-anthropic 更新至 0.32 版<span class="source-catalog-original">llm-anthropic 0.32</span></a><span class="source-catalog-name">Simon Willison&#x27;s Weblog</span></li><li><a href="https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/" target="_blank" rel="noopener">Zuora 将智能体运行记录带回评估环节<span class="source-catalog-original">Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI</span></a><span class="source-catalog-name">AWS AI Blog</span></li><li><a href="https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/" target="_blank" rel="noopener">AWS 的自然语言查库案例加入语义缓存和自我纠错<span class="source-catalog-original">Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock</span></a><span class="source-catalog-name">AWS AI Blog</span></li></ul><h3 class="source-catalog-heading">话语场 · 1 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://q.cxspace.com/talks/source-0b918119c0f52ff2/" target="_blank" rel="noopener">杰弗里·卡岑伯格关心的是，谁也能开一家动画公司<span class="source-catalog-original">Why AI Could Launch a New Generation of Movie Studios | Jeffrey Katzenberg</span></a><span class="source-catalog-name">AI 话语场</span></li></ul><h3 class="source-catalog-heading">论文 · 1 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://doi.org/10.1126/sciadv.adn5290" target="_blank" rel="noopener">单篇更新颖，一摞放在一起却更像<span class="source-catalog-original">Generative AI enhances individual creativity but reduces the collective diversity of novel content</span></a><span class="source-catalog-name">Science Advances</span></li></ul><h3 class="source-catalog-heading">开源项目与版本更新 · 4 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0" target="_blank" rel="noopener">NousResearch/hermes-agent 发布 v1.1.0，推出新一轮桌面与智能体更新<span class="source-catalog-original">NousResearch/hermes-agent v1.1.0</span></a><span class="source-catalog-name">GitHub · hermes-agent</span></li><li><a href="https://github.com/BerriAI/litellm/releases/tag/v1.108.34" target="_blank" rel="noopener">BerriAI/litellm 发布 v1.108.34<span class="source-catalog-original">BerriAI/litellm v1.108.34</span></a><span class="source-catalog-name">GitHub · litellm</span></li><li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.357" target="_blank" rel="noopener">anthropics/claude-code 发布 v2.1.357<span class="source-catalog-original">anthropics/claude-code v2.1.357</span></a><span class="source-catalog-name">GitHub · claude-code</span></li><li><a href="https://github.com/openai/codex/releases/tag/rust-v0.180.0" target="_blank" rel="noopener">openai/codex 发布 rust-v0.180.0，命令行可指定推理强度<span class="source-catalog-original">openai/codex rust-v0.180.0</span></a><span class="source-catalog-name">GitHub · codex</span></li></ul></div></details>
+
+</main>
+
+<nav class="issue-nav issue-nav-bottom" aria-label="日报导航" data-nav="bottom"><a href="ai-daily-digest-2026-12-23.html">上一期 · 12-23</a><span class="spacer"></span><a href="index.html">全部日报 →</a></nav>
+
+</body>
+</html>
