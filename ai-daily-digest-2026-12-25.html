@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 2026-12-25 · 车速从 60 调到 65，再调回 60，怎么就没及格？AI 写测试用例，先学会把两道题拆开</title>
+<meta name="description" content="上汽大众把辅助驾驶测试拆成独立步骤。兔子掌机能调动电脑办事，Things 则把云端和本机的权限分开。话语场回看莉迪娅·哈莉演示一次批准的范围，相关研究解释为什么同一个工具也要分功能信任。">
+<link rel="canonical" href="https://yawnzhao.github.io/ai-daily/ai-daily-digest-2026-12-25.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 日报 2026-12-25 · 车速从 60 调到 65，再调回 60，怎么就没及格？AI 写测试用例，先学会把两道题拆开">
+<meta property="og:description" content="上汽大众把辅助驾驶测试拆成独立步骤。兔子掌机能调动电脑办事，Things 则把云端和本机的权限分开。话语场回看莉迪娅·哈莉演示一次批准的范围，相关研究解释为什么同一个工具也要分功能信任。">
+<meta property="og:url" content="https://yawnzhao.github.io/ai-daily/ai-daily-digest-2026-12-25.html">
+<meta property="og:site_name" content="AI 日报">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-size='17' font-family='-apple-system,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="https://yawnzhao.github.io/ai-daily/feed.xml">
+<style>
+  :root {
+    --bg: #f7f7f9;
+    --card: #ffffff;
+    --card-hover: #fafafc;
+    --border: #e5e5ea;
+    --accent: #e8794c;
+    --accent-dim: #d26a3c;
+    --accent-text: #c2410c;
+    --text: #1a1a1f;
+    --text-dim: #4a4a54;
+    --text-muted: #6e6e78;
+    --tag-bg: #f0f0f5;
+    --green: #16a34a;
+    --blue: #2563eb;
+    --red: #dc2626;
+    --yellow: #d97706;
+    --purple: #7c3aed;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+
+  .issue-nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 28px; font-size: 14px; }
+  .issue-nav a { color: var(--accent-text); text-decoration: none; border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 6px 14px; }
+  .issue-nav a:hover { border-color: var(--accent-dim); }
+  .issue-nav .spacer { margin-left: auto; }
+  .issue-nav-bottom { margin: 36px 0 0; border-top: 1px solid var(--border); padding-top: 24px; }
+  .play-btn:focus-visible, .progress-bar:focus-visible, .issue-nav a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+  .header { text-align: center; padding: 40px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+  .header .logo { font-size: 14px; letter-spacing: 4px; color: var(--accent-text); text-transform: uppercase; margin-bottom: 12px; font-weight: 600; }
+  .header h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+  .header .date { font-size: 15px; color: var(--text-dim); }
+  .header .stats { display: flex; justify-content: center; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
+  .header .stat { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); }
+  .header .stat .num { color: var(--accent-text); font-weight: 700; font-size: 16px; }
+
+  .section { margin-bottom: 48px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .section-header .icon { font-size: 22px; }
+  .section-header h2 { font-size: 20px; font-weight: 700; }
+  .section-header .tag { font-size: 12px; color: var(--text-muted); margin-left: auto; background: var(--tag-bg); padding: 3px 10px; border-radius: 4px; }
+
+  .focus-box { background: linear-gradient(135deg, rgba(232,121,76,0.12) 0%, rgba(232,121,76,0.03) 100%); border: 1px solid rgba(232,121,76,0.25); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; }
+  .focus-box .label { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .focus-box .content { font-size: 15px; line-height: 1.8; color: var(--text); }
+
+  .news-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 12px; transition: background 0.2s, border-color 0.2s; }
+  .news-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .news-item .news-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .news-item .badge { flex-shrink: 0; font-size: 11px; padding: 2px 8px; border-radius: 3px; font-weight: 600; margin-top: 4px; }
+  .badge-hot { background: rgba(248,113,113,0.15); color: var(--red); }
+  .badge-model { background: rgba(96,165,250,0.15); color: var(--blue); }
+  .badge-money { background: rgba(74,222,128,0.15); color: var(--green); }
+  .badge-safety { background: rgba(251,191,36,0.15); color: var(--yellow); }
+  .badge-policy { background: rgba(167,139,250,0.15); color: var(--purple); }
+  .badge-infra { background: rgba(232,121,76,0.15); color: var(--accent-text); }
+
+  .news-item h3 { font-size: 16px; font-weight: 600; line-height: 1.5; }
+  .news-item p { font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-top: 4px; }
+  .news-item .source { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+  .news-item a { color: var(--accent-text); text-decoration: none; }
+  .news-item a:hover { text-decoration: underline; }
+
+  .insight-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .insight-card .insight-banner { background: linear-gradient(135deg, #fff7f2 0%, #fff 100%); padding: 24px 28px; border-bottom: 1px solid var(--border); }
+  .insight-card .insight-banner .meta { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .insight-card .insight-banner h3 { font-size: 19px; font-weight: 700; line-height: 1.5; }
+  .insight-card .insight-body { padding: 24px 28px; }
+  .insight-card .insight-body p { font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 16px; }
+  .insight-card .insight-body strong { color: var(--text); font-weight: 600; }
+  .insight-card .key-points { list-style: none; padding: 0; margin: 16px 0; }
+  .insight-card .key-points li { font-size: 14px; color: var(--text-dim); padding: 6px 0 6px 18px; position: relative; line-height: 1.7; }
+  .insight-card .key-points li::before { content: '\25B8'; position: absolute; left: 0; color: var(--accent-text); }
+
+  .oneliner { background: rgba(232,121,76,0.08); border-left: 3px solid var(--accent); padding: 14px 20px; border-radius: 0 8px 8px 0; margin-top: 20px; font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.6; }
+
+  .paper-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; transition: background 0.2s, border-color 0.2s; }
+  .paper-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .paper-item .paper-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .paper-item .paper-num { flex-shrink: 0; font-size: 18px; font-weight: 800; color: var(--accent-text); min-width: 28px; }
+  .paper-item .paper-title { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--text); }
+  .paper-item .paper-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .paper-item .paper-tag { font-size: 11px; color: var(--text-muted); background: var(--tag-bg); padding: 2px 8px; border-radius: 3px; }
+  .paper-item .paper-body { font-size: 14px; color: var(--text-dim); line-height: 1.85; margin-bottom: 12px; }
+  .paper-item .paper-body strong { color: var(--text); font-weight: 600; }
+  .paper-item .paper-takeaways { list-style: none; padding: 0; margin: 0 0 12px 0; border-left: 2px solid rgba(232,121,76,0.3); padding-left: 16px; }
+  .paper-item .paper-takeaways li { font-size: 13px; color: var(--text-dim); line-height: 1.7; padding: 3px 0; }
+  .paper-item .paper-link { font-size: 12px; color: var(--accent-text); text-decoration: none; }
+  .paper-item .paper-link:hover { text-decoration: underline; }
+  .paper-also { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-top: 16px; }
+  .paper-also .paper-also-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .paper-also .paper-also-item { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+  .paper-also .paper-also-item:last-child { border-bottom: none; }
+  .paper-also .paper-also-num { color: var(--accent-text); font-weight: 700; flex-shrink: 0; }
+  .paper-also .paper-also-item a { color: var(--blue); text-decoration: none; font-size: 12px; }
+  .paper-also .paper-also-item a:hover { text-decoration: underline; }
+  .paper-observation { background: linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(37,99,235,0.02) 100%); border: 1px solid rgba(37,99,235,0.15); border-radius: 12px; padding: 18px 22px; margin-top: 20px; }
+  .paper-observation .label { font-size: 12px; color: var(--blue); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+  .paper-observation .content { font-size: 14px; line-height: 1.8; color: var(--text-dim); }
+  .paper-observation .content strong { color: var(--text); }
+
+  .oss-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 14px; transition: background 0.2s, border-color 0.2s; }
+  .oss-item:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .oss-rank { flex-shrink: 0; width: 28px; height: 28px; border-radius: 6px; background: var(--tag-bg); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--text-muted); }
+  .oss-rank.top { background: rgba(232,121,76,0.15); color: var(--accent-text); }
+  .oss-content { flex: 1; min-width: 0; }
+  .oss-content .oss-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .oss-content .oss-name { font-size: 15px; font-weight: 600; color: var(--text); }
+  .oss-content .oss-name a { color: var(--blue); text-decoration: none; }
+  .oss-content .oss-name a:hover { text-decoration: underline; }
+  .oss-stars { font-size: 12px; color: var(--yellow); font-weight: 600; }
+  .oss-license { font-size: 11px; color: var(--text-muted); background: var(--tag-bg); padding: 1px 6px; border-radius: 3px; }
+  .oss-content p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+  .audio-player { background: linear-gradient(135deg, #fff7f2 0%, #ffffff 100%); border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px; margin-bottom: 40px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .audio-player .play-btn { flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%); border: none; color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s, box-shadow 0.2s; box-shadow: 0 4px 16px rgba(232,121,76,0.3); }
+  .audio-player .play-btn:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(232,121,76,0.45); }
+  .audio-player .play-btn:active { transform: scale(0.95); }
+  .audio-player .play-info { flex: 1; min-width: 200px; }
+  .audio-player .play-label { font-size: 12px; color: var(--accent-text); font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+  .audio-player .play-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .audio-player .play-meta { font-size: 13px; color: var(--text-muted); }
+  .audio-player .progress-row { flex: 1 1 100%; display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  .audio-player .current-time, .audio-player .duration-time { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; flex-shrink: 0; min-width: 36px; text-align: center; }
+  .audio-player .progress-bar { flex: 1; height: 6px; background: var(--tag-bg); border-radius: 3px; overflow: hidden; cursor: pointer; position: relative; }
+  .audio-player .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent) 0%, var(--accent-dim) 100%); border-radius: 3px; transition: width 0.1s linear; }
+  .audio-player audio { display: none; }
+
+  @media (max-width: 640px) {
+    body { padding: 16px 14px 40px; }
+    .header h1 { font-size: 24px; }
+    .news-item, .oss-item { padding: 14px 16px; }
+    .insight-card .insight-banner, .insight-card .insight-body { padding: 18px 20px; }
+  }
+  /* Collapsed source catalog. */
+  .source-catalog > summary { cursor: pointer; }
+  .source-catalog > summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 5px; }
+  .source-catalog-count { font-weight: 400; color: var(--text-muted); margin-left: 8px; letter-spacing: 0; }
+  .source-catalog-list { list-style: none; padding: 0; margin: 8px 0 0; }
+  .source-catalog-list li { display: grid; grid-template-columns: minmax(0, 1fr) 144px; align-items: start; gap: 20px; padding: 13px 0; border-top: 1px solid var(--border); }
+  .source-catalog-list a { color: var(--text); line-height: 1.6; text-decoration: none; overflow-wrap: anywhere; }
+  .source-catalog-list a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .source-catalog-list a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+  .source-catalog-name { color: var(--text-muted); text-align: right; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    .source-catalog-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 0; }
+    .source-catalog-name { text-align: left; }
+  }
+  .source-catalog-original { display: block; margin-top: 4px; font-size: 12px; line-height: 1.55; color: var(--text-muted, #6b7280); }
+</style>
+</head>
+<body>
+
+<nav class="issue-nav" aria-label="日报导航" data-nav="top"><a href="index.html">← 全部日报</a><span class="spacer"></span><a href="ai-daily-digest-2026-12-24.html">上一期 · 12-24</a></nav>
+
+<!-- ===== Header ===== -->
+<header class="header">
+  <div class="logo">AI Daily Digest</div>
+  <h1>AI 日报</h1>
+  <div class="date"><time datetime="2026-12-25">2026年12月25日 · 星期五 · 第 110 期</time></div>
+  <div class="stats">
+    <div class="stat"><span class="num">4</span>个板块</div>
+    <div class="stat"><span class="num">4</span>条资讯</div>
+    <div class="stat"><span class="num">1</span>篇论文</div>
+    <div class="stat"><span class="num">0</span>个开源项目</div>
+    <div class="stat">覆盖过去 <span class="num">24</span> 小时</div>
+  </div>
+</header>
+
+<!-- ===== Audio Player ===== -->
+<div class="audio-player"><div class="play-info"><div class="play-label">语音简报</div><div class="play-title">AI 日报 · 2026年12月25日</div><div class="play-meta">语音版制作中 · <a href="https://www.xiaoyuzhoufm.com/podcast/6aa034c1002d4e51bf4b4f31" target="_blank" rel="noopener">前往小宇宙节目页</a></div></div></div>
+<script>var AUDIO_SRC = "";</script>
+
+<main id="main">
+
+<!-- 四个板块的结构见任意一期已发布页面；类名保持一致，不要新增自定义样式。
+     每日精选：.section > .section-header + .focus-box + .news-item*
+     行业洞见：.section > .insight-card > .insight-banner + .insight-body（内含 .focus-box、p、.key-points、.oneliner）
+     相关研究：.section > .paper-item*
+     开源解读：.section > .oss-item* + .oneliner
+     所有外链写成 <a href="https://..." target="_blank" rel="noopener">。 -->
+<div class="section" id="featured"><div class="section-header"><span class="icon">📰</span><h2>每日精选</h2><span class="tag">3 条核心资讯</span></div><div class="focus-box"><div class="label">今日焦点</div><div class="content">上汽大众把辅助驾驶测试拆成独立步骤。兔子掌机能调动电脑办事，Things 则把云端和本机的权限分开。话语场回看莉迪娅·哈莉演示一次批准的范围，相关研究解释为什么同一个工具也要分功能信任。</div></div><div class="news-item" id="cruise"><div class="news-head"><span class="badge badge-model">辅助驾驶</span><h3>按完加号再按减号，车没错，错在考题</h3></div><p>巡航设定车速是每小时 60 公里。短按一下加号，应该变成 65。短按一下减号，应该变成 55。把这几句话抄到测试单上，照顺序做一遍，第二次却只会得到 60。车子每一步都做对了，结果在表格里落个不合格。</p><p>这是量子位 12 月 24 日介绍上汽大众辅助驾驶测试流程时举的例子。问题藏在省掉的半句话里。两项操作都要从 60 开始，熟悉系统的人看规格书会自动补出这个前提，通用模型却可能把并列的两条要求串成连续动作。第一项的终点，悄悄变成了第二项的起点。</p><p>工程师潘震宇遇到的另一个难题是雨。规格里写着小雨、中雨时功能保持，大雨时退出。测试人员需要可以测量的条件，得再去查对应的标准。哪怕把雨的问题解决了，短按要持续多久，原文同样可能没写清。句子能读懂和不同的人能照着做出同一场测试，中间还隔着这些空格。</p><p>上汽大众和浪潮信息在企业内网部署了一套分工处理的系统。第一步把独立需求拆开，上调、下调各领一张测试单。第二步根据工程配置补上路况、天气和周围的交通参与者，遇到材料里没有定下来的参数，标出来请工程师确认。第三步才按统一模板写出前提、操作和预期结果。机器规则先检查一遍，人再审，有疑问的条目可以退回。</p><p>按报道引述的项目方口径，这批用例里 95% 被评为可用，80% 能直接执行。两个比例的分母都是整批生成的用例，后一个包含在前一个里。项目方说，过去一批要写四到六周，现在生成约一天，之后仍要花几天给人审核。这些数字描述的是文档的准备工作。路试里能查出多少问题、上路后的表现如何，不能用这张表作答。</p><p>对另一个想引入同类工具的团队，有个成本很低的起点。找两条原本独立的测试，把顺序颠倒。要是其中一项的结果跟着变了，先查上一项留下了什么状态。这个办法只能帮助发现隐藏的前提，具体测试条件仍由负责该功能的工程师确定。</p><p><a href="https://www.qbitai.com/2026/12/519077.html" target="_blank" rel="noopener">原文：量子位</a></p><div class="source">来源：<a href="https://www.qbitai.com/2026/12/519077.html" target="_blank" rel="noopener">量子位</a> · 来源时间 12 月 24 日 12:05（北京时间） · 核读量子位对企业项目的报道、巡航示例和用例分级。数据出自项目方，未独立实测。</div></div><div class="news-item" id="rabbit"><div class="news-head"><span class="badge badge-model">智能硬件</span><h3>橙色小盒子回来了，这次它去调动桌上的电脑</h3></div><p>橙色的 Rabbit R1 有了新用途。按 The Verge 12 月 24 日的采访，更新 OS3 后，人可以在路上对着它说话，让留在办公室或家里的电脑去处理文件和应用。以前人们拿着这台小机器，想看它自己会干什么。现在接到指令后，真正干活的可能是几公里外的另一台机器。</p><p>创始人 Jesse Lyu 介绍，一个账户最多可关联二十台设备。每台电脑有自己的文件和能调用的应用，掌机成了随身的语音入口。报道还记录了一个颇能说明问题的演示，他用固定电话和业余无线电也接出了这样的入口。手机应用当时仍在开发，不能把演示当成已经开放下载。</p><p>有个容易漏掉的前提。厂商在<a href="https://www.rabbit.tech/support/article/rabbitos-3" target="_blank" rel="noopener">支持文档</a>里写明，已经交出去的任务可以在关掉浏览器标签页后继续，但任务如果跑在某台已连接的电脑上，那台电脑必须开机并且联网。关闭标签页和把电脑关机，得到的结果不一样。用户能选支持的模型服务，也可以接入自己电脑上的模型，单凭文件放在本机，判断不了模型到底在哪里处理请求。</p><p>演示里还有一条反过来的路。人用文字或简笔画描述想要的小游戏，电脑上能预览小屏里的效果。记者看到一个游着锦鲤的小程序。按厂商说明，新应用在连接的电脑上制作，经用户同意才装进掌机。这样一来，掌机既可以把活儿派出去，也能把做好的东西带回来。</p><p>对已经买过它的人，更新能否带来方便，取决于自己有什么任务经常发生在离开电脑之后。找一份忘带的文件是一种，让电脑替自己发出去又是另一种。厂商将操作前何时询问用户放进权限设置，敏感或不可逆操作另需确认。产品说明描述的是设计，本刊没有实测所有应用组合。</p><p><a href="https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update" target="_blank" rel="noopener">原文：The Verge</a></p><div class="source">来源：<a href="https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update" target="_blank" rel="noopener">The Verge</a> · 来源时间 12 月 25 日 02:00（北京时间） · 核读 The Verge 的采访与演示报道，交叉核对厂商产品页和 OS3 支持文档。</div></div><div class="news-item" id="things"><div class="news-head"><span class="badge badge-model">任务管理</span><h3>同一个待办清单，云端能添一项，本机还能读旧账</h3></div><p>正要出门，跟助手说“记得买电池”。再添半句“上回买的是几号”，同一款软件、同一个人，这两句却可能只有第一句管用。</p><p>TechCrunch 12 月 24 日报道，任务管理应用 Things 已能连接 ChatGPT 和 Claude。开发商 Cultured Code 在 12 月 22 日的<a href="https://culturedcode.com/things/blog/2026/12/hi-there-mcp/" target="_blank" rel="noopener">公测说明</a>中把两条连接路径分开写。更新到 Things 3.26 后，要由用户主动开启。连接借助 MCP，让助手能调用应用提供的功能。</p><p>云端这条路目前主要负责录入。助手能建待办事项或项目，也能在当前对话里接着修改刚建的内容。把“买电池”改到星期六，仍然在这次对话的范围里。翻出上一次的购物单，却要读已有数据。云端连接看不到原有的收件箱，单靠它不能完成这一步。</p><p>Mac 上的本机连接能打开和处理已有清单，调整项目、日期和设置，也能把任务标成完成。开发商特别提醒，打开这条连接意味着允许所接入的 AI 应用和它的提供商访问整套 Things 数据。聊天中被取走的内容会成为对话记录的一部分，保存在提供商的服务器上。本机运行描述的是连接程序所在的位置，不能据此断定所有内容都留在这台电脑里。</p><p>在一个混着家庭采购、客户事项和个人安排的清单里，只想记下一件事和愿意让助手读整本清单，是两个需要分开作的决定。版本仍在公测，这组读写边界以本次说明为准。</p><p><a href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/" target="_blank" rel="noopener">原文：TechCrunch</a></p><div class="source">来源：<a href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/" target="_blank" rel="noopener">TechCrunch</a> · 来源时间 12 月 24 日 23:00（北京时间） · 12 月 24 日 TechCrunch 报道。功能与权限逐项回查 12 月 22 日 Cultured Code 公测说明，未实测。</div></div><div class="paper-also"><div class="paper-also-title">其他动态</div><div class="paper-also-item" id="wps"><span class="paper-also-num">01</span><div><strong>年终汇报做成幻灯片，选中一个组件就能再改</strong><p>量子位 12 月 24 日介绍了 WPS 灵犀 2.0 制作年终汇报的过程，生成的幻灯片保留可编辑组件，可以选中其中一项再提修改要求。这个版本已在 12 月 18 日升级，当天报道展示的是后续使用案例。</p><p><a href="https://www.qbitai.com/2026/12/519165.html" target="_blank" rel="noopener">原文：量子位</a></p><p>来源：<a href="https://www.qbitai.com/2026/12/519165.html" target="_blank" rel="noopener">量子位</a> · 来源时间 12 月 24 日 12:46（北京时间） · 12 月 24 日报道展示 12 月 18 日发布的版本，按案例报道收录，未实测。</p></div></div></div></div>
+<div class="section" id="insight"><div class="section-header"><span class="icon">🔍</span><h2>行业洞见</h2><span class="tag">深度分析</span></div><div class="insight-card" id="permissions"><div class="insight-banner"><div class="meta">原节目发布于 2026-11-12</div><h3>莉迪娅·哈莉演示，批准一次测试究竟放行了什么</h3></div><div class="insight-body"><p>莉迪娅·哈莉（Lydia Hallie）是 Anthropic 的技术团队成员，常为开发者拆解 Claude Code 如何使用工具。她的工作里有一项很具体的任务，把工程师平时顺手点掉的确认框放慢给人看。</p><p>AI Engineer 是面向开发者的技术会议，演讲经常结合实际项目和操作演示。大会在 11 月 11 日安排了<a href="https://ai.engineer/code/2026/talks/lydia-hallie" target="_blank" rel="noopener">这场演讲</a>，<a href="https://www.youtube.com/watch?v=vlfCjWuv4es" target="_blank" rel="noopener">完整重录版</a>在 11 月 12 日发布。她讨论的是编码助手，没有在评价今天的掌机或待办清单。</p><p>在<a href="https://q.cxspace.com/talks/source-35e55ecab4b48bbe/" target="_blank" rel="noopener">话语场标出的 08:25 到 10:23</a>这一段，她拿开发者熟悉的 npm test 作例子。屏幕上显示的是跑测试，实际执行时还可能调用项目依赖里的脚本。只看命令的名字，无法知道这些进程能读取哪些文件、能连到哪些网络服务。她建议把检查落到具体的运行环境和权限上。</p><p>挪到今天的例子里，把一条新待办写进去、把上个月的清单读出来、把其中几行发给别人，界面上可能全是同一个对话框。用户真正要判断的是哪份资料会被谁拿到，操作之后还有没有机会收回来。授权前把对象、动作和去向说清，比多问一遍“你确定吗”更有用。</p><p><a href="https://q.cxspace.com/talks/source-35e55ecab4b48bbe/" target="_blank" rel="noopener">原文：AI 话语场</a></p><p>来源：<a href="https://q.cxspace.com/talks/source-35e55ecab4b48bbe/" target="_blank" rel="noopener">AI 话语场</a> · 原节目发布于 2026-11-12 · 核读 AI Engineer 编辑文稿及话语场 08:25 至 10:23 的转述。11 月 11 日为大会日期，12 日为录像发布日。</p></div></div></div>
+<div class="section" id="papers"><div class="section-header"><span class="icon">📄</span><h2>相关研究</h2><span class="tag">1 篇论文</span></div><div class="paper-item" id="trust"><div class="paper-head"><span class="paper-num">01</span><span class="paper-title">你信任一件工具，具体信它做哪件事？</span></div><div class="paper-tags"><span class="paper-tag">人机协作</span><span class="paper-tag">历史研究 · 2004 年</span><span class="paper-tag">核读 2004 年期刊版摘要、信任的校准、分辨率与具体性小节及图 2，系综述。</span></div><div class="paper-body"><p>同一款应用，记事放心，翻旧账得再想想。John D. Lee 和 Katrina A. See 在 2004 年发表于《Human Factors》的综述里，把这种区别叫作信任的功能具体性。信任可以细分到一个系统的不同功能、子功能和运行模式。</p><p>作者还区分了另一种变化。同一个功能换了情境，能力也跟着变，人能否及时调整预期？掌机仍然握在手里，远处的电脑却已离线，就是今天能用来想这件事的例子。</p><p>这篇研究讨论的是自动化系统，早于今天的对话助手。它给了我们一套提问的方法，没有测试上述产品。这里核读的是<a href="https://doi.org/10.1518/hfes.46.1.50_30392" target="_blank" rel="noopener">期刊原文</a>摘要、关于校准、分辨率与具体性的小节及图 2。</p><p><a href="https://q.cxspace.com/literature/lee-see-2004/" target="_blank" rel="noopener">原文：AI 话语场</a></p></div><a class="paper-link" href="https://q.cxspace.com/literature/lee-see-2004/" target="_blank" rel="noopener">AI 话语场 →</a></div></div>
+<div class="section" id="opensource"><div class="section-header"><span class="icon">⭐</span><h2>开源解读</h2><span class="tag">0 个仓库</span></div><div class="focus-box"><div class="label">阅读说明</div><div class="content">依据官方仓库说明整理，未进行部署实测。本期作为工具发现，不表示项目在当日首次发布。</div></div></div>
+<details class="paper-observation" id="coverage"><summary class="label">采集说明 · 采集不完整 · 36/50 个来源完成检查</summary><div class="content"><p>本期为补刊，按北京时间 12 月 25 日 06:00 截稿。计划检查 50 个来源，完整检查 36 个，部分检查 12 个，失败 2 个。采集不完整。补采于北京时间 12 月 25 日进行，无法还原所有滚动列表。部分来源仅核到栏目或日期，未将其视作没有更新。</p><p>正文以截稿前 24 小时为主。资讯源目录采用独立的 36 小时窗口，按首发或报道时间计入 25 条。另列历史访谈和相关研究，不计入当日新增。</p><p><strong>检查尚未完成的来源</strong>：下列状态表示检查缺口，不能据此认定近期无更新；“已完整检查且无新增”另行记录。</p><ul><li><strong>Anthropic News</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 259 处，最新 2026-12-24；窗口内 2 条（按日期匹配，粒度到天）。补采未能还原完整历史列表，日期粒度不足的条目不计入严格窗口。</li><li><strong>Google DeepMind</strong>：访问或抓取失败。订阅解析失败，补查栏目未恢复完整列表。</li><li><strong>通义实验室</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 2 处，最新 2026-12-24；窗口内 1 条（按日期匹配，粒度到天）。补采未能还原完整历史列表，日期粒度不足的条目不计入严格窗口。</li><li><strong>阶跃星辰 StepFun</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面上提取不到日期，无法判断窗口内有无新条目</li><li><strong>European Commission Digital Strategy</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，页面日期 13 处，最新 2026-12-23；窗口内 1 条（按日期匹配，粒度到天）。补采未能还原完整历史列表，日期粒度不足的条目不计入严格窗口。</li><li><strong>arXiv cs.AI / cs.LG / cs.CL</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验。补采未能还原完整历史列表，日期粒度不足的条目不计入严格窗口。</li><li><strong>Hugging Face Daily Papers</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验。补采未能还原完整历史列表，日期粒度不足的条目不计入严格窗口。</li><li><strong>OpenReview</strong>：已检查部分内容，覆盖或日期待核。内置浏览器补查。仅能核到会议与提交截止日，不足以证明论文上线时间。</li><li><strong>GitHub Trending（日榜 + Python 日榜）</strong>：已检查部分内容，覆盖或日期待核。HTTP 200，可达；条目由主线程另行核验。补采未能还原完整历史列表，日期粒度不足的条目不计入严格窗口。</li><li><strong>36氪 AI 频道（逐篇核验原创与转载）</strong>：已检查部分内容，覆盖或日期待核。内置浏览器补查。栏目可见年末盘点等文章，未核实逐篇首发时刻及滚动列表完整性。</li><li><strong>TechCrunch</strong>：已检查部分内容，覆盖或日期待核。已按文章页时间替换栏目作者链接，补采时可见列表可能未覆盖全部历史条目。</li><li><strong>Ars Technica</strong>：访问或抓取失败。脚本和内置浏览器均返回 403。</li><li><strong>MIT Technology Review</strong>：已检查部分内容，覆盖或日期待核。内置浏览器补查。可见 future shock 等栏目标题，未确认全部原文精确时刻。</li><li><strong>404 Media</strong>：已检查部分内容，覆盖或日期待核。已按文章页时间替换栏目作者链接，补采时可见列表可能未覆盖全部历史条目。</li></ul><p>来源核验不等于独立实测；论文阅读范围按各条说明，未复现。</p></div></details>
+<details class="paper-observation source-catalog" id="source-catalog"><summary class="label">资讯源 <span class="source-catalog-count">27 条</span></summary><div class="content"><h3 class="source-catalog-heading">新闻资讯 · 21 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://www.qbitai.com/2026/12/519077.html" target="_blank" rel="noopener">按完加号再按减号，车没错，错在考题<span class="source-catalog-original">告别文档苦力！智能体接手用例编写，工程师回归实车测试</span></a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update" target="_blank" rel="noopener">橙色小盒子回来了，这次它去调动桌上的电脑<span class="source-catalog-original">Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/" target="_blank" rel="noopener">同一个待办清单，云端能添一项，本机还能读旧账<span class="source-catalog-original">Popular to-do app Things now works with ChatGPT and Claude</span></a><span class="source-catalog-name">TechCrunch</span></li><li><a href="https://www.qbitai.com/2026/12/519165.html" target="_blank" rel="noopener">年终汇报做成幻灯片，选中一个组件就能再改<span class="source-catalog-original">接盘你的年终汇报！WPS的这个AI“狠角色”，替打工人扛下所有 – 量子位</span></a><span class="source-catalog-name">量子位</span></li><li><a href="https://latent.space/p/greptile/" target="_blank" rel="noopener">Greptile 负责人谈代码审查中人的角色<span class="source-catalog-original">The Death of Human Code Review? — Greptile CEO Daksh Gupta</span></a><span class="source-catalog-name">Latent Space</span></li><li><a href="https://www.404media.co/the-dead-internet-is-worse-than-we-could-have-ever-imagined/" target="_blank" rel="noopener">404 Media 观察自动生成内容在互联网上的扩散<span class="source-catalog-original">The Dead Internet Is Worse Than We Could Have Ever Imagined</span></a><span class="source-catalog-name">404 Media</span></li><li><a href="https://www.404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell/" target="_blank" rel="noopener">Meta 平台上 AI 广告如何流向更多 AI 内容<span class="source-catalog-original">Meta Has Created a Circular Dead Internet of AI Advertising Hell</span></a><span class="source-catalog-name">404 Media</span></li><li><a href="https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes" target="_blank" rel="noopener">Meta 内部曾讨论 AI 答案对出版商流量的影响<span class="source-catalog-original">Meta employees knew AI answers might ‘drive traffic away from publishers’</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky" target="_blank" rel="noopener">把数据中心送上轨道会给夜空带来什么<span class="source-catalog-original">The night sky is not your server farm</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://www.wired.com/story/expired-tired-wired-ai-memes-fake-content/" target="_blank" rel="noopener">合成内容渐成日常，网络用户如何应对<span class="source-catalog-original">The Year the Internet Learned to Stop Worrying and Love Fake Content</span></a><span class="source-catalog-name">WIRED</span></li><li><a href="https://www.wired.com/story/expired-tired-wired-ai-religion/" target="_blank" rel="noopener">硅谷的人工智能讨论延伸到宗教界<span class="source-catalog-original">Silicon Valley Is Having a Spiritual Reckoning. It Starts With the Pope</span></a><span class="source-catalog-name">WIRED</span></li><li><a href="https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident" target="_blank" rel="noopener">OpenAI 在收紧条件后恢复内部使用 EIM-1<span class="source-catalog-original">OpenAI resumes testing model that wrote poetry and held a wedding</span></a><span class="source-catalog-name">The Verge</span></li><li><a href="https://www.qbitai.com/2026/12/519324.html" target="_blank" rel="noopener">量子位报道药物研发中的结构预测评测<span class="source-catalog-original">全球第一！国产AI打破新药结构预测天花板，首选成功率达82%</span></a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.qbitai.com/2026/12/519301.html" target="_blank" rel="noopener">科研助手 Fili 尝试串起论文跟踪与实验安排<span class="source-catalog-original">AI4S卷起主观能动性！北大系团队推出科研Personal Agent Fili，一路从论文追踪干到实验台</span></a><span class="source-catalog-name">量子位</span></li><li><a href="https://latent.space/p/ainews-agent-oversight/" target="_blank" rel="noopener">从智能体行为复盘看 AI 监督难题<span class="source-catalog-original">[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines</span></a><span class="source-catalog-name">Latent Space</span></li><li><a href="https://www.qbitai.com/2026/12/519147.html" target="_blank" rel="noopener">量子位梳理 Claude Code 团队开发习惯的变化<span class="source-catalog-original">Claude Code之父自曝已告别命令行</span></a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.qbitai.com/2026/12/519232.html" target="_blank" rel="noopener">具身创业团队探索跨机器人迁移<span class="source-catalog-original">OpenAI算法专家具身创业，突破对齐范式，2个月实现跨本体泛化</span></a><span class="source-catalog-name">量子位</span></li><li><a href="https://www.qbitai.com/2026/12/519214.html" target="_blank" rel="noopener">量子位回顾谷歌团队推进 Gemini 的过程<span class="source-catalog-original">谷歌亲自复盘Gemini上桌之路：拿到大结果我们做对了什么？</span></a><span class="source-catalog-name">量子位</span></li><li><a href="https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/" target="_blank" rel="noopener">AWS 为 AgentCore 引入第三方防护服务<span class="source-catalog-original">Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore</span></a><span class="source-catalog-name">AWS AI Blog</span></li><li><a href="https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/" target="_blank" rel="noopener">惠普企业用 AWS Quick 汇总多云财务数据<span class="source-catalog-original">How Hewlett Packard Enterprise (HPE) built multicloud financial management with AWS Quick</span></a><span class="source-catalog-name">AWS AI Blog</span></li><li><a href="https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/" target="_blank" rel="noopener">Sam Altman 提议设立联邦机构负责 AI 安全<span class="source-catalog-original">Sam Altman proposes a new federal agency, says AI safety &#x27;requires the attention of the federal government&#x27; | TechCrunch</span></a><span class="source-catalog-name">TechCrunch</span></li></ul><h3 class="source-catalog-heading">话语场 · 1 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://q.cxspace.com/talks/source-35e55ecab4b48bbe/" target="_blank" rel="noopener">莉迪娅·哈莉演示，批准一次测试究竟放行了什么<span class="source-catalog-original">Rethinking Claude Code Best Practices — Lydia Hallie, Anthropic</span></a><span class="source-catalog-name">AI 话语场</span></li></ul><h3 class="source-catalog-heading">论文 · 1 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://q.cxspace.com/literature/lee-see-2004/" target="_blank" rel="noopener">你信任一件工具，具体信它做哪件事？<span class="source-catalog-original">Trust in Automation: Designing for Appropriate Reliance</span></a><span class="source-catalog-name">AI 话语场</span></li></ul><h3 class="source-catalog-heading">开源项目与版本更新 · 4 条</h3><ul class="source-catalog-list" aria-label="资讯标题与来源"><li><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1" target="_blank" rel="noopener">NousResearch/hermes-agent 发布 v1.1.1，修复移动端登录问题<span class="source-catalog-original">NousResearch/hermes-agent v1.1.1</span></a><span class="source-catalog-name">GitHub · hermes-agent</span></li><li><a href="https://github.com/ollama/ollama/releases/tag/v0.40.26" target="_blank" rel="noopener">ollama/ollama 发布 v0.40.26，调整流式文本与推理结果的缓冲方式<span class="source-catalog-original">ollama/ollama v0.40.26</span></a><span class="source-catalog-name">GitHub · ollama</span></li><li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358" target="_blank" rel="noopener">anthropics/claude-code 发布 v2.1.358<span class="source-catalog-original">anthropics/claude-code v2.1.358</span></a><span class="source-catalog-name">GitHub · claude-code</span></li><li><a href="https://github.com/BerriAI/litellm/releases/tag/v1.108.35" target="_blank" rel="noopener">BerriAI/litellm 发布 v1.108.35<span class="source-catalog-original">BerriAI/litellm v1.108.35</span></a><span class="source-catalog-name">GitHub · litellm</span></li></ul></div></details>
+
+</main>
+
+<nav class="issue-nav issue-nav-bottom" aria-label="日报导航" data-nav="bottom"><a href="ai-daily-digest-2026-12-24.html">上一期 · 12-24</a><span class="spacer"></span><a href="index.html">全部日报 →</a></nav>
+
+</body>
+</html>
