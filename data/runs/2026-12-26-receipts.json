@@ -1,0 +1,2689 @@
+{
+  "summary": {
+    "window": [
+      "2026-12-24T10:00:00+00:00",
+      "2026-12-25T22:00:00+00:00"
+    ],
+    "planned": 50,
+    "ok": 32,
+    "partial": 17,
+    "failed": 1,
+    "pending_browser": 0,
+    "core_not_ok": [
+      "arxiv",
+      "github-trending"
+    ],
+    "pending": 0,
+    "success_rate": 0.64,
+    "incomplete": true
+  },
+  "sources": [
+    {
+      "source_id": "anthropic",
+      "name": "Anthropic News",
+      "core": true,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.anthropic.com/news",
+      "status": "ok",
+      "evidence": "脚本匹配到的 2026-12-25 是首页顶栏当天日期，不是文章，已剔除；News 最新 2026-12-21，Research 最新 2026-12-23（Tools for building a golden library for all of mathematics），Engineering 列表无窗口内日期，均早于窗口起点；窗口内 0 条。（复用 ai-daily-collect 05:42 补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "claude-blog",
+      "name": "Claude Blog",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://claude.com/blog",
+      "status": "ok",
+      "evidence": "列表卡片最新 2026-12-21，早于窗口起点；窗口内 0 条。（复用 ai-daily-collect 05:42 补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "openai",
+      "name": "OpenAI News",
+      "core": true,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://openai.com/news/rss.xml",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 1492 条，带日期 1492 条，最新 2026-12-23T00:00:00+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "google-ai",
+      "name": "Google AI Blog",
+      "core": true,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-12-21T16:00:00+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "xai",
+      "name": "xAI",
+      "core": true,
+      "method": "browser",
+      "checked_at": "2026-12-25T21:42:31+00:00",
+      "checked_url": "https://x.ai/news（跳转 spacexsi.com/news）",
+      "status": "ok",
+      "evidence": "内置浏览器：读取列表可见条目的标题、链接、日期；置顶为 Sep 21，其后最新为 Oct 22, 2026、Sep 1, 2026，按日期倒序，早于窗口起点；窗口内 0 条。（复用 ai-daily-collect 05:42 内置浏览器补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "deepmind",
+      "name": "Google DeepMind",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://deepmind.google/blog/rss.xml",
+      "status": "failed",
+      "evidence": "ParseError: not well-formed (invalid token): line 1, column 0",
+      "items": [],
+      "script_status": "failed"
+    },
+    {
+      "source_id": "nvidia",
+      "name": "NVIDIA Newsroom",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://nvidianews.nvidia.com/releases.xml",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-12-14T17:00:57+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "huggingface",
+      "name": "Hugging Face",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://huggingface.co/blog/feed.xml",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 100 条，带日期 100 条，最新 2026-12-21T18:12:39+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "cursor",
+      "name": "Cursor Changelog",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://cursor.com/changelog/rss.xml",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 50 条，带日期 50 条，最新 2026-12-07T00:00:00+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "microsoft",
+      "name": "Microsoft AI",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://news.microsoft.com/source/tag/ai/feed/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-12-21T15:55:46+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "qwen",
+      "name": "Qwen",
+      "core": false,
+      "method": "browser",
+      "checked_at": "2026-12-25T21:42:31+00:00",
+      "checked_url": "https://qwen.ai/research",
+      "status": "ok",
+      "evidence": "内置浏览器：研究列表已渲染，最新 2026/12/10（Qwen-SVG），其后 11/16，早于窗口起点；窗口内 0 条。（复用 ai-daily-collect 05:42 内置浏览器补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "tongyi",
+      "name": "通义实验室",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://qianwen.aliyun.com/",
+      "status": "partial",
+      "evidence": "匹配到的 2026-12-25 是页面 last-modified 元数据，不是新闻日期，已清空；页面没有带日期的新闻条目。（复用 ai-daily-collect 05:42 补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "deepseek",
+      "name": "DeepSeek",
+      "core": false,
+      "method": "browser",
+      "checked_at": "2026-12-25T21:42:31+00:00",
+      "checked_url": "https://api-docs.deepseek.com/updates/",
+      "status": "partial",
+      "evidence": "内置浏览器：API Change Log 最新 2026-12-25（Search API 支持图片搜索），已读该条正文，日期粒度到天；GitHub 组织窗口内仅 3FS 有推送（12-25，两条提交标题均为 fix）；deepseek-harness 最新 release dsh-v0.4.0-alpha.1 为 2026-12-23T13:50:08Z，早于窗口；harness 产品页无可用发布日期，记 partial。（复用 ai-daily-collect 05:42 内置浏览器补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [
+        {
+          "title": "Search API now supports image search",
+          "url": "https://api-docs.deepseek.com/updates/#date-2026-12-25",
+          "published_at": "2026-12-25",
+          "date_precision": "day"
+        }
+      ],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "moonshot",
+      "name": "月之暗面 Moonshot",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.moonshot.cn/",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 5 处，最新 2026-10-24；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "zhipu",
+      "name": "智谱 Z.ai",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.zhipuai.cn/news",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 325 处，最新 2026-11-23；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "stepfun",
+      "name": "阶跃星辰 StepFun",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.stepfun.com/",
+      "status": "partial",
+      "evidence": "HTTP 200，页面上提取不到日期，无法判断窗口内有无新条目",
+      "items": [],
+      "script_status": "partial"
+    },
+    {
+      "source_id": "mistral",
+      "name": "Mistral",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://mistral.ai/news",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 103 处，最新 2026-12-22；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "eu-digital",
+      "name": "European Commission Digital Strategy",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://digital-strategy.ec.europa.eu/en/news",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 13 处，最新 2026-12-23；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "unesco",
+      "name": "UNESCO AI",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.unesco.org/en/artificial-intelligence",
+      "status": "ok",
+      "evidence": "脚本首次请求断连，重试 HTTP 200；专题页新闻卡片按日期倒序，最新 2026-12-22，早于窗口起点；窗口内 0 条。（复用 ai-daily-collect 05:42 补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "oecd",
+      "name": "OECD.AI",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://oecd.ai/en/wonk",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 204 处，最新 2027-01-15；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "arxiv",
+      "name": "arXiv cs.AI / cs.LG / cs.CL",
+      "core": true,
+      "method": "api",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://export.arxiv.org/api/query",
+      "status": "partial",
+      "evidence": "API 按提交时间倒序取 cs.AI/cs.CL/cs.LG 300 条，已越过窗口起点（最早 2026-12-24T00:58:16Z），窗口内 168 篇列入 listing_seen；最新为 2026-12-24T18:59:54Z，之后的提交接口尚未给出；论文未审阅，记 partial。（复用 ai-daily-collect 05:42 补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [],
+      "script_status": "ok",
+      "listing_seen": [
+        {
+          "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+          "url": "https://arxiv.org/abs/2612.41455v1",
+          "published_at": "2026-12-24T18:59:54Z"
+        },
+        {
+          "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+          "url": "https://arxiv.org/abs/2612.41454v1",
+          "published_at": "2026-12-24T18:59:52Z"
+        },
+        {
+          "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+          "url": "https://arxiv.org/abs/2612.41450v1",
+          "published_at": "2026-12-24T18:59:37Z"
+        },
+        {
+          "title": "Strongly Language-Centric Causal World Models",
+          "url": "https://arxiv.org/abs/2612.41447v1",
+          "published_at": "2026-12-24T18:59:21Z"
+        },
+        {
+          "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+          "url": "https://arxiv.org/abs/2612.41437v1",
+          "published_at": "2026-12-24T18:58:11Z"
+        },
+        {
+          "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+          "url": "https://arxiv.org/abs/2612.41435v1",
+          "published_at": "2026-12-24T18:57:07Z"
+        },
+        {
+          "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+          "url": "https://arxiv.org/abs/2612.41432v1",
+          "published_at": "2026-12-24T18:56:31Z"
+        },
+        {
+          "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
+          "url": "https://arxiv.org/abs/2612.41429v1",
+          "published_at": "2026-12-24T18:55:20Z"
+        },
+        {
+          "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
+          "url": "https://arxiv.org/abs/2612.41428v1",
+          "published_at": "2026-12-24T18:55:17Z"
+        },
+        {
+          "title": "At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases",
+          "url": "https://arxiv.org/abs/2612.41423v1",
+          "published_at": "2026-12-24T18:54:27Z"
+        },
+        {
+          "title": "Learning to Trade Efficiently with Financial World Models",
+          "url": "https://arxiv.org/abs/2612.41421v1",
+          "published_at": "2026-12-24T18:52:48Z"
+        },
+        {
+          "title": "Optimal Last-Iterate Rates for Strongly Convex Stochastic Gradient Descent",
+          "url": "https://arxiv.org/abs/2612.41420v1",
+          "published_at": "2026-12-24T18:52:35Z"
+        },
+        {
+          "title": "Finite Groups have no Nontrivial Periodic Automorphism Towers",
+          "url": "https://arxiv.org/abs/2612.41408v1",
+          "published_at": "2026-12-24T18:43:56Z"
+        },
+        {
+          "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
+          "url": "https://arxiv.org/abs/2612.41406v1",
+          "published_at": "2026-12-24T18:43:14Z"
+        },
+        {
+          "title": "Distance based feature selection for microRNA-cancer classification",
+          "url": "https://arxiv.org/abs/2612.41404v1",
+          "published_at": "2026-12-24T18:41:13Z"
+        },
+        {
+          "title": "Improved Analysis of Stein Variational Gradient Descent",
+          "url": "https://arxiv.org/abs/2612.41400v1",
+          "published_at": "2026-12-24T18:38:45Z"
+        },
+        {
+          "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+          "url": "https://arxiv.org/abs/2612.41397v1",
+          "published_at": "2026-12-24T18:37:23Z"
+        },
+        {
+          "title": "Waterproof River: An AI Tutor for Waterproof",
+          "url": "https://arxiv.org/abs/2612.41392v1",
+          "published_at": "2026-12-24T18:33:29Z"
+        },
+        {
+          "title": "CoreCalc: A Core Sequent Calculus Tool",
+          "url": "https://arxiv.org/abs/2612.41391v1",
+          "published_at": "2026-12-24T18:33:08Z"
+        },
+        {
+          "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+          "url": "https://arxiv.org/abs/2612.41368v1",
+          "published_at": "2026-12-24T18:21:59Z"
+        },
+        {
+          "title": "DemenCare: Caregiver-Centric Metrics and Pilot Evaluation for Informal Dementia Caregiver Support",
+          "url": "https://arxiv.org/abs/2612.41344v1",
+          "published_at": "2026-12-24T18:00:43Z"
+        },
+        {
+          "title": "CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps",
+          "url": "https://arxiv.org/abs/2612.41338v1",
+          "published_at": "2026-12-24T17:59:09Z"
+        },
+        {
+          "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+          "url": "https://arxiv.org/abs/2612.41334v1",
+          "published_at": "2026-12-24T17:56:57Z"
+        },
+        {
+          "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+          "url": "https://arxiv.org/abs/2612.41332v1",
+          "published_at": "2026-12-24T17:55:10Z"
+        },
+        {
+          "title": "eCREAM-medCorpus-v1.1, a freely accessible dataset of 9.3 million clinical notes from emergency departments of five Italian hospitals",
+          "url": "https://arxiv.org/abs/2612.41323v1",
+          "published_at": "2026-12-24T17:48:26Z"
+        },
+        {
+          "title": "Patch-Conditioned Regression Recovery from Partial Success in Coding Agents",
+          "url": "https://arxiv.org/abs/2612.41320v1",
+          "published_at": "2026-12-24T17:46:25Z"
+        },
+        {
+          "title": "A Progressively Compensated Linear Indexer for Sparse Attention",
+          "url": "https://arxiv.org/abs/2612.41318v1",
+          "published_at": "2026-12-24T17:45:53Z"
+        },
+        {
+          "title": "When Can a Disconnected Agent Act? Budgeted Policy Leases and Safe Abstention Under Stale State",
+          "url": "https://arxiv.org/abs/2612.41317v1",
+          "published_at": "2026-12-24T17:45:44Z"
+        },
+        {
+          "title": "Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers",
+          "url": "https://arxiv.org/abs/2612.41316v1",
+          "published_at": "2026-12-24T17:42:26Z"
+        },
+        {
+          "title": "cinnamon: A Python Library for Declaring, Checking, and Reusing Configuration Spaces in Machine Learning",
+          "url": "https://arxiv.org/abs/2612.41309v1",
+          "published_at": "2026-12-24T17:38:00Z"
+        },
+        {
+          "title": "Fisher-Informed Neural Operators for PDE-Constrained Inversion",
+          "url": "https://arxiv.org/abs/2612.41307v1",
+          "published_at": "2026-12-24T17:36:52Z"
+        },
+        {
+          "title": "MurdokuBench: Interactive Multimodal Reasoning with Verifiable Solutions",
+          "url": "https://arxiv.org/abs/2612.41301v1",
+          "published_at": "2026-12-24T17:33:01Z"
+        },
+        {
+          "title": "Leveraging Generative Uncertainty Modeling for Distributionally Robust Offline Reinforcement Learning",
+          "url": "https://arxiv.org/abs/2612.41298v1",
+          "published_at": "2026-12-24T17:31:40Z"
+        },
+        {
+          "title": "A Polynomial-Time Proportional and Committee-Monotone Rule for Ranked Ballots with Ties and General Constraints",
+          "url": "https://arxiv.org/abs/2612.41297v1",
+          "published_at": "2026-12-24T17:31:00Z"
+        },
+        {
+          "title": "Beyond target-score optimization: safety-gated recursive self-improvement of clinical AI agents",
+          "url": "https://arxiv.org/abs/2612.41292v1",
+          "published_at": "2026-12-24T17:27:04Z"
+        },
+        {
+          "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+          "url": "https://arxiv.org/abs/2612.41291v1",
+          "published_at": "2026-12-24T17:24:14Z"
+        },
+        {
+          "title": "HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models",
+          "url": "https://arxiv.org/abs/2612.41283v1",
+          "published_at": "2026-12-24T17:16:04Z"
+        },
+        {
+          "title": "RL4BEM: a Reinforcement Learning Framework for Building Energy Management",
+          "url": "https://arxiv.org/abs/2612.41278v1",
+          "published_at": "2026-12-24T17:14:04Z"
+        },
+        {
+          "title": "Audit Starvation: When Budget-Constrained Oversight of LLM Agents Neglects Violation Types, and What Fixes It",
+          "url": "https://arxiv.org/abs/2612.41276v1",
+          "published_at": "2026-12-24T17:13:00Z"
+        },
+        {
+          "title": "Self-Evolving Agentic Verification of Driving VLAs via Action-Level Prior Corrections",
+          "url": "https://arxiv.org/abs/2612.41273v1",
+          "published_at": "2026-12-24T17:11:27Z"
+        },
+        {
+          "title": "Semantically-guided Dynamic Metric Learning for Zero-Shot Urban Traffic State Inference: Leveraging LLM-Augmented Knowledge Graphs",
+          "url": "https://arxiv.org/abs/2612.41272v1",
+          "published_at": "2026-12-24T17:09:50Z"
+        },
+        {
+          "title": "Beyond Full Rank: Jacobian Volume Inversion in Gaussianized JEPAs",
+          "url": "https://arxiv.org/abs/2612.41268v1",
+          "published_at": "2026-12-24T17:07:58Z"
+        },
+        {
+          "title": "SocietyFold: Adaptive Multi-Scale Simulation with a Social World Model",
+          "url": "https://arxiv.org/abs/2612.41259v1",
+          "published_at": "2026-12-24T17:04:17Z"
+        },
+        {
+          "title": "Bandwidth Overshoot in Quantum Feature Maps Under Distribution Shift",
+          "url": "https://arxiv.org/abs/2612.41253v1",
+          "published_at": "2026-12-24T16:54:43Z"
+        },
+        {
+          "title": "Dual-Contrastive Sparse Autoencoders Reveal Features of Musical Interpretation",
+          "url": "https://arxiv.org/abs/2612.41246v1",
+          "published_at": "2026-12-24T16:51:11Z"
+        },
+        {
+          "title": "Reversing the Matthew Split in KV Retention",
+          "url": "https://arxiv.org/abs/2612.41245v1",
+          "published_at": "2026-12-24T16:50:13Z"
+        },
+        {
+          "title": "DuetQ: Jointly Optimizing Codebooks and Assignments for Low-Bit Post-Training Quantization",
+          "url": "https://arxiv.org/abs/2612.41241v1",
+          "published_at": "2026-12-24T16:45:16Z"
+        },
+        {
+          "title": "Drift Is Easy, Parsing Is Hard: Diagnosing and Fixing Instruction Following Under Code-Switching",
+          "url": "https://arxiv.org/abs/2612.41238v1",
+          "published_at": "2026-12-24T16:44:47Z"
+        },
+        {
+          "title": "Do LLM Reviewers Favor LLM-Rewritten Papers? Evidence from Neutral and Acceptance-Maximizing Rewrites",
+          "url": "https://arxiv.org/abs/2612.41229v1",
+          "published_at": "2026-12-24T16:40:10Z"
+        },
+        {
+          "title": "Parrot: Pareto-Guided Search for Compositional Perturbation Testing of Deep Learning Systems",
+          "url": "https://arxiv.org/abs/2612.41227v1",
+          "published_at": "2026-12-24T16:38:51Z"
+        },
+        {
+          "title": "MIF-Diag: LLM-based metric-log fusion for metrics-insufficient fault diagnosis in big-data platforms",
+          "url": "https://arxiv.org/abs/2612.41219v1",
+          "published_at": "2026-12-24T16:31:50Z"
+        },
+        {
+          "title": "Who Promised What? Role Binding in Three-Bit Messages",
+          "url": "https://arxiv.org/abs/2612.41211v1",
+          "published_at": "2026-12-24T16:25:28Z"
+        },
+        {
+          "title": "AWKN-Mark: A Stage-Level Benchmark for Whole-Body Humanoid Loco-Manipulation with Real-to-Sim Validation",
+          "url": "https://arxiv.org/abs/2612.41209v1",
+          "published_at": "2026-12-24T16:24:52Z"
+        },
+        {
+          "title": "Evolving Agent Expertise from Conversational Feedback",
+          "url": "https://arxiv.org/abs/2612.41207v1",
+          "published_at": "2026-12-24T16:24:24Z"
+        },
+        {
+          "title": "Right Rows, Wrong Rule? Testing Text-to-SQL Filters by Recombining Observed Values",
+          "url": "https://arxiv.org/abs/2612.41206v1",
+          "published_at": "2026-12-24T16:24:21Z"
+        },
+        {
+          "title": "Text-assisted conformal causal inference for randomized trials with missing outcomes",
+          "url": "https://arxiv.org/abs/2612.41200v1",
+          "published_at": "2026-12-24T16:17:45Z"
+        },
+        {
+          "title": "Safely Optimal: Pure Exploration in Bandits with Unknown Linear Constraints",
+          "url": "https://arxiv.org/abs/2612.41198v1",
+          "published_at": "2026-12-24T16:16:29Z"
+        },
+        {
+          "title": "Silicon Politics: Predicting the Referendum Votes of Swiss Parliamentarians and Voters from Their Posts",
+          "url": "https://arxiv.org/abs/2612.41197v1",
+          "published_at": "2026-12-24T16:14:22Z"
+        },
+        {
+          "title": "Improving Plasticity in Continual Reinforcement Learning via Orthogonal Equivalence Transformation",
+          "url": "https://arxiv.org/abs/2612.41191v1",
+          "published_at": "2026-12-24T16:08:03Z"
+        },
+        {
+          "title": "When Should Robot-Use Agents Forget?",
+          "url": "https://arxiv.org/abs/2612.41181v1",
+          "published_at": "2026-12-24T16:02:48Z"
+        },
+        {
+          "title": "Expanders meet expressivity -- universal approximation and depth separation in sparse ReLU networks",
+          "url": "https://arxiv.org/abs/2612.41170v1",
+          "published_at": "2026-12-24T15:56:50Z"
+        },
+        {
+          "title": "Exploring Argumentative Knowledge in LLMs through Large-Scale Materialization",
+          "url": "https://arxiv.org/abs/2612.41160v1",
+          "published_at": "2026-12-24T15:51:57Z"
+        },
+        {
+          "title": "SAT: A SOM-Attention Transformer for Topology-Preserving and Interpretable Student Orientation Prediction",
+          "url": "https://arxiv.org/abs/2612.41157v1",
+          "published_at": "2026-12-24T15:49:03Z"
+        },
+        {
+          "title": "Spatial World Model: Spatially Structured Latent Dynamics and Planning",
+          "url": "https://arxiv.org/abs/2612.41156v1",
+          "published_at": "2026-12-24T15:47:29Z"
+        },
+        {
+          "title": "GeoMo: Geometry Is Enough for Camera-Motion Recognition",
+          "url": "https://arxiv.org/abs/2612.41154v1",
+          "published_at": "2026-12-24T15:47:05Z"
+        },
+        {
+          "title": "Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models",
+          "url": "https://arxiv.org/abs/2612.41143v1",
+          "published_at": "2026-12-24T15:39:52Z"
+        },
+        {
+          "title": "Deslopper",
+          "url": "https://arxiv.org/abs/2612.41139v1",
+          "published_at": "2026-12-24T15:38:20Z"
+        },
+        {
+          "title": "Shared Sparse Semantic IDs for Autoregressive and Parallel Generative Recommendation",
+          "url": "https://arxiv.org/abs/2612.41137v1",
+          "published_at": "2026-12-24T15:37:35Z"
+        },
+        {
+          "title": "How Transformers Learn the Semantic Structure of Language: Compositionality and Invariants of Internal Representations",
+          "url": "https://arxiv.org/abs/2612.41131v1",
+          "published_at": "2026-12-24T15:32:32Z"
+        },
+        {
+          "title": "Role-aware clinical question answering using Large Language Models in Intensive Care: Dataset Development and Experimental Evaluation",
+          "url": "https://arxiv.org/abs/2612.41123v1",
+          "published_at": "2026-12-24T15:27:54Z"
+        },
+        {
+          "title": "Post-hoc Pareto selection of trees for fairness-aware random forests",
+          "url": "https://arxiv.org/abs/2612.41119v1",
+          "published_at": "2026-12-24T15:25:14Z"
+        },
+        {
+          "title": "Cohomology-Aware Randomized Trial Spaces for Structure-Preserving PDE Approximation",
+          "url": "https://arxiv.org/abs/2612.41104v1",
+          "published_at": "2026-12-24T15:14:46Z"
+        },
+        {
+          "title": "Do Critical Questions Improve Argument Evaluation? An Experimental Study",
+          "url": "https://arxiv.org/abs/2612.41090v1",
+          "published_at": "2026-12-24T15:03:32Z"
+        },
+        {
+          "title": "DAIMON: label-free transfer learning for interatomic potentials and electronic couplings across chemical spaces",
+          "url": "https://arxiv.org/abs/2612.41086v1",
+          "published_at": "2026-12-24T14:56:39Z"
+        },
+        {
+          "title": "Clarification Timing under a Fixed Search Budget",
+          "url": "https://arxiv.org/abs/2612.41080v1",
+          "published_at": "2026-12-24T14:51:07Z"
+        },
+        {
+          "title": "Cross-conformal Gaussian process regression with locally adaptive prediction intervals for reliable data-driven electric motor design",
+          "url": "https://arxiv.org/abs/2612.41079v1",
+          "published_at": "2026-12-24T14:50:08Z"
+        },
+        {
+          "title": "FactorLLM1.0 Technical Report",
+          "url": "https://arxiv.org/abs/2612.41077v1",
+          "published_at": "2026-12-24T14:48:38Z"
+        },
+        {
+          "title": "Decomposing the Residue of Deletion Requests in Agent Memory",
+          "url": "https://arxiv.org/abs/2612.41075v1",
+          "published_at": "2026-12-24T14:47:52Z"
+        },
+        {
+          "title": "ForeGuard: Task-Grounded Predictive Multimodal Safety for Embodied Agents",
+          "url": "https://arxiv.org/abs/2612.41074v1",
+          "published_at": "2026-12-24T14:47:46Z"
+        },
+        {
+          "title": "Auditing the Evaluation of Sign Language Production with Known-Content Controls",
+          "url": "https://arxiv.org/abs/2612.41070v1",
+          "published_at": "2026-12-24T14:44:50Z"
+        },
+        {
+          "title": "DiffraCSP: Asynchronous Dual-Stream Flows for Crystal Generation and Diffraction Inversion",
+          "url": "https://arxiv.org/abs/2612.41067v1",
+          "published_at": "2026-12-24T14:43:06Z"
+        },
+        {
+          "title": "Turning Sampling Uncertainty into Risk Guarantees for MLLM-Based Video Temporal Grounding",
+          "url": "https://arxiv.org/abs/2612.41065v1",
+          "published_at": "2026-12-24T14:42:37Z"
+        },
+        {
+          "title": "Geometry-First Pretraining: Distilling Environment-Invariant Skeleton Structure into Lightweight Convolutional WiFi CSI Encoders for Cross-Environment Activity Recognition",
+          "url": "https://arxiv.org/abs/2612.41064v1",
+          "published_at": "2026-12-24T14:41:40Z"
+        },
+        {
+          "title": "Finding a Population Having the Better Distribution: Theory and Sequential Search",
+          "url": "https://arxiv.org/abs/2612.41060v1",
+          "published_at": "2026-12-24T14:39:04Z"
+        },
+        {
+          "title": "Signal or Spurious? The Diagnostic Trade-off of Debiasing Medical Vision Foundation Models",
+          "url": "https://arxiv.org/abs/2612.41059v1",
+          "published_at": "2026-12-24T14:33:48Z"
+        },
+        {
+          "title": "Nesterov Policy Optimization",
+          "url": "https://arxiv.org/abs/2612.41057v1",
+          "published_at": "2026-12-24T14:32:00Z"
+        },
+        {
+          "title": "DualGate: Early Stopping for Reasoning Language Models via Selective KV Cache Probing",
+          "url": "https://arxiv.org/abs/2612.41054v1",
+          "published_at": "2026-12-24T14:30:06Z"
+        },
+        {
+          "title": "PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models",
+          "url": "https://arxiv.org/abs/2612.41052v1",
+          "published_at": "2026-12-24T14:28:30Z"
+        },
+        {
+          "title": "A Favorable Regime Between ODE and SDE for Few-Step Diffusion Sampling",
+          "url": "https://arxiv.org/abs/2612.41046v1",
+          "published_at": "2026-12-24T14:25:51Z"
+        },
+        {
+          "title": "SDE Matching with Mixture Posteriors",
+          "url": "https://arxiv.org/abs/2612.41039v1",
+          "published_at": "2026-12-24T14:19:04Z"
+        },
+        {
+          "title": "Explaining Large Entities in Entity Matching",
+          "url": "https://arxiv.org/abs/2612.41038v1",
+          "published_at": "2026-12-24T14:17:34Z"
+        },
+        {
+          "title": "WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models",
+          "url": "https://arxiv.org/abs/2612.41035v1",
+          "published_at": "2026-12-24T14:15:06Z"
+        },
+        {
+          "title": "Is Explicit Phonetic Knowledge Worth It for Whisper? Cue Weighting and Knowledge Injection for the Korean Lenis-Aspirated-Fortis Contrast",
+          "url": "https://arxiv.org/abs/2612.41034v1",
+          "published_at": "2026-12-24T14:15:02Z"
+        },
+        {
+          "title": "Human vs. AI: Do Automated Audio Aesthetic Scores By Meta Audiobox Overlap with Human Perceived Music Complexity? A Study of Popular Drum Patterns",
+          "url": "https://arxiv.org/abs/2612.41032v1",
+          "published_at": "2026-12-24T14:13:56Z"
+        },
+        {
+          "title": "Information-based Invariance, Equivariance, and Expressivity for Graph Neural Networks",
+          "url": "https://arxiv.org/abs/2612.41026v1",
+          "published_at": "2026-12-24T14:11:33Z"
+        },
+        {
+          "title": "Self Decision Distillation: From Token Prediction to Jev-Like Typed Decision Making",
+          "url": "https://arxiv.org/abs/2612.41022v1",
+          "published_at": "2026-12-24T14:09:50Z"
+        },
+        {
+          "title": "Surface, Pairwise, or Joint: When to Escalate Context Selection under Reducible Uncertainty",
+          "url": "https://arxiv.org/abs/2612.41020v1",
+          "published_at": "2026-12-24T14:07:27Z"
+        },
+        {
+          "title": "GCL-MAD: Graph-Guided Conflict Localization for LLM Multi-Agent Debate",
+          "url": "https://arxiv.org/abs/2612.41017v1",
+          "published_at": "2026-12-24T14:06:39Z"
+        },
+        {
+          "title": "EvolvingResearch Benchmark: How Well Do Deep Research Agents Adapt to Evolving User Requirements?",
+          "url": "https://arxiv.org/abs/2612.41016v1",
+          "published_at": "2026-12-24T14:06:36Z"
+        },
+        {
+          "title": "Which Repairs Would Have Failed? Partial Identification of Watermark Effects in Coding Agents",
+          "url": "https://arxiv.org/abs/2612.41014v1",
+          "published_at": "2026-12-24T14:06:19Z"
+        },
+        {
+          "title": "Creating Music as a Go Player: a Process Reward Model of Music Generation",
+          "url": "https://arxiv.org/abs/2612.41009v1",
+          "published_at": "2026-12-24T13:59:19Z"
+        },
+        {
+          "title": "Efficient Filtering and Selection of Text-to-Image Diffusion Outputs with Conformal Guarantees",
+          "url": "https://arxiv.org/abs/2612.41004v1",
+          "published_at": "2026-12-24T13:54:13Z"
+        },
+        {
+          "title": "Correcting Stochastic Sampling in Coupled Flow Matching",
+          "url": "https://arxiv.org/abs/2612.40989v1",
+          "published_at": "2026-12-24T13:46:36Z"
+        },
+        {
+          "title": "OneCritic: Unified Video Generation Evaluation via Self-Evolving Harnesses and Verifiable RL",
+          "url": "https://arxiv.org/abs/2612.40984v1",
+          "published_at": "2026-12-24T13:45:31Z"
+        },
+        {
+          "title": "SURCO: Survivor Compensation for Recurrent State Pruning of State Space Models",
+          "url": "https://arxiv.org/abs/2612.40980v1",
+          "published_at": "2026-12-24T13:40:31Z"
+        },
+        {
+          "title": "CPE: Certified Partial Execution for Consensus-Based Program Selection",
+          "url": "https://arxiv.org/abs/2612.40978v1",
+          "published_at": "2026-12-24T13:39:09Z"
+        },
+        {
+          "title": "BenBiasEval: A Multi-Task Benchmark for Evaluating Social Bias in Language Models in Bengali",
+          "url": "https://arxiv.org/abs/2612.40974v1",
+          "published_at": "2026-12-24T13:37:02Z"
+        },
+        {
+          "title": "ReTBiLa: A Novel Resting-to-Task EEG Signals Prediction Framework with Bidirectional Decoupling and Latent Guiding for Early Detection of Subclinical Depression",
+          "url": "https://arxiv.org/abs/2612.40970v1",
+          "published_at": "2026-12-24T13:31:38Z"
+        },
+        {
+          "title": "How Much of the Satellite-Poverty Temporal Gap Is Survey Noise? Measuring and Respecting the Label-Noise Ceiling",
+          "url": "https://arxiv.org/abs/2612.40961v1",
+          "published_at": "2026-12-24T13:21:00Z"
+        },
+        {
+          "title": "CoLES: A Continual Learning Evaluation Suite for Forgetting and Plasticity in LLM Post-Training",
+          "url": "https://arxiv.org/abs/2612.40958v1",
+          "published_at": "2026-12-24T13:17:20Z"
+        },
+        {
+          "title": "DFT-level continuum solvation from small molecules to proteins with an equivariant neural network",
+          "url": "https://arxiv.org/abs/2612.40956v1",
+          "published_at": "2026-12-24T13:14:48Z"
+        },
+        {
+          "title": "CREMA: Stable RL in LLMs without importance ratios or router replay",
+          "url": "https://arxiv.org/abs/2612.40955v1",
+          "published_at": "2026-12-24T13:13:50Z"
+        },
+        {
+          "title": "Proportional Cake Cutting in Linear Expected Queries",
+          "url": "https://arxiv.org/abs/2612.40953v1",
+          "published_at": "2026-12-24T13:12:10Z"
+        },
+        {
+          "title": "Omega Tide on Tranquillitatis II: Digit Recall Across 4,096 Tokens with 512 Bytes of State",
+          "url": "https://arxiv.org/abs/2612.40952v1",
+          "published_at": "2026-12-24T13:11:43Z"
+        },
+        {
+          "title": "Proxy-Robust Training-free Detection of LLM-Generated Text via Calibrated Neuron-Level Evidence",
+          "url": "https://arxiv.org/abs/2612.40944v1",
+          "published_at": "2026-12-24T13:02:49Z"
+        },
+        {
+          "title": "CCV: Compositional Consensus Verification for Multimodal Geometry Reasoning",
+          "url": "https://arxiv.org/abs/2612.40941v1",
+          "published_at": "2026-12-24T13:01:54Z"
+        },
+        {
+          "title": "Improving DiskANN Search Throughput with Residual Quantization, Query-Dependent Entry Points, and Block Reuse",
+          "url": "https://arxiv.org/abs/2612.40938v1",
+          "published_at": "2026-12-24T12:59:47Z"
+        },
+        {
+          "title": "Aircraft Conceptual Design Chat (ACDC): An Agentic GraphRAG Framework Bridging Requirements and Design",
+          "url": "https://arxiv.org/abs/2612.40937v1",
+          "published_at": "2026-12-24T12:59:18Z"
+        },
+        {
+          "title": "SherryOmni: How Far Can One GPU Take You? Parameter-Efficient Adaptation of Qwen4 for Spoken Dialogue",
+          "url": "https://arxiv.org/abs/2612.40932v1",
+          "published_at": "2026-12-24T12:55:30Z"
+        },
+        {
+          "title": "Higher-Order Confidence Intervals for Large Language Model Evaluation",
+          "url": "https://arxiv.org/abs/2612.40927v1",
+          "published_at": "2026-12-24T12:49:23Z"
+        },
+        {
+          "title": "SAN: Style-Adaptive Zero-Shot Coordination via Dynamic Partner Inference",
+          "url": "https://arxiv.org/abs/2612.40925v1",
+          "published_at": "2026-12-24T12:47:01Z"
+        },
+        {
+          "title": "Reinforcement Learning from Outcomes Underpays Checking Evidence and Withholding Rare Forbidden Actions in Tool-Using Agents",
+          "url": "https://arxiv.org/abs/2612.40924v1",
+          "published_at": "2026-12-24T12:45:23Z"
+        },
+        {
+          "title": "Coordinated Denoising Stabilizes Cooperation in Diffusion Multi-Agent Reinforcement Learning",
+          "url": "https://arxiv.org/abs/2612.40912v1",
+          "published_at": "2026-12-24T12:40:07Z"
+        },
+        {
+          "title": "How Many Bits Does Intelligence Need? A Three-Term First-Principles Law Connecting Bit-Plane Arithmetic, Fisher Water-Filling, and Decision Flips",
+          "url": "https://arxiv.org/abs/2612.40897v1",
+          "published_at": "2026-12-24T12:30:26Z"
+        },
+        {
+          "title": "Predicting Chain-of-Thought Correctness from Trajectory Geometry",
+          "url": "https://arxiv.org/abs/2612.40886v1",
+          "published_at": "2026-12-24T12:22:14Z"
+        },
+        {
+          "title": "How Can Existing Lab Instruments Become Self-Driving? A First Look at KVM-Based Computer-Use Agents",
+          "url": "https://arxiv.org/abs/2612.40874v1",
+          "published_at": "2026-12-24T12:12:54Z"
+        },
+        {
+          "title": "DuplexOne: Real-Time Tool and Computer Use with a Single Full-Duplex Policy",
+          "url": "https://arxiv.org/abs/2612.40869v1",
+          "published_at": "2026-12-24T12:08:19Z"
+        },
+        {
+          "title": "CISE: Time Series Anomaly Detection as Constrained Initial State Estimation",
+          "url": "https://arxiv.org/abs/2612.40863v1",
+          "published_at": "2026-12-24T12:05:25Z"
+        },
+        {
+          "title": "OphENV: Do VLM Agents Selectively Rely on Real, Imperfect Ophthalmic Diagnostic Tools?",
+          "url": "https://arxiv.org/abs/2612.40861v1",
+          "published_at": "2026-12-24T12:03:10Z"
+        },
+        {
+          "title": "Handling Numeric Attribute Noise in Tables with a Corruption Prior",
+          "url": "https://arxiv.org/abs/2612.40854v1",
+          "published_at": "2026-12-24T11:57:32Z"
+        },
+        {
+          "title": "Depth beats Breadth: Rethinking Data Curation for SSL",
+          "url": "https://arxiv.org/abs/2612.40846v1",
+          "published_at": "2026-12-24T11:52:52Z"
+        },
+        {
+          "title": "Predicting Anomaly Scores, Not Signals: Anomaly Future Score for Multivariate Time Series Anomaly Prediction",
+          "url": "https://arxiv.org/abs/2612.40842v1",
+          "published_at": "2026-12-24T11:50:50Z"
+        },
+        {
+          "title": "When Multi-Institutional Dataset Aggregation Masks Shortcut-like Behavior in Foundation Models for Medical Imaging",
+          "url": "https://arxiv.org/abs/2612.40841v1",
+          "published_at": "2026-12-24T11:50:07Z"
+        },
+        {
+          "title": "Information-Preserving Subgraph Learning with Mamba for Scalable Traffic Speed Prediction",
+          "url": "https://arxiv.org/abs/2612.40837v1",
+          "published_at": "2026-12-24T11:48:51Z"
+        },
+        {
+          "title": "TailNLG: A Multilingual Benchmark Addressing Verbalization of Long-Tail Entities",
+          "url": "https://arxiv.org/abs/2612.40836v1",
+          "published_at": "2026-12-24T11:46:06Z"
+        },
+        {
+          "title": "WorldPACE: Physically Aligned Post-Training for Reliable World Modeling",
+          "url": "https://arxiv.org/abs/2612.40834v1",
+          "published_at": "2026-12-24T11:44:31Z"
+        },
+        {
+          "title": "A Spectral Theory of Explanations: Connecting SHAP Values with Formal Explanations",
+          "url": "https://arxiv.org/abs/2612.40833v1",
+          "published_at": "2026-12-24T11:41:20Z"
+        },
+        {
+          "title": "Are Images Necessary for Visual Safety Alignment?",
+          "url": "https://arxiv.org/abs/2612.40825v1",
+          "published_at": "2026-12-24T11:36:27Z"
+        },
+        {
+          "title": "Adapting Strong Receding-Horizon Quadruped Stair Policies: Action Selection, Dynamics Identification, Tracking Compensation, and Capability Retention",
+          "url": "https://arxiv.org/abs/2612.40820v1",
+          "published_at": "2026-12-24T11:33:17Z"
+        },
+        {
+          "title": "Do LLMs Open Negotiations Like Humans? Opening Behavior, Anchoring, and Debiasing",
+          "url": "https://arxiv.org/abs/2612.40817v1",
+          "published_at": "2026-12-24T11:32:52Z"
+        },
+        {
+          "title": "Non-crossing prediction intervals with kernel sum-of-squares",
+          "url": "https://arxiv.org/abs/2612.40814v1",
+          "published_at": "2026-12-24T11:31:07Z"
+        },
+        {
+          "title": "Thinking with Metacognition: Rebalanced Exploration-Exploitation in LLMs",
+          "url": "https://arxiv.org/abs/2612.40806v1",
+          "published_at": "2026-12-24T11:23:54Z"
+        },
+        {
+          "title": "Manushya-7B: Full-Duplex Spoken Dialogue in Hindi",
+          "url": "https://arxiv.org/abs/2612.40799v1",
+          "published_at": "2026-12-24T11:20:05Z"
+        },
+        {
+          "title": "ORIGIN-0: Embracing Action-Centric Physical AI Pretraining",
+          "url": "https://arxiv.org/abs/2612.40796v1",
+          "published_at": "2026-12-24T11:18:07Z"
+        },
+        {
+          "title": "Distribution-Aware Feature Response Explanations",
+          "url": "https://arxiv.org/abs/2612.40779v1",
+          "published_at": "2026-12-24T11:08:19Z"
+        },
+        {
+          "title": "PlantTaxa: An Intelligent Context-Aware Plant Disease Diagnosis and Agricultural Advisory Framework Using Deep Learning and Environmental Intelligence",
+          "url": "https://arxiv.org/abs/2612.40773v1",
+          "published_at": "2026-12-24T11:05:05Z"
+        },
+        {
+          "title": "All Gates Green: What Automated Checks Catch and Miss in an LLM Engine for Early-Stage Product Innovation",
+          "url": "https://arxiv.org/abs/2612.40769v1",
+          "published_at": "2026-12-24T11:02:47Z"
+        },
+        {
+          "title": "A Tropical Linear Approximation Framework and the Tropical Inversion Problem",
+          "url": "https://arxiv.org/abs/2612.40768v1",
+          "published_at": "2026-12-24T11:02:11Z"
+        },
+        {
+          "title": "Can Data Flows Be Tracked and Governed Across Systems? Towards an Interoperable Data Flow Protocol for Digital Public Infrastructures, Distributed Systems and AI Agents",
+          "url": "https://arxiv.org/abs/2612.40764v1",
+          "published_at": "2026-12-24T11:00:35Z"
+        },
+        {
+          "title": "A$^{4}$: Tree-Based Adaptive Action Anticipation and Allocation for LLM Agent Evolution",
+          "url": "https://arxiv.org/abs/2612.40763v1",
+          "published_at": "2026-12-24T10:59:31Z"
+        },
+        {
+          "title": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices",
+          "url": "https://arxiv.org/abs/2612.40754v1",
+          "published_at": "2026-12-24T10:54:38Z"
+        },
+        {
+          "title": "Calibrated Refusal Optimization for Multimodal Tool-Use Agents",
+          "url": "https://arxiv.org/abs/2612.40753v1",
+          "published_at": "2026-12-24T10:54:28Z"
+        },
+        {
+          "title": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
+          "url": "https://arxiv.org/abs/2612.40750v1",
+          "published_at": "2026-12-24T10:51:34Z"
+        },
+        {
+          "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+          "url": "https://arxiv.org/abs/2612.40749v1",
+          "published_at": "2026-12-24T10:51:30Z"
+        },
+        {
+          "title": "Authorization-Preserving Context for AI Agents",
+          "url": "https://arxiv.org/abs/2612.40743v1",
+          "published_at": "2026-12-24T10:46:45Z"
+        },
+        {
+          "title": "MacroFit: Hardware-Efficient Macro Scaling for MXFP4 Quantization",
+          "url": "https://arxiv.org/abs/2612.40738v1",
+          "published_at": "2026-12-24T10:40:26Z"
+        },
+        {
+          "title": "Ideomimicry: Language Models Adopt the Political Stance of What They Read and Whom They Talk To",
+          "url": "https://arxiv.org/abs/2612.40735v1",
+          "published_at": "2026-12-24T10:37:14Z"
+        },
+        {
+          "title": "LS-JEPA: Learning Long Short-Term Dynamics for Fast Latent Planning",
+          "url": "https://arxiv.org/abs/2612.40732v1",
+          "published_at": "2026-12-24T10:29:30Z"
+        },
+        {
+          "title": "Does Sparse Attention Fail the Heads That Copy?",
+          "url": "https://arxiv.org/abs/2612.40731v1",
+          "published_at": "2026-12-24T10:29:06Z"
+        },
+        {
+          "title": "How Visual Encoder Features Shape Interpretations of Ambiguous Figures",
+          "url": "https://arxiv.org/abs/2612.40730v1",
+          "published_at": "2026-12-24T10:23:58Z"
+        },
+        {
+          "title": "Group Advantage-Invariance Policy Optimization",
+          "url": "https://arxiv.org/abs/2612.40728v1",
+          "published_at": "2026-12-24T10:23:37Z"
+        },
+        {
+          "title": "A Comparison of Human and AI-Generated Formalisations of Hochster's Theorem",
+          "url": "https://arxiv.org/abs/2612.40714v1",
+          "published_at": "2026-12-24T10:12:22Z"
+        },
+        {
+          "title": "Beyond Ranking: How Score Spacing Shapes Visual Token Pruning",
+          "url": "https://arxiv.org/abs/2612.40712v1",
+          "published_at": "2026-12-24T10:10:16Z"
+        },
+        {
+          "title": "Fail or Foul: Evaluating Unsafe Goal-Seeking in LLM Agents When Legitimate Reward Acquisition Is Blocked",
+          "url": "https://arxiv.org/abs/2612.40708v1",
+          "published_at": "2026-12-24T10:05:36Z"
+        },
+        {
+          "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
+          "url": "https://arxiv.org/abs/2612.40707v1",
+          "published_at": "2026-12-24T10:04:44Z"
+        },
+        {
+          "title": "Which gates matter? An empirical study of post-detection alert filtering for low-count business metrics",
+          "url": "https://arxiv.org/abs/2612.40700v1",
+          "published_at": "2026-12-24T09:59:52Z"
+        },
+        {
+          "title": "DeRTL: Decoupling Design Reasoning from Implementation for Agentic RTL Generation",
+          "url": "https://arxiv.org/abs/2612.40697v1",
+          "published_at": "2026-12-24T09:58:00Z"
+        },
+        {
+          "title": "TorchSpec: A Framework for Disaggregated Speculative Decode Training",
+          "url": "https://arxiv.org/abs/2612.40677v1",
+          "published_at": "2026-12-24T09:41:19Z"
+        }
+      ]
+    },
+    {
+      "source_id": "hf-daily-papers",
+      "name": "Hugging Face Daily Papers",
+      "core": false,
+      "method": "api",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://huggingface.co/api/daily_papers",
+      "status": "partial",
+      "evidence": "接口返回 100 篇，其中收录时刻在窗口内的 41 篇列入 listing_seen；收录日不等于论文提交日，未计入新闻条目，论文未审阅。（复用 ai-daily-collect 05:42 补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [],
+      "script_status": "ok",
+      "listing_seen": [
+        {
+          "title": "Knowledge Distillation as Conditional Generation",
+          "url": "https://huggingface.co/papers/2507.14503",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 1
+        },
+        {
+          "title": "Adaptive Gradient Descent Breaks the Silver Rate",
+          "url": "https://huggingface.co/papers/2612.38130",
+          "published_at": "2026-12-22T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 9
+        },
+        {
+          "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+          "url": "https://huggingface.co/papers/2612.41450",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 100
+        },
+        {
+          "title": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
+          "url": "https://huggingface.co/papers/2612.34295",
+          "published_at": "2026-12-20T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 1
+        },
+        {
+          "title": "Language Models as Observers of Their Own Bias",
+          "url": "https://huggingface.co/papers/2612.34280",
+          "published_at": "2026-12-20T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 2
+        },
+        {
+          "title": "Do LLM Reviewers Favor LLM-Rewritten Papers? Evidence from Neutral and Acceptance-Maximizing Rewrites",
+          "url": "https://huggingface.co/papers/2612.41229",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 3
+        },
+        {
+          "title": "World2Code: Rethinking the Role of Video Diffusion in Code World Models",
+          "url": "https://huggingface.co/papers/2612.41084",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 2
+        },
+        {
+          "title": "R^2: Geometric Regressors Are Effective Point Cloud Registration Learners",
+          "url": "https://huggingface.co/papers/2612.37025",
+          "published_at": "2026-12-21T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 1
+        },
+        {
+          "title": "MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?",
+          "url": "https://huggingface.co/papers/2612.35130",
+          "published_at": "2026-12-21T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 2
+        },
+        {
+          "title": "BambooSR: Super-Resolving Dark Matter Detection with Physics-Aware Implicit Neural Representation",
+          "url": "https://huggingface.co/papers/2612.31909",
+          "published_at": "2026-12-18T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 8
+        },
+        {
+          "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+          "url": "https://huggingface.co/papers/2612.40749",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
+          "url": "https://huggingface.co/papers/2612.37946",
+          "published_at": "2026-12-21T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 5
+        },
+        {
+          "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
+          "url": "https://huggingface.co/papers/2612.39025",
+          "published_at": "2026-12-22T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 11
+        },
+        {
+          "title": "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf",
+          "url": "https://huggingface.co/papers/2612.40954",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 3
+        },
+        {
+          "title": "SafeJev: Toward Scalable Monitoring through Question-Conditioned Activation Monitoring",
+          "url": "https://huggingface.co/papers/2612.37326",
+          "published_at": "2026-12-21T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 7
+        },
+        {
+          "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+          "url": "https://huggingface.co/papers/2612.40502",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 8
+        },
+        {
+          "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+          "url": "https://huggingface.co/papers/2612.41432",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 7
+        },
+        {
+          "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+          "url": "https://huggingface.co/papers/2612.41291",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 95
+        },
+        {
+          "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+          "url": "https://huggingface.co/papers/2612.40532",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 3
+        },
+        {
+          "title": "SpaceNeXt: Spatial Understanding Is All About Language-Geometry Consistency",
+          "url": "https://huggingface.co/papers/2612.30876",
+          "published_at": "2026-12-17T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+          "url": "https://huggingface.co/papers/2612.41368",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 30
+        },
+        {
+          "title": "DreamTamer: From Lucky Samples to Reliable Futures in Action Conditioned World Models",
+          "url": "https://huggingface.co/papers/2612.39173",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 4
+        },
+        {
+          "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+          "url": "https://huggingface.co/papers/2612.41332",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 8
+        },
+        {
+          "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+          "url": "https://huggingface.co/papers/2612.40097",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 9
+        },
+        {
+          "title": "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
+          "url": "https://huggingface.co/papers/2612.41441",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 14
+        },
+        {
+          "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+          "url": "https://huggingface.co/papers/2612.41454",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 12
+        },
+        {
+          "title": "SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models",
+          "url": "https://huggingface.co/papers/2612.33738",
+          "published_at": "2026-12-19T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 7
+        },
+        {
+          "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+          "url": "https://huggingface.co/papers/2612.41443",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 24
+        },
+        {
+          "title": "Nesterov Policy Optimization",
+          "url": "https://huggingface.co/papers/2612.41057",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 10
+        },
+        {
+          "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+          "url": "https://huggingface.co/papers/2612.39353",
+          "published_at": "2026-12-22T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 47
+        },
+        {
+          "title": "CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging",
+          "url": "https://huggingface.co/papers/2612.38977",
+          "published_at": "2026-12-22T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 6
+        },
+        {
+          "title": "MoRA-World: A World Robots Can Practice In",
+          "url": "https://huggingface.co/papers/2612.40964",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 15
+        },
+        {
+          "title": "Human-Venus: A Vision-Language Model for Human-Centric Image and Video Understanding",
+          "url": "https://huggingface.co/papers/2612.32047",
+          "published_at": "2026-12-18T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 10
+        },
+        {
+          "title": "Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space",
+          "url": "https://huggingface.co/papers/2612.39846",
+          "published_at": "2026-12-22T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 10
+        },
+        {
+          "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+          "url": "https://huggingface.co/papers/2612.31967",
+          "published_at": "2026-12-23T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 77
+        },
+        {
+          "title": "From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets",
+          "url": "https://huggingface.co/papers/2612.39800",
+          "published_at": "2026-12-22T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 9
+        },
+        {
+          "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+          "url": "https://huggingface.co/papers/2612.32186",
+          "published_at": "2026-12-18T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 71
+        },
+        {
+          "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+          "url": "https://huggingface.co/papers/2612.38897",
+          "published_at": "2026-12-22T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 29
+        },
+        {
+          "title": "WorldVerse: Any Views To Compose, One World To Traverse",
+          "url": "https://huggingface.co/papers/2612.39578",
+          "published_at": "2026-12-22T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 36
+        },
+        {
+          "title": "DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts",
+          "url": "https://huggingface.co/papers/2612.39741",
+          "published_at": "2026-12-22T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 5
+        },
+        {
+          "title": "Omni-Agent: Harnessing Agents for Any Modality",
+          "url": "https://huggingface.co/papers/2612.35524",
+          "published_at": "2026-12-20T19:00:00.000Z",
+          "daily_at": "2026-12-25T00:00:00.000Z",
+          "upvotes": 31
+        }
+      ]
+    },
+    {
+      "source_id": "openreview",
+      "name": "OpenReview",
+      "core": false,
+      "method": "browser",
+      "checked_at": "2026-12-25T21:42:31+00:00",
+      "checked_url": "https://openreview.net/group?id=TMLR",
+      "status": "partial",
+      "evidence": "内置浏览器：打开 TMLR venue，等 8 秒仍停在 LOADING，没有读到投稿列表和时间范围，记 partial。（复用 ai-daily-collect 05:42 内置浏览器补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "github-trending",
+      "name": "GitHub Trending（日榜 + Python 日榜）",
+      "core": true,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://github.com/trending?since=daily",
+      "status": "partial",
+      "evidence": "日榜 15 个仓库列入 listing_seen；15 个的总 star 数已用 api.github.com 读取；当日新增 star 只有页面数字，仓库内容未核，记 partial。（复用 ai-daily-collect 05:42 补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [],
+      "script_status": "ok",
+      "listing_seen": [
+        {
+          "repo": "Thysrael/Horizon",
+          "url": "https://github.com/Thysrael/Horizon",
+          "stars_today_page": "1,026",
+          "stars_api": 17907
+        },
+        {
+          "repo": "ccch1mneyyy/dsh-Go",
+          "url": "https://github.com/ccch1mneyyy/dsh-Go",
+          "stars_today_page": "2,386",
+          "stars_api": 77498
+        },
+        {
+          "repo": "google-gemini/demolab",
+          "url": "https://github.com/google-gemini/demolab",
+          "stars_today_page": "882",
+          "stars_api": 10114
+        },
+        {
+          "repo": "alibaba/open-code-review",
+          "url": "https://github.com/alibaba/open-code-review",
+          "stars_today_page": "455",
+          "stars_api": 61235
+        },
+        {
+          "repo": "mlflow/mlflow",
+          "url": "https://github.com/mlflow/mlflow",
+          "stars_today_page": "95",
+          "stars_api": 30277
+        },
+        {
+          "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+          "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+          "stars_today_page": "1,963",
+          "stars_api": 171628
+        },
+        {
+          "repo": "kalil0321/reverse-api-engineer",
+          "url": "https://github.com/kalil0321/reverse-api-engineer",
+          "stars_today_page": "1,522",
+          "stars_api": 11378
+        },
+        {
+          "repo": "Gamer92000/echo-dot-assist",
+          "url": "https://github.com/Gamer92000/echo-dot-assist",
+          "stars_today_page": "293",
+          "stars_api": 3711
+        },
+        {
+          "repo": "ccch1mneyyy/dsh-TUI",
+          "url": "https://github.com/ccch1mneyyy/dsh-TUI",
+          "stars_today_page": "55",
+          "stars_api": 9632
+        },
+        {
+          "repo": "pydantic/monty",
+          "url": "https://github.com/pydantic/monty",
+          "stars_today_page": "281",
+          "stars_api": 10179
+        },
+        {
+          "repo": "armanlife/arman-vpn-client",
+          "url": "https://github.com/armanlife/arman-vpn-client",
+          "stars_today_page": "396",
+          "stars_api": 2441
+        },
+        {
+          "repo": "thesysdev/openui",
+          "url": "https://github.com/thesysdev/openui",
+          "stars_today_page": "301",
+          "stars_api": 25901
+        },
+        {
+          "repo": "BerriAI/litellm",
+          "url": "https://github.com/BerriAI/litellm",
+          "stars_today_page": "267",
+          "stars_api": 66024
+        },
+        {
+          "repo": "0x0funky/agent-sprite-forge",
+          "url": "https://github.com/0x0funky/agent-sprite-forge",
+          "stars_today_page": "127",
+          "stars_api": 7355
+        },
+        {
+          "repo": "pingdotgg/t3code",
+          "url": "https://github.com/pingdotgg/t3code",
+          "stars_today_page": "1,283",
+          "stars_api": 112125
+        }
+      ]
+    },
+    {
+      "source_id": "36kr-ai",
+      "name": "36氪 AI 频道（逐篇核验原创与转载）",
+      "core": false,
+      "method": "browser",
+      "checked_at": "2026-12-25T21:42:31+00:00",
+      "checked_url": "https://www.36kr.com/information/AI/",
+      "status": "partial",
+      "evidence": "内置浏览器：加载更多后列表越过窗口起点；列表按时间倒序，打开文章页定位边界：4125951372040072 发布于北京 12-24 17:36:50，早于起点 17:38:08，它之前的 50 篇收入。其中 30 篇的时间取自列表页自带数据（到秒），1 篇取自文章页，其余只有相对时间或日期。含推广等非新闻条目，original/relay 未核，正文未通读，记 partial。（复用 ai-daily-collect 05:42 内置浏览器补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [
+        {
+          "title": "AI这一年，未来来过好几次：回望2026",
+          "url": "https://www.36kr.com/p/4127545692953092",
+          "published_at": "2026-12-25T21:11:52+08:00",
+          "date_precision": "second",
+          "byline": "36氪的朋友们",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "大模型真正的壁垒全在“模型之外”，回首2026年的最后拼图：从5%到证出黎曼猜想，AI如何在十个月里跑出人类视野？",
+          "url": "https://www.36kr.com/p/4127560438094342",
+          "published_at": "2026-12-25T21:11:23+08:00",
+          "date_precision": "second",
+          "byline": "AI科技大本营",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "美国教授预警：大事都让AI做主，人类恐活成「宠物」",
+          "url": "https://www.36kr.com/p/4127540825447175",
+          "published_at": "2026-12-25T20:21:06+08:00",
+          "date_precision": "second",
+          "byline": "新智元",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "AI能救VR头显吗？",
+          "url": "https://www.36kr.com/p/4127588028848640",
+          "published_at": "2026-12-25T20:20:02+08:00",
+          "date_precision": "second",
+          "byline": "AIX财经",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "又一家70亿美金独角兽，给AI做搜索，一门被低估的超级生意",
+          "url": "https://www.36kr.com/p/4127588085078536",
+          "published_at": "2026-12-25T20:19:49+08:00",
+          "date_precision": "second",
+          "byline": "硅基观察Pro",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "AI视频重新定义 “拍电影”",
+          "url": "https://www.36kr.com/p/4127449659022088",
+          "published_at": "2026-12-25T18:52:46+08:00",
+          "date_precision": "second",
+          "byline": "36氪的朋友们",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "流形空间：一年融了近10亿，世界模型公司何去何从？",
+          "url": "https://www.36kr.com/p/4127242498021891",
+          "published_at": "2026-12-25T18:46:07+08:00",
+          "date_precision": "second",
+          "byline": "陆玖商业评论",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "比尔·盖茨：20年内人类不再需要工作，中国AI科学家数量遥遥领先",
+          "url": "https://www.36kr.com/p/4127343129025287",
+          "published_at": "2026-12-25T18:43:47+08:00",
+          "date_precision": "second",
+          "byline": "科技每日推送",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "先别焦虑，我们真的需要“最好的”模型吗？",
+          "url": "https://www.36kr.com/p/4127399988011780",
+          "published_at": "2026-12-25T18:11:53+08:00",
+          "date_precision": "second",
+          "byline": "具身研习社",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "OpenAI的17个AI办了一场中式婚礼，但这不是一个浪漫故事",
+          "url": "https://www.36kr.com/p/4127323256560388",
+          "published_at": "2026-12-25T18:05:22+08:00",
+          "date_precision": "second",
+          "byline": "爱范儿",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "一觉醒来被CTO灵魂拷问：Jira创始人亲测无人软件工厂，揭秘行业烧掉十万美元Token却全盘搞砸的真相",
+          "url": "https://www.36kr.com/p/4127127749909255",
+          "published_at": "2026-12-25T17:36:37+08:00",
+          "date_precision": "second",
+          "byline": "极客邦科技InfoQ",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "2026年度复盘：别看AI无所不能，你必须学会什么事都自己干",
+          "url": "https://www.36kr.com/p/4127201509825281",
+          "published_at": "2026-12-25T17:35:39+08:00",
+          "date_precision": "second",
+          "byline": "韩叙",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "科大讯飞投资，宠物AI科技公司PettiChat，完成千万元级天使轮融资｜36氪首发",
+          "url": "https://www.36kr.com/p/4126212773829120",
+          "published_at": "2026-12-25T17:19:36+08:00",
+          "date_precision": "second",
+          "byline": "刘文博（瀚海）",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "原力无限抢跑了半场“旧生意”",
+          "url": "https://www.36kr.com/p/4127300377631234",
+          "published_at": "2026-12-25T16:33:19+08:00",
+          "date_precision": "second",
+          "byline": "深渡Cross",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "6346亿重仓AI与具身机器人，2026年中国资本流向哪？",
+          "url": "https://www.36kr.com/p/4127153113389829",
+          "published_at": "2026-12-25T16:11:05+08:00",
+          "date_precision": "second",
+          "byline": "产业家",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "850吨纸书运往美国，AI巨头开始全球扫书，扫后即焚",
+          "url": "https://www.36kr.com/p/4127304849120001",
+          "published_at": "2026-12-25T16:01:45+08:00",
+          "date_precision": "second",
+          "byline": "凤凰网科技",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "罕见，马斯克刚收购了一家德国公司",
+          "url": "https://www.36kr.com/p/4127220620417798",
+          "published_at": "2026-12-25T15:42:04+08:00",
+          "date_precision": "second",
+          "byline": "智能车参考",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "卡帕西遭Hermes主创怒怼，Anthropic被曝限制员工参与开放AI研究",
+          "url": "https://www.36kr.com/p/4127310974573060",
+          "published_at": "2026-12-25T15:40:39+08:00",
+          "date_precision": "second",
+          "byline": "量子位",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "可灵4.0用户观察｜超7000条评论、3组跨代实测：36氪AI测评独家深度评测",
+          "url": "https://www.36kr.com/p/4121576025231369",
+          "published_at": "2026-12-25T14:29:57+08:00",
+          "date_precision": "second",
+          "byline": "36氪AI测评",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "「能工智人」大模型，一个月吸引2500万人",
+          "url": "https://www.36kr.com/p/4126265881910016",
+          "published_at": "2026-12-25T11:52:58+08:00",
+          "date_precision": "second",
+          "byline": "白鲸出海",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "买下850吨纸质书再销毁，AI巨头到底在争夺什么？",
+          "url": "https://www.36kr.com/p/4127017269027590",
+          "published_at": "2026-12-25T11:45:03+08:00",
+          "date_precision": "second",
+          "byline": "BT财经",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "美股 5万个AI瞒着人类干活，马斯克发出警告，华尔街却疯狂买入，2万亿Anthropic到底值不值？",
+          "url": "https://www.36kr.com/p/4127035158929924",
+          "published_at": "2026-12-25T11:38:48+08:00",
+          "date_precision": "second",
+          "byline": "美股投资网",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "花5美元就能抄走别人5年心血，AI正在催生一种廉价的优越感",
+          "url": "https://www.36kr.com/p/4127021616962308",
+          "published_at": "2026-12-25T11:38:27+08:00",
+          "date_precision": "second",
+          "byline": "爱范儿",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "吴永辉离职，字节会迎来一场谷歌式逆袭吗？",
+          "url": "https://www.36kr.com/p/4127023044862465",
+          "published_at": "2026-12-25T11:37:54+08:00",
+          "date_precision": "second",
+          "byline": "字母榜",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "最前线丨AI烹饪品牌虎一科技收购纽交所上市公司旗下品牌",
+          "url": "https://www.36kr.com/p/4127019412953858",
+          "published_at": "2026-12-25T10:22:05+08:00",
+          "date_precision": "second",
+          "byline": "欧雪",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "2026十大AI事件回顾：AI闯出实验室，硅谷开始讲鬼故事",
+          "url": "https://www.36kr.com/p/4126974847836677",
+          "published_at": "2026-12-25T10:12:50+08:00",
+          "date_precision": "second",
+          "byline": "锌产业",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "柯洁长文感慨AI冲击十年：别卷了",
+          "url": "https://www.36kr.com/p/4126925142399490",
+          "published_at": "2026-12-25T10:12:11+08:00",
+          "date_precision": "second",
+          "byline": "量子位",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "谷歌AI同事研发指南",
+          "url": "https://www.36kr.com/p/4126954683669248",
+          "published_at": "2026-12-25T09:30:16+08:00",
+          "date_precision": "second",
+          "byline": "新智元",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "204 家上市公司的 AI 转型 J 型曲线：47% 处于低谷",
+          "url": "https://www.36kr.com/p/4126916718336777",
+          "published_at": "2026-12-25T08:51:31+08:00",
+          "date_precision": "second",
+          "byline": "艾瑞咨询",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "从OpenAI到Anthropic：头部大模型公司，正在成为AI安全博弈的中心",
+          "url": "https://www.36kr.com/p/4126175661759232",
+          "published_at": "2026-12-25T08:26:45+08:00",
+          "date_precision": "second",
+          "byline": "深潜atom",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "大厂集体关停Agent：AI智能体开始淘汰赛",
+          "url": "https://www.36kr.com/p/4126520917091072",
+          "published_at": "2026-12-25",
+          "date_precision": "day_from_relative",
+          "byline": "厚雪商业",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "找个人工客服，越来越难了",
+          "url": "https://www.36kr.com/p/4126887679318530",
+          "published_at": "2026-12-25",
+          "date_precision": "day_from_relative",
+          "byline": "中国企业家杂志",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "Karpathy入职当天被「闭麦」，Anthropic被曝禁碰开放研究",
+          "url": "https://www.36kr.com/p/4126896789166596",
+          "published_at": "2026-12-25",
+          "date_precision": "day_from_relative",
+          "byline": "新智元",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "Claude Code之父又来教大家用AI了",
+          "url": "https://www.36kr.com/p/4126383987759881",
+          "published_at": "2026-12-25",
+          "date_precision": "day_from_relative",
+          "byline": "机器之心",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "OpenAI七大神秘模型连夜曝光，17个AI办浪漫中式婚礼，还生了个女儿",
+          "url": "https://www.36kr.com/p/4126875385387529",
+          "published_at": "2026-12-25",
+          "date_precision": "day_from_relative",
+          "byline": "新智元",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "AI行业的年度账本：5190亿美元进账，一句“转人工”出账",
+          "url": "https://www.36kr.com/p/4125837699438215",
+          "published_at": "2026-12-24",
+          "date_precision": "day",
+          "byline": "博望财经",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "谷歌Antigravity，终于支持原生中文了",
+          "url": "https://www.36kr.com/p/4126136366961161",
+          "published_at": "2026-12-24",
+          "date_precision": "day",
+          "byline": "新智元",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "AI解决不了诗人挨饿的事",
+          "url": "https://www.36kr.com/p/4126142750447497",
+          "published_at": "2026-12-24",
+          "date_precision": "day",
+          "byline": "这个世界出BUG",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "OpenAI内部17个智能体办了场仙侠婚礼？官方公布失控调查报告",
+          "url": "https://www.36kr.com/p/4126165680003589",
+          "published_at": "2026-12-24",
+          "date_precision": "day",
+          "byline": "AI前线",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "我和我的AI搭子：北大数学家亲历的风暴之年",
+          "url": "https://www.36kr.com/p/4126169612327680",
+          "published_at": "2026-12-24",
+          "date_precision": "day",
+          "byline": "36氪的朋友们",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "OpenAI，谋划首款硬件设备销售渠道",
+          "url": "https://www.36kr.com/p/4126138710987520",
+          "published_at": "2026-12-24",
+          "date_precision": "day",
+          "byline": "36氪的朋友们",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "3个月拿下13万家餐厅，AI外卖偷家“美团”",
+          "url": "https://www.36kr.com/p/4126150309681670",
+          "published_at": "2026-12-24",
+          "date_precision": "day",
+          "byline": "硅基观察Pro",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "2500亿扫货英伟达，SpaceX 的算力豪赌能成吗？",
+          "url": "https://www.36kr.com/p/4126117791502851",
+          "published_at": "2026-12-24",
+          "date_precision": "day",
+          "byline": "海豚投研",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "我不再养虾了，因为所有 AI 都越来越像龙虾了",
+          "url": "https://www.36kr.com/p/4126119758565890",
+          "published_at": "2026-12-24",
+          "date_precision": "day",
+          "byline": "爱范儿",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "OpenAI卖起了早鸟票",
+          "url": "https://www.36kr.com/p/4126083147503241",
+          "published_at": "2026-12-24T19:22:10+08:00",
+          "date_precision": "second",
+          "byline": "数智奔流",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "2026大厂AI变阵：组织在收拢，人才在流动",
+          "url": "https://www.36kr.com/p/4126069468860935",
+          "published_at": "2026-12-24",
+          "date_precision": "day",
+          "byline": "DoNews",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "AI对真实世界渗透，看看热搜就知道了",
+          "url": "https://www.36kr.com/p/4126042937496323",
+          "published_at": "2026-12-24",
+          "date_precision": "day",
+          "byline": "寻空",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "“女儿”小模型的诗歌是中文，OpenAI员工加班赶工披露智能体事件细节",
+          "url": "https://www.36kr.com/p/4126042863112960",
+          "published_at": "2026-12-24",
+          "date_precision": "day",
+          "byline": "凤凰网科技",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "Transformer核心贡献者离开OpenAI，曾领导研发o1",
+          "url": "https://www.36kr.com/p/4126023126799110",
+          "published_at": "2026-12-24",
+          "date_precision": "day",
+          "byline": "量子位",
+          "original_or_relay": "unverified"
+        },
+        {
+          "title": "谁在定义 AI 的未来？",
+          "url": "https://www.36kr.com/p/4125979647464196",
+          "published_at": "2026-12-24",
+          "date_precision": "day",
+          "byline": "腾讯研究院",
+          "original_or_relay": "unverified"
+        }
+      ],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "cac-ai",
+      "name": "国家网信办·网信发布（AI 相关）",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.cac.gov.cn/wxzw/wxfb/A093702index_1.htm",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 20 处，最新 2026-12-18；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "bytedance-seed",
+      "name": "字节跳动 Seed·博客与论文",
+      "core": false,
+      "method": "browser",
+      "checked_at": "2026-12-25T21:42:31+00:00",
+      "checked_url": "https://seed.bytedance.com/research（跳转 /zh/research）",
+      "status": "partial",
+      "evidence": "内置浏览器：可见的带日期卡片：博客最新 2026.11.30，精选论文最新 2026.10.25；首张卡片 Seed3D 3.0 未显示日期，无法证明不在窗口内（12-23 期收据记录当时模型博客最新为 2026.12.14），记 partial。（复用 ai-daily-collect 05:42 内置浏览器补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "minimax",
+      "name": "MiniMax·News & Updates",
+      "core": false,
+      "method": "browser",
+      "checked_at": "2026-12-25T21:42:31+00:00",
+      "checked_url": "https://www.minimax.io/news",
+      "status": "ok",
+      "evidence": "内置浏览器：News 列表最新 Dec 07, 2026；Blog 列表页最新 2026-12-22（EDA 合作），其后 12-16，均早于窗口起点；窗口内 0 条。（复用 ai-daily-collect 05:42 内置浏览器补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "techcrunch-ai",
+      "name": "TechCrunch",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://techcrunch.com/category/artificial-intelligence/",
+      "status": "ok",
+      "evidence": "官方 RSS 最早到 2026-12-21，越过窗口起点，窗口内 3 篇，时间到秒；逐篇请求文章页，3/3 篇的标题和日期与 RSS 一致（程序核对，未通读正文）。（复用 ai-daily-collect 05:42 补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [
+        {
+          "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+          "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+          "published_at": "2026-12-24T22:32:42+00:00",
+          "date_precision": "second",
+          "byline": "Amanda Silberling",
+          "article_check": "HTTP 200，标题与日期一致"
+        },
+        {
+          "title": "Why tech made us feel insane this year",
+          "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+          "published_at": "2026-12-24T16:01:28+00:00",
+          "date_precision": "second",
+          "byline": "Amanda Silberling",
+          "article_check": "HTTP 200，标题与日期一致"
+        },
+        {
+          "title": "Popular to-do app Things now works with ChatGPT and Claude",
+          "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+          "published_at": "2026-12-24T15:00:00+00:00",
+          "date_precision": "second",
+          "byline": "Sarah Perez",
+          "article_check": "HTTP 200，标题与日期一致"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "ars-technica-ai",
+      "name": "Ars Technica",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://arstechnica.com/ai/",
+      "status": "partial",
+      "evidence": "栏目页脚本请求 HTTP 403，改读 https://arstechnica.com/ai/feed/；官方 RSS 最早到 2026-12-15，越过窗口起点，窗口内 0 篇，时间到秒；逐篇请求文章页，0/0 篇的标题和日期与 RSS 一致（程序核对，未通读正文）。（复用 ai-daily-collect 05:42 补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [],
+      "script_status": "failed"
+    },
+    {
+      "source_id": "mit-technology-review-ai",
+      "name": "MIT Technology Review",
+      "core": false,
+      "method": "browser",
+      "checked_at": "2026-12-25T21:42:31+00:00",
+      "checked_url": "https://www.technologyreview.com/topic/artificial-intelligence/",
+      "status": "ok",
+      "evidence": "内置浏览器：窗口内 1 篇，请求原文页核对了标题、作者和日期，时刻取自官方栏目 RSS；下一篇为 12-23，早于窗口起点。（复用 ai-daily-collect 05:42 内置浏览器补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [
+        {
+          "title": "AI is giving people an extreme case of future shock",
+          "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+          "published_at": "2026-12-24T10:00:00+00:00",
+          "date_precision": "second",
+          "byline": "Lee Vinsel"
+        }
+      ],
+      "script_status": "pending"
+    },
+    {
+      "source_id": "404-media",
+      "name": "404 Media",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.404media.co/",
+      "status": "ok",
+      "evidence": "官方 RSS 最早到 2026-12-17，越过窗口起点，窗口内 3 篇，时间到秒；逐篇请求文章页，3/3 篇的标题和日期与 RSS 一致（程序核对，未通读正文）。（复用 ai-daily-collect 05:42 补查结果，准备阶段验收；该时刻至 06:00 的最后一段未重查）",
+      "items": [
+        {
+          "title": "Christmas Open Thread: What Is Your Family Using AI For?",
+          "url": "https://www.404media.co/christmas-open-thread-what-is-your-family-using-ai-for/",
+          "published_at": "2026-12-25T17:24:22+00:00",
+          "date_precision": "second",
+          "byline": "Jason Koebler",
+          "article_check": "HTTP 200，标题与日期一致"
+        },
+        {
+          "title": "The Dead Internet Is Worse Than We Could Have Ever Imagined",
+          "url": "https://www.404media.co/the-dead-internet-is-worse-than-we-could-have-ever-imagined/",
+          "published_at": "2026-12-24T14:01:00+00:00",
+          "date_precision": "second",
+          "byline": "Jason Koebler",
+          "article_check": "HTTP 200，标题与日期一致"
+        },
+        {
+          "title": "Meta Has Created a Circular Dead Internet of AI Advertising Hell",
+          "url": "https://www.404media.co/meta-has-created-a-circular-dead-internet-of-ai-advertising-hell/",
+          "published_at": "2026-12-24T14:00:00+00:00",
+          "date_precision": "second",
+          "byline": "Jason Koebler",
+          "article_check": "HTTP 200，标题与日期一致"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "wired-ai",
+      "name": "WIRED",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.wired.com/feed/tag/ai/latest/rss",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-12-24T11:00:00+00:00；窗口内 2 条",
+      "items": [
+        {
+          "title": "The Year the Internet Learned to Stop Worrying and Love Fake Content",
+          "url": "https://www.wired.com/story/expired-tired-wired-ai-memes-fake-content/",
+          "published_at": "2026-12-24T11:00:00+00:00"
+        },
+        {
+          "title": "Silicon Valley Is Having a Spiritual Reckoning. It Starts With the Pope",
+          "url": "https://www.wired.com/story/expired-tired-wired-ai-religion/",
+          "published_at": "2026-12-24T11:00:00+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "the-verge-ai",
+      "name": "The Verge",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-12-25T07:00:00-05:00；窗口内 5 条",
+      "items": [
+        {
+          "title": "Jensen Huang and the dark side of the founder myth",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+          "published_at": "2026-12-25T07:00:00-05:00"
+        },
+        {
+          "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+          "published_at": "2026-12-24T13:00:00-05:00"
+        },
+        {
+          "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+          "published_at": "2026-12-24T08:08:03-05:00"
+        },
+        {
+          "title": "The night sky is not your server farm",
+          "url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
+          "published_at": "2026-12-24T07:00:00-05:00"
+        },
+        {
+          "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+          "published_at": "2026-12-24T05:50:37-05:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "cloudflare-ai",
+      "name": "Cloudflare AI",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://blog.cloudflare.com/tag/ai/rss/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-12-23T20:11:04+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "meta-engineering",
+      "name": "Meta Engineering",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://engineering.fb.com/feed/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 9 条，带日期 9 条，最新 2026-12-21T17:00:08+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "hacker-news-ai",
+      "name": "Hacker News",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://news.ycombinator.com/rss",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 30 条，带日期 30 条，最新 2026-12-25T21:11:10+00:00；窗口内 30 条",
+      "items": [
+        {
+          "title": "Freenet 1.0",
+          "url": "https://freenet.org/about/news/freenet-1-0/",
+          "published_at": "2026-12-25T18:01:56+00:00"
+        },
+        {
+          "title": "I Built a Ruby Compiler",
+          "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
+          "published_at": "2026-12-25T20:05:39+00:00"
+        },
+        {
+          "title": "/visualize (open-source skill to visualize anything)",
+          "url": "https://aaryan1524.github.io/Visualize/",
+          "published_at": "2026-12-25T21:11:10+00:00"
+        },
+        {
+          "title": "Inference Cooperative",
+          "url": "https://docs.inference.coop/",
+          "published_at": "2026-12-25T15:49:54+00:00"
+        },
+        {
+          "title": "Astronauts conduct Christmas Eve spacewalk to repair ISS",
+          "url": "https://www.washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss/",
+          "published_at": "2026-12-25T18:32:19+00:00"
+        },
+        {
+          "title": "Post-Millennium Problem 1",
+          "url": "https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/",
+          "published_at": "2026-12-25T14:11:51+00:00"
+        },
+        {
+          "title": "World's largest telescope dome perform its first half-turn",
+          "url": "https://nautil.us/check-out-the-worlds-largest-telescope-dome-perform-its-first-ever-half-turn-1287912",
+          "published_at": "2026-12-25T17:57:49+00:00"
+        },
+        {
+          "title": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
+          "url": "https://github.com/daedlock/hyperbox",
+          "published_at": "2026-12-25T20:26:59+00:00"
+        },
+        {
+          "title": "Challenging projects every programmer should try (2019)",
+          "url": "https://austinhenley.com/blog/challengingprojects.html",
+          "published_at": "2026-12-25T18:26:27+00:00"
+        },
+        {
+          "title": "Show HN: Rogue – Edit open-weight language models without using a refusal vector",
+          "url": "https://github.com/italianconcerto/roguelm",
+          "published_at": "2026-12-25T17:48:18+00:00"
+        },
+        {
+          "title": "The Teletext Museum",
+          "url": "https://teletext.mb21.co.uk/",
+          "published_at": "2026-12-25T12:03:11+00:00"
+        },
+        {
+          "title": "The Grug Brained Developer (2022)",
+          "url": "https://grugbrain.dev/",
+          "published_at": "2026-12-25T13:35:44+00:00"
+        },
+        {
+          "title": "Found a backdoor on my NixOS laptop",
+          "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+          "published_at": "2026-12-25T14:59:10+00:00"
+        },
+        {
+          "title": "Hy4.1 Flash",
+          "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+          "published_at": "2026-12-25T19:50:33+00:00"
+        },
+        {
+          "title": "Recreation of the EIM-1 wedding alignment incident",
+          "url": "https://heartofthelake.art/",
+          "published_at": "2026-12-25T20:44:57+00:00"
+        },
+        {
+          "title": "A V.92 software modem that connects to real modems, plus the BBS",
+          "url": "https://github.com/D-Modem",
+          "published_at": "2026-12-25T10:52:14+00:00"
+        },
+        {
+          "title": "Why does England have green belts?",
+          "url": "https://worksinprogress.co/issue/why-does-england-have-green-belts/",
+          "published_at": "2026-12-25T18:49:05+00:00"
+        },
+        {
+          "title": "A proposal for a new KDE design system",
+          "url": "https://thelibre.news/a-proposal-for-a-new-kde-styling-system/",
+          "published_at": "2026-12-25T04:38:21+00:00"
+        },
+        {
+          "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+          "url": "https://news.ycombinator.com/item?id=51050528",
+          "published_at": "2026-12-25T15:34:21+00:00"
+        },
+        {
+          "title": "Show HN: Rejigged - New Designs from Technic sets you already own",
+          "url": "https://rejigged.app/",
+          "published_at": "2026-12-25T16:49:28+00:00"
+        },
+        {
+          "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+          "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+          "published_at": "2026-12-25T17:35:19+00:00"
+        },
+        {
+          "title": "Jev 1.16",
+          "url": "https://typesafe.ai/blog/jev-1-16",
+          "published_at": "2026-12-25T19:15:02+00:00"
+        },
+        {
+          "title": "What makes a quantum programming language?",
+          "url": "https://abhamra.com/blog/what-makes-a-quantum-pl/",
+          "published_at": "2026-12-25T17:59:16+00:00"
+        },
+        {
+          "title": "Leonard Bernstein – What is a Melody? [video]",
+          "url": "https://www.youtube.com/watch?v=rytQgMhjh5I",
+          "published_at": "2026-12-25T17:44:51+00:00"
+        },
+        {
+          "title": "C-Portify: USB-B to USB-C conversion kit",
+          "url": "https://github.com/1c3d1v3r/C-Portify",
+          "published_at": "2026-12-25T09:12:35+00:00"
+        },
+        {
+          "title": "Ask HN: Christmas HN Edition?",
+          "url": "https://news.ycombinator.com/item?id=51050983",
+          "published_at": "2026-12-25T16:21:43+00:00"
+        },
+        {
+          "title": "A programmable 3D Christmas tree with 1000 lights inspired by Matt Parker",
+          "url": "https://progklub.si/news/programmable-christmas-tree/",
+          "published_at": "2026-12-25T13:50:14+00:00"
+        },
+        {
+          "title": "Ladybird 2026.52.0 (alpha); password manager improvements, among others",
+          "url": "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0",
+          "published_at": "2026-12-25T14:05:26+00:00"
+        },
+        {
+          "title": "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
+          "url": "https://microsprite.com/",
+          "published_at": "2026-12-25T17:03:56+00:00"
+        },
+        {
+          "title": "Coinbase Hack – $80M+ Stolen",
+          "url": "https://crypto.news/coinbase-confirms-corporate-funds-theft/",
+          "published_at": "2026-12-25T14:24:43+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "import-ai",
+      "name": "Import AI",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://importai.substack.com/feed",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-12-07T14:02:45+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "bens-bites",
+      "name": "Ben's Bites",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.bensbites.com/feed",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-12-15T14:19:43+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "latent-space",
+      "name": "Latent Space",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.latent.space/feed",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-12-24T19:22:22+00:00；窗口内 1 条",
+      "items": [
+        {
+          "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
+          "url": "https://latent.space/p/greptile/",
+          "published_at": "2026-12-24T19:22:22+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "interconnects",
+      "name": "Interconnects",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.interconnects.ai/feed",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-12-19T14:24:43+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "ai-snake-oil",
+      "name": "AI as Normal Technology",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.normaltech.ai/feed",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-11-23T20:12:32+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "one-useful-thing",
+      "name": "One Useful Thing",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.oneusefulthing.org/feed",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-12-21T19:38:51+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "simon-willison",
+      "name": "Simon Willison's Weblog",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://simonwillison.net/atom/everything/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 30 条，带日期 30 条，最新 2026-12-25T15:45:33+00:00；窗口内 3 条",
+      "items": [
+        {
+          "title": "Pelican brass band Christmas carols",
+          "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+          "published_at": "2026-12-25T15:45:33+00:00"
+        },
+        {
+          "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+          "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+          "published_at": "2026-12-25T11:31:54+00:00"
+        },
+        {
+          "title": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+          "url": "https://simonwillison.net/2026/Dec/24/dbshare-town/",
+          "published_at": "2026-12-24T22:58:15+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "qbitai",
+      "name": "量子位",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.qbitai.com/feed",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-12-25T07:33:54+00:00；窗口内 9 条",
+      "items": [
+        {
+          "title": "腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速",
+          "url": "https://www.qbitai.com/2026/12/519501.html",
+          "published_at": "2026-12-25T07:33:54+00:00"
+        },
+        {
+          "title": "卡帕西遭Hermes主创怒怼！Anthropic被曝限制员工参与开放AI研究",
+          "url": "https://www.qbitai.com/2026/12/519486.html",
+          "published_at": "2026-12-25T07:27:55+00:00"
+        },
+        {
+          "title": "谁也没想到，最懂中国企业安全的数字员工，竟被中国联通搞出来了",
+          "url": "https://www.qbitai.com/2026/12/519467.html",
+          "published_at": "2026-12-25T07:24:56+00:00"
+        },
+        {
+          "title": "罕见，马斯克刚收购了一家德国公司",
+          "url": "https://www.qbitai.com/2026/12/519455.html",
+          "published_at": "2026-12-25T06:46:15+00:00"
+        },
+        {
+          "title": "腾讯云AI网关新版本发布，云原生服务治理能力延伸至Agent时代",
+          "url": "https://www.qbitai.com/2026/12/519436.html",
+          "published_at": "2026-12-25T06:04:38+00:00"
+        },
+        {
+          "title": "范式智能PhanthyMotus接入4B端侧Planner Phai-E1，官方称无网环境可逼近GPT-6.3 Astra级机器人规划",
+          "url": "https://www.qbitai.com/2026/12/519396.html",
+          "published_at": "2026-12-25T03:44:33+00:00"
+        },
+        {
+          "title": "语音Coding爽飞！豆包输入法超进化：免跳转、支持中英混打、工位“气声”也能识别",
+          "url": "https://www.qbitai.com/2026/12/519374.html",
+          "published_at": "2026-12-25T03:37:53+00:00"
+        },
+        {
+          "title": "OpenAI曝光AI婚礼内幕！写中文情书，办仙侠婚礼，首席科学家也去搂席了",
+          "url": "https://www.qbitai.com/2026/12/519354.html",
+          "published_at": "2026-12-25T01:13:15+00:00"
+        },
+        {
+          "title": "芯、光、屏首次同步升级！海信E8T系列发布，“十年最强影游旗舰”登场",
+          "url": "https://www.qbitai.com/2026/12/519330.html",
+          "published_at": "2026-12-24T10:35:52+00:00"
+        }
+      ],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "aws-ml-blog",
+      "name": "AWS AI Blog",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 20 条，带日期 20 条，最新 2026-12-24T01:38:04+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "google-research",
+      "name": "Google Research Blog",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://research.google/blog/rss/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 100 条，带日期 100 条，最新 2026-12-23T15:21:10+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "github-ai-ml",
+      "name": "GitHub Blog · AI & ML",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://github.blog/ai-and-ml/feed/",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 10 条，带日期 10 条，最新 2026-12-22T16:00:00+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "databricks-research",
+      "name": "Databricks Research",
+      "core": false,
+      "method": "page",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.databricks.com/blog/category/research",
+      "status": "partial",
+      "evidence": "HTTP 200，页面日期 13 处，最新 2026-12-08；窗口内 0 条（按日期匹配，粒度到天）；入口或日期已取得，原文仍待核对。",
+      "items": [],
+      "script_status": "ok"
+    },
+    {
+      "source_id": "amazon-science",
+      "name": "Amazon Science Blog",
+      "core": false,
+      "method": "rss",
+      "checked_at": "2026-12-25T22:04:45+00:00",
+      "checked_url": "https://www.amazon.science/index.rss",
+      "status": "ok",
+      "evidence": "feed HTTP 200，共 25 条，带日期 25 条，最新 2026-12-21T19:08:37+00:00；窗口内 0 条",
+      "items": [],
+      "script_status": "ok"
+    }
+  ],
+  "config_commit": "ad01e8f0792b6701bd0ed71a0434e0f3203dca8a",
+  "upstream_acceptance": {
+    "collection_handoff": "runs/2026-12-26/collection-handoff.json（本机运行目录）",
+    "upstream_commit": "a7a759263b5e8addaa9131941548193ed226dbfe",
+    "upstream_receipt": "data/news-runs/2026-12-26-receipts.json",
+    "reused": [
+      "xai",
+      "qwen",
+      "deepseek",
+      "openreview",
+      "36kr-ai",
+      "bytedance-seed",
+      "minimax",
+      "mit-technology-review-ai",
+      "anthropic",
+      "claude-blog",
+      "unesco",
+      "techcrunch-ai",
+      "404-media",
+      "ars-technica-ai",
+      "tongyi",
+      "arxiv",
+      "hf-daily-papers",
+      "github-trending"
+    ],
+    "prepare_rerun_until": "2026-12-25T22:00:00Z",
+    "note": "ai-daily-collect 05:38 运行、05:42 写交接（截至 21:38Z）；准备阶段 06:07 以 --until 2026-12-25T22:00:00Z --hours 36 重跑脚本源补齐最后一段，复用采集任务浏览器源与文章级补链；条目一律按 06:00 截止重筛。"
+  },
+  "supplemental_sources": [
+    {
+      "id": "thenextweb",
+      "url": "https://thenextweb.com/",
+      "status": "ok",
+      "note": "由新闻汇总站线索追溯，核读 BBVA、Claude 保存登录、国王与教宗、吴永辉、韩国海关、孟加拉国银行、医疗建议研究等报道"
+    },
+    {
+      "id": "forbes-espana-ep",
+      "url": "https://forbes.es/ultima-hora/1093960/",
+      "status": "ok",
+      "note": "欧洲新闻社关于 BBVA 条款的报道"
+    },
+    {
+      "id": "bilbaohiria",
+      "url": "https://bilbaohiria.com/bilbao/bbva-contrasenas-inteligencia-artificial-clausula-contrato/",
+      "status": "ok",
+      "note": "BBVA 条款生效日期与法律背景"
+    },
+    {
+      "id": "claude-help",
+      "url": "https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you",
+      "status": "ok",
+      "note": "核读保存登录帮助页面"
+    },
+    {
+      "id": "thinking-machines-blog",
+      "url": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+      "status": "ok",
+      "note": "核读主体，附录未逐条读"
+    },
+    {
+      "id": "rechtbank-amsterdam",
+      "url": "https://www.rechtspraak.nl/",
+      "status": "ok",
+      "note": "法院新闻稿全文；裁决书未读"
+    },
+    {
+      "id": "microsoft-security-blog",
+      "url": "https://www.microsoft.com/en-us/security/blog/",
+      "status": "ok",
+      "note": "核读 12-23 智能体攻击者对话研究主体"
+    },
+    {
+      "id": "the-decoder",
+      "url": "https://the-decoder.com/",
+      "status": "ok",
+      "note": "荷兰裁决、ChatGPT 搜索等"
+    },
+    {
+      "id": "github-vllm",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "status": "ok",
+      "note": "发布说明重点与 PR 69020、71279"
+    },
+    {
+      "id": "related-literature",
+      "url": "https://arxiv.org/abs/2610.34748v1",
+      "status": "ok",
+      "note": "相关研究核读引言、第 3、4 节、局限"
+    },
+    {
+      "id": "oss-releases",
+      "status": "ok",
+      "note": "18/18 成功，窗口内 40 个版本"
+    }
+  ],
+  "editorial_review": [
+    {
+      "candidate": "https://doi.org/10.1126/science.ael6556",
+      "decision": "catalog_only",
+      "reason": "《科学》论文页面需通过安全验证，全文未读；按正文论文核对全文规则，不在正文或口播转述结果"
+    },
+    {
+      "candidate": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "decision": "not_used",
+      "reason": "编辑取舍：本期正文与口播未采用"
+    },
+    {
+      "candidate": "https://www.qbitai.com/2026/12/519486.html",
+      "decision": "catalog_only",
+      "reason": "核心说法来自单方社交媒体爆料，未获本人或公司证实"
+    },
+    {
+      "candidate": "https://github.com/huggingface/tokenizers/releases/tag/v1.0.0",
+      "decision": "catalog_only",
+      "reason": "早于正文 24 小时窗口；开源解读选窗口内的 vLLM 0.36.0"
+    },
+    {
+      "candidate": "https://thenextweb.com/news/bangladesh-banks-cyberattacks-online-services-bank-of-india",
+      "decision": "catalog_only",
+      "reason": "与韩国海关事件同类，正文只收一条"
+    }
+  ]
+}
